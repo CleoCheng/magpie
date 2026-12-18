@@ -1,0 +1,88 @@
+// Settings › General › Get started: the Agents page's card, once its ×
+// put it away, brought back (nothing did, and a user who hid it before
+// setting up had no guide left). The row shows only while the card is
+// hidden and would show otherwise, so it is seldom there. navpages.js
+// imports this when Settings draws, so it weighs nothing on the core.
+window.guideBack = function () {
+  const row = $("#guideBackRow");
+  if (!row || !state) return;
+  const set = ((state.served || 0) > 0 || anyMagpieModels()) && state.agents.some((a) => a.wired);
+  row.hidden = gatewayMode || !state.settings?.guideHidden || set;
+  if (row.hidden || row.querySelector("button")) return;
+  const b = el("button", "text", t("Show"));
+  b.type = "button";
+  b.onclick = async () => {
+    b.disabled = true;
+    try {
+      prefs = await writingPrefs(api("settings/guide", { hidden: false }));
+      state.settings = prefs;
+      renderAgents();
+      status(t("Get started is back on the Agents page"), "ok");
+    } catch (err) {
+      statusTErr(err);
+    }
+    b.disabled = false;
+    window.guideBack();
+  };
+  row.append(b);
+};
+
+// Get started's step 3: a template to start a routing group from, the
+// most harmless first: each behind the other changes no model the agent
+// asked for until one fails. app.js imports this once the groups and
+// templates are read, before it draws the card with them.
+const TEMPLATES = ["steady", "thrifty", "smart"];
+const NAMES = { smart: "Hard to strong, easy to cheap", thrifty: "Cheap first", steady: "Never stuck" };
+const SAYS = {
+  smart: "A hard task goes to the strongest model, an easy one and compaction to a cheap one",
+  thrifty: "A cheap model first; the strongest for high reasoning, or when the cheap ones fail",
+  steady: "The strongest model of each provider, each behind the other: one down doesn't stop the agent",
+};
+window.guideOffer = function (acts, body) {
+  const tp = TEMPLATES.map((k) => guideGroups?.templates?.find((x) => x.kind === k && !x.need && x.group?.members?.length)).find(Boolean);
+  if (!tp) return;
+  const name = t(NAMES[tp.kind] || tp.group.name);
+  const add = el("button", "text primary guide-go guide-tpl", t("Add “{name}”", { name }));
+  add.type = "button";
+  add.dataset.kind = tp.kind;
+  add.title = t(SAYS[tp.kind] || "") + "\n" + tp.group.members.join(" → ");
+  add.disabled = !!guideBusy;
+  add.onclick = (e) => { e.stopPropagation(); window.guideTemplate(tp, name); };
+  acts.prepend(add);
+  body.append(el("span", "guide-say guide-tpl-say", t(SAYS[tp.kind] || "")));
+};
+
+window.guideTemplate = async function (tp, name) {
+  if (guideBusy) return;
+  guideBusy = "template";
+  guideRedraw();
+  try {
+    guideGroups = await api("groups/template", { kind: tp.kind, name });
+    guideBusy = "";
+    status(t("Added {name}", { name }), "ok");
+    // the agents' pickers list the new group
+    state = await api("state");
+    renderAgents();
+  } catch (err) {
+    guideBusy = "";
+    guideRedraw();
+    status(t(err.message), "err");
+  }
+};
+
+window.hideGuide = async function () {
+  if (guideBusy) return;
+  guideBusy = "hide";
+  guideRedraw();
+  try {
+    prefs = await writingPrefs(api("settings/guide", { hidden: true }));
+    state.settings = prefs;
+    guideBusy = "";
+    renderAgents();
+    status(t("Get started hidden; Settings › General brings it back"), "ok");
+  } catch (err) {
+    guideBusy = "";
+    guideRedraw();
+    status(t(err.message), "err");
+  }
+};

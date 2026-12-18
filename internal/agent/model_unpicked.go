@@ -3,7 +3,7 @@ package agent
 import (
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // pickedInstead is the model an agent's model id moves to when the user

@@ -1,7 +1,7 @@
 package gateway
 
 import (
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // copilotGemini is whether body goes to a Gemini model served by a Copilot

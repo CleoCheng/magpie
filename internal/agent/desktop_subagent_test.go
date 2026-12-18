@@ -3,8 +3,8 @@ package agent
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // Claude Desktop's subagent model field: offered magpie's models once

@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // kodoList is a relay's model list as OpenKodo's reads (Huarin_Ou on X):

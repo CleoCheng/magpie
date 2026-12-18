@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // #1756: Claude Code in auto mode through magpie to Copilot's

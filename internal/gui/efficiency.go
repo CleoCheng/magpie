@@ -3,7 +3,7 @@ package gui
 import (
 	"sync"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // efficiencyCoordinator applies Windows' efficiency mode from power and

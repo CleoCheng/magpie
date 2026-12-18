@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // Discord (v0.1.3354): a subscription account at its usage cap in a

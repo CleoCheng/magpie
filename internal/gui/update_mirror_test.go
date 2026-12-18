@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // Settings › About › Download source (#893): the mirror is set and taken

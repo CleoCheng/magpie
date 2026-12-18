@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/zipzstd"
+	"github.com/CleoCheng/magpie/internal/zipzstd"
 )
 
 // A tree packs to the same bytes twice; its text is Zstandard (method 93),

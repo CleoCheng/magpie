@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // The Sessions page counts a call's tokens in peak hours apart only for a

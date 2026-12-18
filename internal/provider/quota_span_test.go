@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 // A window's runsOutAt reached QuotaWindow, and the card /v1/magpie/quotas

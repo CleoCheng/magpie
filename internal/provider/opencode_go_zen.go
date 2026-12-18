@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // Zen's free models on an OpenCode Go provider (CorrectRoad on X: "magpie

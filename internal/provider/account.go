@@ -33,14 +33,14 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/claudecode"
-	"github.com/yetone/magpie/internal/filelock"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/claudecode"
+	"github.com/CleoCheng/magpie/internal/filelock"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Account is the signed-in agent behind a provider.

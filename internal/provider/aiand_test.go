@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // ai& is a preset (jwu323 on X): OpenAI's chat completions at

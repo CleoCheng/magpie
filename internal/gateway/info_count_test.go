@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // info's count of the models is kept, and counted again once a provider

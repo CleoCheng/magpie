@@ -10,8 +10,8 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/filememo"
 )
 
 // A look at one model of the vendor's list (its APIs, price, tiers), asked

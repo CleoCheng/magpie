@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/mtls"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/mtls"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // mtlsHome is a sandbox HOME with magpie shared, a gateway key, and mTLS

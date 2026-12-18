@@ -9,8 +9,8 @@ import (
 
 	"github.com/pelletier/go-toml/v2"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // keptEffortHome is a sandbox HOME with a provider of thinking models: deep

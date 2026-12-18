@@ -6,9 +6,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // budgetRefusal is a Gemini 4's 400 for a thinkingBudget, on Vertex AI and

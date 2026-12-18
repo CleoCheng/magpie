@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // Codex wired by its profile alone (hpnjstar on X): codex -p magpie goes

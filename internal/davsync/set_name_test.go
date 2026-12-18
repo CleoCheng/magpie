@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/library"
 )
 
 // gandli on X: "同步失败：bringing in the library: the library: set name

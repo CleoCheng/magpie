@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // TestDailyCreditsPoolSetAside: a pool set aside is counted by the day as

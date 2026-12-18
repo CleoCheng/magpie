@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // Kai on Discord (0.1.1278): Claude Code asks claude/claude-opus-5-5 at

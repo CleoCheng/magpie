@@ -74,12 +74,12 @@ import (
 
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // openBotFile is the file of OpenBot's custom endpoints in its userData.

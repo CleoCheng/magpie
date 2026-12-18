@@ -48,10 +48,10 @@ import (
 
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/sessions"
-	_ "github.com/yetone/magpie/internal/sqlitedb"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/sessions"
+	_ "github.com/CleoCheng/magpie/internal/sqlitedb"
 )
 
 // copilotAppMac is GitHub Copilot's macOS bundle (1.6.2's Info.plist:

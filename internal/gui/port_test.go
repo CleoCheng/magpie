@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // freePort is a port nothing listens on now.

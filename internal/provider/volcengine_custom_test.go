@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // 光明 (12-13): a provider added by its address alone at Volcengine Ark's

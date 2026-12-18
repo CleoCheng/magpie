@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agentplug"
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/agentplug"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 func TestReferralURL(t *testing.T) {

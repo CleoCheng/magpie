@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/agent"
 )
 
 // what the Codex app (ChatGPT.app 26.1021) writes into config.toml for its

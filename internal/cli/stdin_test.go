@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 // swapStdin sets os.Stdin to a pipe holding text, after package init, and

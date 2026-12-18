@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // CodexSuggestionsModel is the model the Codex app's prompt suggestions

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 func countsLine(cs []PartnerCount) string {

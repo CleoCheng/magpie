@@ -9,9 +9,9 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // xMopf7RF on X: Memory's "Learn from conversations" on a Codex account's

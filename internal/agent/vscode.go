@@ -36,10 +36,10 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/proc"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/proc"
 )
 
 // vscodeDefault is chat.defaultModel, a key with a dot in it, escaped for

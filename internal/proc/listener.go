@@ -69,7 +69,7 @@ func RunsMagpie(pid int, path string) bool {
 
 // magpieMain is magpie's main package, as a build of it names itself; a
 // var for the tests, whose own binary is another package's.
-var magpieMain = "github.com/yetone/magpie"
+var magpieMain = "github.com/CleoCheng/magpie"
 
 // IsMagpie says whether the program at path is a magpie: magpie, its
 // magpie-* builds or dial, its name before; with .exe, and Windows' .old

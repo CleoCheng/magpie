@@ -17,7 +17,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // uninstaller is the command that takes away what u, the CLI's updater,

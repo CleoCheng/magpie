@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // Orca's Codex sessions reach magpie with the clientInfo Orca hands

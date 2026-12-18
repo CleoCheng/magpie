@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // hubSearchHome is a sandbox home whose Claude Code has settings.json,

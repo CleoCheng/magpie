@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/library"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // frontHome is a sandbox with Claude Code and OpenCode installed here,

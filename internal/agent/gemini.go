@@ -5,10 +5,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // Gemini CLI only speaks Google's own API, so "provider" here is how it

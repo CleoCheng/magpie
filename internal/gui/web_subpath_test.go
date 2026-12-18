@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/artifact"
 )
 
 // The proxy strips the public mount before passing requests to webHandler

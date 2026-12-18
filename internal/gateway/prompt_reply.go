@@ -10,8 +10,8 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/redact"
 )
 
 // PromptReply is a request's reply, piece by piece: the answer's text, its

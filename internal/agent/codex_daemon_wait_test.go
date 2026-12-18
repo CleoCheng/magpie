@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // KeepCodexDaemonCurrent looks at the daemon when magpie writes a file

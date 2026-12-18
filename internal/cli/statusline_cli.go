@@ -21,9 +21,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/termsafe"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/termsafe"
 )
 
 const statuslineUsage = `usage: magpie statusline [<provider|account>…]

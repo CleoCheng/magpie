@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Check for updates is a route of its own, not one of the plugin ops: it

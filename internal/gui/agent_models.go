@@ -9,11 +9,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/agentplug"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/agentplug"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Which of the catalog an agent's lists show, picked one model at a time

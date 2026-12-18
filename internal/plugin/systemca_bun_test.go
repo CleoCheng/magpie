@@ -28,7 +28,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // reSigningCA is a root as an HTTPS-scanning antivirus or a company proxy

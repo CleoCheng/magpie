@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/artifact"
 )
 
 // capsLine says what a version's page may do beyond static HTML, or ""

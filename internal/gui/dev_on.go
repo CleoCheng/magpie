@@ -21,7 +21,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // Development build (`make dev`): the UI is read from internal/gui/assets on

@@ -15,7 +15,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/access"
 )
 
 // Refusal is why a key's request was turned away, as the client is told.

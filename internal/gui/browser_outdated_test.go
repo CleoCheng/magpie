@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/browserext"
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/browserext"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // The sheet says to reload the extension when the connected one is older

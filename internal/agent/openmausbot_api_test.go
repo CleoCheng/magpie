@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // ombHasClaude says whether OpenMausBot has a claude CLI to run, for the

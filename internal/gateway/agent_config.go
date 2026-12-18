@@ -5,7 +5,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/access"
 )
 
 // AgentConfigPath makes an agent's config files for a computer magpie

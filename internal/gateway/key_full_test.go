@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/access"
 )
 
 // GET /v1/magpie/limit says "full" for a caller that may use all of this

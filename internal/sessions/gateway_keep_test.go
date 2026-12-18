@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // How long and how much recorded gateway conversations are kept is the

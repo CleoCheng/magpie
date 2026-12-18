@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/browserext"
 	"github.com/coder/websocket"
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/browserext"
 )
 
 func browserPost(h http.Handler, addr, body string, hdr ...string) *httptest.ResponseRecorder {

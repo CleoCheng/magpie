@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // customReplyPatch is the patch the upstream's apply_patch call carries,

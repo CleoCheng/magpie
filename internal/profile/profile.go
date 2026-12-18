@@ -10,12 +10,12 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/lastgood"
-	"github.com/yetone/magpie/internal/library"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/lastgood"
+	"github.com/CleoCheng/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // Profile is every agent's fields, and the library's setup.

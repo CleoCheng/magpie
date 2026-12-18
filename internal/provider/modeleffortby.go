@@ -14,7 +14,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // ModelEffortBy is the decision model ("provider/model") or routing group

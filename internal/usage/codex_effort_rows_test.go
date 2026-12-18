@@ -10,7 +10,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // threadRows are the rows of a whole ledger that carry a Codex thread.

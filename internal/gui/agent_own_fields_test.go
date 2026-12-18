@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/agent"
 )
 
 // Claude Code's permission mode is the user's own setting (EricChenChannel

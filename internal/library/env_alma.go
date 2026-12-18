@@ -6,7 +6,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/yetone/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/agent"
 )
 
 // Alma (alviezhang on X) has no settings file for variables: it keeps them

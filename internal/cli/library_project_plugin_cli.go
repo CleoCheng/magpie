@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/library"
 )
 
 // projectPluginCmd is magpie library project plugin …: the project card's

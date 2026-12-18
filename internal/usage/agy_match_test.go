@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // #2097: an agy step that went through magpie is counted once. agy 1.2.16,

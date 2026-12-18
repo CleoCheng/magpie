@@ -7,7 +7,7 @@ import (
 	"unsafe"
 	"weak"
 
-	"github.com/yetone/magpie/internal/dirent"
+	"github.com/CleoCheng/magpie/internal/dirent"
 )
 
 // filesKept is the last list of every agent's session files a pass made,

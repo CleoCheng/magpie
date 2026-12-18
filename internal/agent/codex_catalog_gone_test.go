@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 const chatGPTAuth = `{"tokens":{"access_token":"x","id_token":"x.e30.x"}}`

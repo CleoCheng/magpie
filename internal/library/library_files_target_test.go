@@ -8,7 +8,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/agent"
 )
 
 // TomXPRIME (#7994, Windows, v0.1.4947): with no Codex CLI, Codex app or

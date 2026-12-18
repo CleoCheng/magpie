@@ -14,7 +14,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // effortsTakenKey keys the levels a provider's model was said to take.

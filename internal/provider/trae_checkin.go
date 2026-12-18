@@ -42,8 +42,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // TraeRefusedWords is what an account Trae CN refused a claim 9074 is

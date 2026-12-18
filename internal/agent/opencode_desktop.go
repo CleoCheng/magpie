@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // OpenCode's desktop apps need no opencode on PATH: each ships its own

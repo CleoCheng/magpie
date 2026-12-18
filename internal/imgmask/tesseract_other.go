@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // platform is Tesseract, where it is installed: Linux has no reader of

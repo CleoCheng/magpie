@@ -14,10 +14,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/library"
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 func TestLibraryPluginIcons(t *testing.T) {

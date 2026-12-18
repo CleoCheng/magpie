@@ -26,7 +26,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // almaWSLDataDir is alma-server's default data folder under $HOME on Linux,

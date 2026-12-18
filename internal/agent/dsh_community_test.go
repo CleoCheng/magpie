@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/proc"
 	"github.com/google/uuid"
-	"github.com/yetone/magpie/internal/proc"
 )
 
 // dshNextPlist is the Info.plist of DSH NEXT 2.0.24-next's macOS build

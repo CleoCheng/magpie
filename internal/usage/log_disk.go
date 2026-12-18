@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // The log's full blocks are kept on disk between runs (log-v1.bin). A

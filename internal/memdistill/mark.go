@@ -3,8 +3,8 @@ package memdistill
 import (
 	"slices"
 
-	"github.com/yetone/magpie/internal/memory"
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/memory"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // Memories found before a program's words were told from the user's

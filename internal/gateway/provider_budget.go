@@ -31,9 +31,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/budget"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/budget"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // budgetUnreadRetry is when a provider held as its spend can't be read is

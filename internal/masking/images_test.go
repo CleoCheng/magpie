@@ -12,9 +12,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gwmw"
-	"github.com/yetone/magpie/internal/imgmask"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/gwmw"
+	"github.com/CleoCheng/magpie/internal/imgmask"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // reader is an image reader that reads one email at the image's top

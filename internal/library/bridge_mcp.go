@@ -41,8 +41,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // remoteHubs are provider's, a test's fake in its place.

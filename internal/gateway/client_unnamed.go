@@ -8,9 +8,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/browserext"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/browserext"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // unnamedClient names a request usage.AgentOf (as) can only call "other"

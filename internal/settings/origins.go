@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // CleanOrigins is the web origins a user typed for CORSOrigins, as a

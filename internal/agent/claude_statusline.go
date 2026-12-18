@@ -23,8 +23,8 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // claudeStatusExe is the magpie a status line written now runs; a var for

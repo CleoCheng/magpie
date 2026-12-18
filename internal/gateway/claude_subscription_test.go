@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/testenv"
-	"github.com/yetone/magpie/internal/wslrun"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/wslrun"
 )
 
 // A new conversation's first turn goes to the run's Claude Code as Claude

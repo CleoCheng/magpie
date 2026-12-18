@@ -16,11 +16,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/gwmw"
-	"github.com/yetone/magpie/internal/imgmask"
-	"github.com/yetone/magpie/internal/pii"
-	"github.com/yetone/magpie/internal/redact"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/gwmw"
+	"github.com/CleoCheng/magpie/internal/imgmask"
+	"github.com/CleoCheng/magpie/internal/pii"
+	"github.com/CleoCheng/magpie/internal/redact"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Masker masks as the settings say, read on each call.

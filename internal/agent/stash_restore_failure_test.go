@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // failRestoreOnce makes the write that carries marker fail once: where the

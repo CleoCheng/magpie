@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // wbTranscript tells add what a WorkBuddy, WorkBuddy AI or CodeBuddy Code

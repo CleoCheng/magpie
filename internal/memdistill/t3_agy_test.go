@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // SSNQT on X: the chats Antigravity ran in T3 Code were never read into

@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // resetSkew forgets what the tests' fakes left of another magpie seen

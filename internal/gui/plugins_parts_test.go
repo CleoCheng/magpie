@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 // The Plugins page is drawn in parts (#488): the plugins suggested come at

@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yetone/magpie/internal/profile"
+	"github.com/CleoCheng/magpie/internal/profile"
 )
 
 // magpie rename moves a profile's name; a flag or a missing or extra word

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // OpenCode keeps its sessions in its SQLite database (opencode.db), which

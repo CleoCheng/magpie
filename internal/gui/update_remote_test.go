@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // nnlrl_75403 on Discord: the magpie using this one as its Remote magpie
@@ -131,7 +131,7 @@ func TestRemoteUpdateNote(t *testing.T) {
 	// update to, by its own tag: :latest may hold another release
 	// (fishmagic80 on X)
 	provider.SetRemoteUpdateForTest("office", provider.RemoteUpdate{State: "unsupported", Why: "container", Version: "0.1.4479"})
-	if j := remoteUpdateNote("office", now); j == nil || j.V != "0.1.4479" || j.Image != "ghcr.io/yetone/magpie:0.1.4479" || strings.Contains(j.Tip, "latest") {
+	if j := remoteUpdateNote("office", now); j == nil || j.V != "0.1.4479" || j.Image != "ghcr.io/cleocheng/magpie:0.1.4479" || strings.Contains(j.Tip, "latest") {
 		t.Errorf("container: %+v", j)
 	}
 	provider.SetRemoteUpdateForTest("office", provider.RemoteUpdate{State: "current"})

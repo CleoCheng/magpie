@@ -8,8 +8,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/yetone/magpie/internal/artifact"
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // An artifact (gateway's ArtifactPagePath) is served by the gateway to a

@@ -7,8 +7,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yetone/magpie/internal/claudecode"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/claudecode"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Alex on Discord: with "Download Claude Code automatically" off and no

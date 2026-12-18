@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/access"
 )
 
 // The Library's skills for an agent on another computer (Michaelfpqc on

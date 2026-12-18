@@ -81,7 +81,7 @@ func (l *loops) end() {
 // gateway's end.
 func loopName(f any) string {
 	if fn := runtime.FuncForPC(reflect.ValueOf(f).Pointer()); fn != nil {
-		return strings.TrimPrefix(fn.Name(), "github.com/yetone/magpie/internal/")
+		return strings.TrimPrefix(fn.Name(), "github.com/CleoCheng/magpie/internal/")
 	}
 	return "WhileServing"
 }

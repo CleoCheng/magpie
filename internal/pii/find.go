@@ -15,7 +15,7 @@ import (
 	"unicode/utf8"
 	"unsafe"
 
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/CleoCheng/magpie/internal/redact"
 )
 
 // Find is redact's Model: what the model finds in each of texts. A

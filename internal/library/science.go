@@ -53,8 +53,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // scienceMCP is the file Claude Science keeps the servers it runs in.

@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agentenv"
+	"github.com/CleoCheng/magpie/internal/agentenv"
 )
 
 func azureHome(t *testing.T) {

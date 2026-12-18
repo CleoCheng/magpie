@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/agent"
 )
 
 // GitHub Copilot reads ~/.copilot/copilot-instructions.md as the user's own

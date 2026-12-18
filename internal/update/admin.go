@@ -9,7 +9,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // ErrCanceled is the administrator's password prompt dismissed.

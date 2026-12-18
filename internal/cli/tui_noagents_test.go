@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/tui"
+	"github.com/CleoCheng/magpie/internal/tui"
 )
 
 // magpie tui --gateway is gateway mode, as magpie web --gateway is; a word

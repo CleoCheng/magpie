@@ -26,9 +26,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/backup"
-	"github.com/yetone/magpie/internal/library"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/backup"
+	"github.com/CleoCheng/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 const agentsExt = ".magpie-agents"

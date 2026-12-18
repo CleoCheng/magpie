@@ -28,9 +28,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/filelock"
-	"github.com/yetone/magpie/internal/steady"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/filelock"
+	"github.com/CleoCheng/magpie/internal/steady"
 )
 
 // Dir is the folder the channels are kept in; a var for tests.

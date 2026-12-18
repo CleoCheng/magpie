@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/fasttools"
+	"github.com/CleoCheng/magpie/internal/fasttools"
 )
 
 // agy's "fast tools" turns magpie's plugin for it on and off, starting the

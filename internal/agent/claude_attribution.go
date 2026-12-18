@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // Claude Code adds a Co-Authored-By trailer to the commits it makes

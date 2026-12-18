@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 // What OpenCode holding a key sends Zen besides the key (CorrectRoad on X,

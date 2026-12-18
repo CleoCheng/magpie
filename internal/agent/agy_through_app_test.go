@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // agy takes its gateway from the Antigravity app's config.json and has no

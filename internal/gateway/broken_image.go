@@ -8,7 +8,7 @@ import (
 	"image/gif"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // An image whose bytes end early or don't hold together breaks the whole

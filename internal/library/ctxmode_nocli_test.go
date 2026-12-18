@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/claudecode"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/claudecode"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // ctxNoClaudeCLI makes h's Claude Code one here by its folder and an

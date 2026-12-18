@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/appdir"
 )
 
 // noApps fails when any path under dir is named like an app: LaunchServices

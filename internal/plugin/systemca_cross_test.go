@@ -21,7 +21,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // crossChain is a server whose chain goes up to a root (root) that

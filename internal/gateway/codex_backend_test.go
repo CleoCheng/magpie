@@ -15,12 +15,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/codexcat"
+	"github.com/CleoCheng/magpie/internal/gwmw"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/usage"
 	"github.com/klauspost/compress/zstd"
-	"github.com/yetone/magpie/internal/codexcat"
-	"github.com/yetone/magpie/internal/gwmw"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/usage"
 )
 
 // chatgpt stands in for the ChatGPT backend behind CodexBase.

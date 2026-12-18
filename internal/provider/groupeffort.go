@@ -33,7 +33,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // MemberEfforts are the levels a group's member may be fixed at, lowest

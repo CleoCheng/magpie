@@ -3,8 +3,8 @@ package gateway
 import (
 	"encoding/json"
 
+	"github.com/CleoCheng/magpie/internal/claudeseal"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/claudeseal"
 )
 
 // Claude's signed reasoning through a Responses client (mysterious_dove_96933

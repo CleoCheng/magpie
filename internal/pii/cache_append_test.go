@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/CleoCheng/magpie/internal/redact"
 )
 
 // diskBackend is a backend whose cache file is in a test's own folder.

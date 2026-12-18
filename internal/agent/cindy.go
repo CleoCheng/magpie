@@ -21,9 +21,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/sessions"
-	_ "github.com/yetone/magpie/internal/sqlitedb"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/sessions"
+	_ "github.com/CleoCheng/magpie/internal/sqlitedb"
 )
 
 // CindyScheme begins every Cindy import link.

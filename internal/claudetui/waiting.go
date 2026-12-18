@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/tuidrive"
+	"github.com/CleoCheng/magpie/internal/tuidrive"
 )
 
 // undrawn is why a Claude Code that drew nothing hasn't: what it runs

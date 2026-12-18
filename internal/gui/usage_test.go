@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/sessions"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // holdUsageClock stops usage.Clock at at for the test and gives at back, for

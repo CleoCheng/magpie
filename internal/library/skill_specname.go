@@ -25,7 +25,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // specAgents are the agents that drop a skill whose SKILL.md names it

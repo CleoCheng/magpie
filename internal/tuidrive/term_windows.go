@@ -11,9 +11,9 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/conptypair"
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/conptypair"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // child is the agent, started in a pseudo console (ConPTY): Windows' own

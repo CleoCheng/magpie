@@ -24,7 +24,7 @@ import (
 
 	"github.com/MoeForge/moejs"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // Limits are what one script may do.

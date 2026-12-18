@@ -20194,8 +20194,8 @@ function renderSettings() {
   const repo = el("button", "github");
   repo.innerHTML = GITHUB_SVG;
   repo.append(el("span", "", "GitHub"));
-  repo.title = "github.com/yetone/magpie";
-  repo.onclick = () => api("open", { url: "https://github.com/yetone/magpie" }).catch(() => {});
+  repo.title = "github.com/CleoCheng/magpie";
+  repo.onclick = () => api("open", { url: "https://github.com/CleoCheng/magpie" }).catch(() => {});
   row(t("Community"), t("questions, ideas and feedback, on Discord or GitHub"), "", join, repo);
   // the facts that help a fix, copied (never put in the link), then the
   // feedback post on X, to reply to there (River_WLan on X)

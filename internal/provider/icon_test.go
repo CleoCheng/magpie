@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/clientapp"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/clientapp"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 func TestStoreIcon(t *testing.T) {

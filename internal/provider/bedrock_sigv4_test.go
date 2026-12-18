@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/sigv4"
+	"github.com/CleoCheng/magpie/internal/sigv4"
 )
 
 // #7687: Bedrock with an AWS access key in place of its API key. Its

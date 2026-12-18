@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/filememo"
 )
 
 // #1665: a catalog sync holds what was read for its round. A change to the

@@ -13,12 +13,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/egress"
-	"github.com/yetone/magpie/internal/fx"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/egress"
+	"github.com/CleoCheng/magpie/internal/fx"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // Settings → Allowances in the menu bar: the windows of the subscriptions and

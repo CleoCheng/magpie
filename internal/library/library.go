@@ -15,10 +15,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/capre"
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/capre"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Library is library.json: what magpie keeps, and which agents get it.

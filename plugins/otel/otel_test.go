@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/otlp"
-	"github.com/yetone/magpie/internal/pluginrt"
-	"github.com/yetone/magpie/internal/testenv"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/otlp"
+	"github.com/CleoCheng/magpie/internal/pluginrt"
+	"github.com/CleoCheng/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 func TestMain(m *testing.M) { testenv.Main(m) }

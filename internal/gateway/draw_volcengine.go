@@ -33,7 +33,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // isArk is a provider at Volcengine Ark (ark.<region>.volces.com): the

@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/agentenv"
+	"github.com/CleoCheng/magpie/internal/agentenv"
 )
 
 func TestPlanQuotaSource(t *testing.T) {

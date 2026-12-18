@@ -5,9 +5,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/netproxy"
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/netproxy"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 // movedGrok is Grok moved onto its plugin, which lists grok-new.

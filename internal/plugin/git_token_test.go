@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/lastgood"
+	"github.com/CleoCheng/magpie/internal/lastgood"
 )
 
 // gitToken is the token typed as an address's user name: letters only, so

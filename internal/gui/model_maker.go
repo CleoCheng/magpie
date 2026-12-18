@@ -1,6 +1,6 @@
 package gui
 
-import "github.com/yetone/magpie/internal/agent"
+import "github.com/CleoCheng/magpie/internal/agent"
 
 // modelMaker is the logo of a model's maker, known by its id (a relay's
 // vendor/ prefix taken off), else by its name (Bedrock's us.anthropic.

@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/sigv4"
+	"github.com/CleoCheng/magpie/internal/sigv4"
 )
 
 // s3 keeps the backup in an S3-compatible bucket — AWS S3, Cloudflare R2,

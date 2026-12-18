@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // Another magpie that has this one as its provider (remote-magpie) waits

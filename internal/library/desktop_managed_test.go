@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/mcpauth/mcpauthtest"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/mcpauth/mcpauthtest"
 )
 
 // desktopOnMagpie puts the sandbox's Claude Desktop on magpie's gateway as

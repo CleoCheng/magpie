@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/wslrun"
+	"github.com/CleoCheng/magpie/internal/wslrun"
 )
 
 // wslCheck is a Windows machine with WSL whose running distros are up;

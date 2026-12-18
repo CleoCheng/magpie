@@ -42,7 +42,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 var (

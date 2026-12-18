@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/claudetui"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/claudetui"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // tuiUnpastedResult is what the interactive mode's helper answers a turn

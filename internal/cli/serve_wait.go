@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/codexrelay"
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/codexrelay"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // gatewayFreeEvery is how often magpie serve, waiting for the gateway's

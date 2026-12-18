@@ -60,8 +60,8 @@ import (
 
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // ombBotFiles are OpenMausBot's files that hold a model choice of a bot's.

@@ -11,8 +11,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // Two magpies that share their gateways with each other (LotusDecoder on

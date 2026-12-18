@@ -9,11 +9,11 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/filelock"
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/lastgood"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/filelock"
+	"github.com/CleoCheng/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/lastgood"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // The stash remembers what an agent's config said before magpie pointed it

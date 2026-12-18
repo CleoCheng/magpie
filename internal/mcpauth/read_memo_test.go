@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/mcpauth"
-	"github.com/yetone/magpie/internal/mcpauth/mcpauthtest"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/mcpauth"
+	"github.com/CleoCheng/magpie/internal/mcpauth/mcpauthtest"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // The MCP hub asks for a server's sign-in on each request it passes: while

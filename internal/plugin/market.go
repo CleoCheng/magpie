@@ -18,12 +18,12 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/ghtoken"
-	"github.com/yetone/magpie/internal/netproxy"
-	"github.com/yetone/magpie/internal/source"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/ghtoken"
+	"github.com/CleoCheng/magpie/internal/netproxy"
+	"github.com/CleoCheng/magpie/internal/source"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // The plugin market: the plugins magpie suggests, from the community

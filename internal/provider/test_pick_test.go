@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/netproxy"
+	"github.com/CleoCheng/magpie/internal/netproxy"
 )
 
 // A model's test can be pinned to one of a provider's keys (tmr11235 on

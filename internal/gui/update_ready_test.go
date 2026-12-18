@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // KaCli on Discord, on a slow network: "网速慢，刚下载完一个版本就又有新版本了。

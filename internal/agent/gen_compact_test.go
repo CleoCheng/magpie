@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // genCompact is CLAUDE_CODE_AUTO_COMPACT_WINDOW in the Claude Code files

@@ -11,7 +11,7 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // A session file's chunk is named in the heatmap's key by a digest of its

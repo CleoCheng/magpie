@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/yetone/magpie/internal/netproxy"
+	"github.com/CleoCheng/magpie/internal/netproxy"
 )
 
 // tmr11235 on X: the subscription is added from the Add sheet's ChatGPT

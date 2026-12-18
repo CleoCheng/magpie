@@ -14,7 +14,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/pii/guard/levelzero"
+	"github.com/CleoCheng/magpie/internal/pii/guard/levelzero"
 )
 
 // On Windows or Linux with an Intel NPU (Core Ultra's AI Boost), the

@@ -11,11 +11,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/fx"
-	pr "github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
-	stats "github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/fx"
+	pr "github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
+	stats "github.com/CleoCheng/magpie/internal/usage"
 )
 
 // costSettings, costRate and costYuan are Settings' currency choice, the

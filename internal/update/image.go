@@ -3,7 +3,7 @@ package update
 import "strings"
 
 // ImageRepo is magpie's Docker image (.github/workflows/docker.yml).
-const ImageRepo = "ghcr.io/yetone/magpie"
+const ImageRepo = "ghcr.io/cleocheng/magpie"
 
 // Image is the Docker image of release version: its own tag, which
 // docker.yml writes for every release ("0.1.4479", no "v"). A magpie in a

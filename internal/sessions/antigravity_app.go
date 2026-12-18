@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/dirent"
+	"github.com/CleoCheng/magpie/internal/dirent"
 )
 
 // The Antigravity app's (the desktop IDE's, agent "antigravity") own

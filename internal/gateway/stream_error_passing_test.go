@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // piRetryable is Pi's isRetryableError (agent-session.ts, 1.2.0), as

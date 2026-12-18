@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/memory"
+	"github.com/CleoCheng/magpie/internal/memory"
 )
 
 // Memory in sync: what one computer's agents learned is known on the

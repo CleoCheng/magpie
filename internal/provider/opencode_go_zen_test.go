@@ -12,8 +12,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/catalog"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/catalog"
 )
 
 // modelsDevZenFree writes models.dev's opencode-go and opencode (Zen)

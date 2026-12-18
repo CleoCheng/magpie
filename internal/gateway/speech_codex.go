@@ -25,8 +25,8 @@ import (
 	"path"
 	"strings"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // codexTranscribes reports whether p is asked for model at ChatGPT's

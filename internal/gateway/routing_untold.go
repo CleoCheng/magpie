@@ -3,7 +3,7 @@ package gateway
 import (
 	"net/http"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/access"
 )
 
 // A reply tells the agent on this computer how magpie routed it: which of

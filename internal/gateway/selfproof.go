@@ -22,7 +22,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // SelfParam is the query parameter a probe's nonce goes in. A query, not

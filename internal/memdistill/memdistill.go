@@ -33,12 +33,12 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/filelock"
-	"github.com/yetone/magpie/internal/lastgood"
-	"github.com/yetone/magpie/internal/memory"
-	"github.com/yetone/magpie/internal/sessions"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/filelock"
+	"github.com/CleoCheng/magpie/internal/lastgood"
+	"github.com/CleoCheng/magpie/internal/memory"
+	"github.com/CleoCheng/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // Complete sends one request to model, asked to reason at effort ("" the

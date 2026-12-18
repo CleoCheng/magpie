@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // Copilot CLI takes its own model providers from providers.json (BYOK, `copilot

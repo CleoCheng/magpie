@@ -23,7 +23,7 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 type modelCtxKey struct{}

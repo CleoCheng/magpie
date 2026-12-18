@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/yetone/magpie/internal/mcpauth"
-	"github.com/yetone/magpie/internal/mcpauth/mcpauthtest"
+	"github.com/CleoCheng/magpie/internal/mcpauth"
+	"github.com/CleoCheng/magpie/internal/mcpauth/mcpauthtest"
 )
 
 // The user's own app (Ampcode's static client) needs offline_access for a

@@ -33,7 +33,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 // ParkedSignIns are one computer's sign-ins of Stay's kind, kept in a

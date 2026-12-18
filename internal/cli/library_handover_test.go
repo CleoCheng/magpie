@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/library"
 )
 
 // magpie library skill hand-over / hand-back (tnt1223): a skill kept in

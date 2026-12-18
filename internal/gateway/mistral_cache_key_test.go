@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // Mistral reads prompt_cache_key to keep a conversation on the server that

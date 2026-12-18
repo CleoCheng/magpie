@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/dirent"
+	"github.com/CleoCheng/magpie/internal/dirent"
 )
 
 // Cindy (a desktop app that runs Claude Code, Codex and Pi) starts Pi with

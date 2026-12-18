@@ -3,7 +3,7 @@ package gateway
 import (
 	"net/http"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // The /v1/models formats OpenCode's magpie plugin reads (the agent

@@ -12,8 +12,8 @@ import (
 // X: Daily found 0.1.4479 and the hint said :latest).
 func TestImageIsTheReleasesOwnTag(t *testing.T) {
 	for in, want := range map[string]string{
-		"0.1.4479":  "ghcr.io/yetone/magpie:0.1.4479",
-		"v0.1.4479": "ghcr.io/yetone/magpie:0.1.4479",
+		"0.1.4479":  "ghcr.io/cleocheng/magpie:0.1.4479",
+		"v0.1.4479": "ghcr.io/cleocheng/magpie:0.1.4479",
 	} {
 		if got := Image(in); got != want {
 			t.Errorf("Image(%q) = %q, want %q", in, got, want)
@@ -27,7 +27,7 @@ func TestImageIsTheReleasesOwnTag(t *testing.T) {
 	if !regexp.MustCompile(`V="\$\{GITHUB_REF_NAME#v\}"`).Match(y) || !regexp.MustCompile(`TAGS=\(-t "\$IMAGE:\$V"\)`).Match(y) {
 		t.Error("docker.yml no longer tags each release's image with its version; Image names a tag that isn't written")
 	}
-	if !regexp.MustCompile(`IMAGE: ghcr\.io/\$\{\{ github\.repository_owner \}\}/magpie`).Match(y) || ImageRepo != "ghcr.io/yetone/magpie" {
+	if !regexp.MustCompile(`IMAGE: ghcr\.io/cleocheng/magpie`).Match(y) || ImageRepo != "ghcr.io/cleocheng/magpie" {
 		t.Error("the image docker.yml pushes isn't ImageRepo")
 	}
 }

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/agentenv"
+	"github.com/CleoCheng/magpie/internal/agentenv"
 )
 
 // homeVar is the variable Go's os.UserHomeDir reads the home folder from.

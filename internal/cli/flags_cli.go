@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/claudetui"
-	"github.com/yetone/magpie/internal/codexrelay"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/claudetui"
+	"github.com/CleoCheng/magpie/internal/codexrelay"
 )
 
 // knownFlags is every flag a magpie command takes, by its name before any

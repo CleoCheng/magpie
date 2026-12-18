@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 const bodyArrivalError = `{"error":{"message":"The request body did not arrive in time.","type":"invalid_request_error","code":"invalid_request","param":null}}`

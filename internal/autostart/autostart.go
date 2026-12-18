@@ -13,7 +13,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/appdir"
 )
 
 // Arg is what magpie is started with at login: the tray, no window.

@@ -1,0 +1,31 @@
+magpie (CleoCheng Edition)
+https://github.com/CleoCheng/magpie
+
+1. Upstream Project & Acknowledgments (MIT License)
+This repository is derived from and builds upon the open-source project magpie:
+- Upstream Project: yetone/magpie
+- Upstream Repository: https://github.com/yetone/magpie
+- Upstream Website: https://usemagpie.ai
+- Original Author: yetone (https://github.com/yetone)
+- Contributors: All 220+ open-source contributors to yetone/magpie
+  (https://github.com/yetone/magpie/graphs/contributors)
+- Synced Upstream Baseline: v0.1.6651 (commit 2cf5f35ef09add4d86eb5d5bdf613897b12688be)
+- Upstream Copyright: Copyright (c) 2026 yetone
+- License: MIT License (full text preserved in LICENSE)
+
+Our sincere respect and gratitude go to yetone and every contributor of the
+original magpie project for conceiving, architecting, and continuously refining
+the gateway, multi-agent adapters, routing engine, privacy masking pipeline,
+plugin ecosystem, UI/TUI/CLI surfaces, and test suite that make this software
+possible.
+
+2. Repository Maintainer
+- Repository: https://github.com/CleoCheng/magpie
+- Go Module: github.com/CleoCheng/magpie
+- Container Image: ghcr.io/cleocheng/magpie
+- Copyright (c) 2026 CleoCheng
+
+3. Third-Party Notices
+For licenses and notices of third-party libraries and data compiled into the
+magpie binary (including moejs, Unicode CLDR, UCD, ICU, V8, and others), see
+THIRD_PARTY_NOTICES.

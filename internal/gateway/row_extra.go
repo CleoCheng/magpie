@@ -3,7 +3,7 @@ package gateway
 import (
 	"net/http"
 
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // rowExtra is what a request's own row tells beside its record

@@ -19,7 +19,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/yetone/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/agent"
 )
 
 // fxMCPSince is the first fx that reads each entry of mcp.json on its

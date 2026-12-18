@@ -3,8 +3,8 @@ package provider
 import (
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // MediaCost is what a call to p's media model (one that draws, films,

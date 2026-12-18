@@ -30,7 +30,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // reachWait is how long the dial that tells whether a Remote magpie is

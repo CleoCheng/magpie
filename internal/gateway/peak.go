@@ -36,7 +36,7 @@ package gateway
 import (
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // peakClock is the time peak hours are read at; a test holds it.

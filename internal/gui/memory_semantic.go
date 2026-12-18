@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/memembed"
-	"github.com/yetone/magpie/internal/memory"
+	"github.com/CleoCheng/magpie/internal/memembed"
+	"github.com/CleoCheng/magpie/internal/memory"
 )
 
 // keepEmbedding reads new memories for search by meaning while the

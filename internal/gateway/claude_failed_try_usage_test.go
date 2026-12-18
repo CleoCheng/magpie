@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // A Claude subscription run that fails after Anthropic began its reply,

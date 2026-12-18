@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/artifact"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // The newest page installs as an app: its shell links a manifest and an

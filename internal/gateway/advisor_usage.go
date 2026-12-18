@@ -4,7 +4,7 @@ import (
 	"cmp"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // advisorRows are the usage rows of the advisor calls a reply says its

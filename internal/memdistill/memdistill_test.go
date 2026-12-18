@@ -13,8 +13,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/memory"
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/memory"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // sandbox points distill.json and memory.json at the test's own files,

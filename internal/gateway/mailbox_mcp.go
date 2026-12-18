@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/mailbox"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/mailbox"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // Magpie Mailbox (zhDoveLie on X) is channels the agents on this computer

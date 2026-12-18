@@ -3,7 +3,7 @@ package library
 import (
 	"fmt"
 
-	"github.com/yetone/magpie/internal/skillscan"
+	"github.com/CleoCheng/magpie/internal/skillscan"
 )
 
 // The skill check of the prompts magpie hands an agent as text, a

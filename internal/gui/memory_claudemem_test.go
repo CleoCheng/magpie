@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/memory"
-	_ "github.com/yetone/magpie/internal/sqlitedb"
+	"github.com/CleoCheng/magpie/internal/memory"
+	_ "github.com/CleoCheng/magpie/internal/sqlitedb"
 )
 
 // The Memory tab offers claude-mem's memories when claude-mem keeps some

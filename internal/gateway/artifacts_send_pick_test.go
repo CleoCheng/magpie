@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/artifact"
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // The viewer picks which agent a comment goes to (shenggxhz on X: Pi

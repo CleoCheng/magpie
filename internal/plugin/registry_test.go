@@ -11,9 +11,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/source"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/source"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // registryHome is a home of its own with no registry anywhere: none in

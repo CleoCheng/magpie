@@ -4,8 +4,8 @@ import (
 	"path/filepath"
 	"slices"
 
-	"github.com/yetone/magpie/internal/dirent"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/dirent"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // FindOne is Find for a caller that asks for one session and goes: the

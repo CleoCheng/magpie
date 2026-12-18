@@ -14,9 +14,9 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
 )
 
 // A reply from a group says which member answered it (#822): its

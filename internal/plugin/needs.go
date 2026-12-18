@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // MagpieVersion is this magpie's own version, set at start (cli.Main);

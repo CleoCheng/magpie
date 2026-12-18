@@ -18,8 +18,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/masking"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/masking"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // An agent's request that magpie holds before routing it went nowhere a

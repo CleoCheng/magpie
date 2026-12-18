@@ -27,7 +27,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/lastgood"
+	"github.com/CleoCheng/magpie/internal/lastgood"
 )
 
 // signInSeen is what magpie knows of an agent's sign-in between its looks.

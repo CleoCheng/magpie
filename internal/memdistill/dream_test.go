@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/memory"
+	"github.com/CleoCheng/magpie/internal/memory"
 )
 
 // note saves a memory written in one conversation ("s1"), as the

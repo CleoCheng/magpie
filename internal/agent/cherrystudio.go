@@ -22,9 +22,9 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/sessions"
-	_ "github.com/yetone/magpie/internal/sqlitedb"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/sessions"
+	_ "github.com/CleoCheng/magpie/internal/sqlitedb"
 )
 
 // CherryStudioScheme begins every Cherry Studio add-provider link.

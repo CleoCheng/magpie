@@ -5,9 +5,9 @@ package cli
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/applog"
-	"github.com/yetone/magpie/internal/gui"
-	"github.com/yetone/magpie/internal/shortcut"
+	"github.com/CleoCheng/magpie/internal/applog"
+	"github.com/CleoCheng/magpie/internal/gui"
+	"github.com/CleoCheng/magpie/internal/shortcut"
 )
 
 // Windows' Installed apps runs magpie's Uninstall with no console

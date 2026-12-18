@@ -16,8 +16,8 @@ import (
 	"sync"
 	"unicode/utf16"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // DeepSeek Harness (dsh) keeps a session in a folder of its own, under

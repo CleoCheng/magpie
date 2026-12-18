@@ -18,9 +18,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/applog"
-	"github.com/yetone/magpie/internal/daemon"
-	"github.com/yetone/magpie/internal/tui"
+	"github.com/CleoCheng/magpie/internal/applog"
+	"github.com/CleoCheng/magpie/internal/daemon"
+	"github.com/CleoCheng/magpie/internal/tui"
 )
 
 const logUsage = `usage: magpie log [--path] [-n N] [-f]

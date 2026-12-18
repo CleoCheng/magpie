@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/library"
 )
 
 // A server's own icon goes in through the page's POST and comes back

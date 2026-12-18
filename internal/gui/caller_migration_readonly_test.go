@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 func TestReadOnlyLANMigrationDoesNotBlockSettingsOrKeys(t *testing.T) {

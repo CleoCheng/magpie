@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // codexReads is how Codex reads a 429's body (codex-rs codex-api

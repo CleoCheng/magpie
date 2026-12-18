@@ -44,7 +44,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // PiAuthPath is pi's auth.json, where pi keeps its sign-ins; "" where pi

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/codexsummary"
+	"github.com/CleoCheng/magpie/internal/codexsummary"
 )
 
 // A local summary keeps what the user said and the summaries before it,

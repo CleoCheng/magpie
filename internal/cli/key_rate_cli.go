@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 const keyRateUsage = "magpie provider key-rate <id> [key [rate|default | factor <f>|default]]"

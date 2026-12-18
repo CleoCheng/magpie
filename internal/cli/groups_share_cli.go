@@ -8,8 +8,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/yetone/magpie/internal/groupshare"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/groupshare"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // groupShareCmd: `magpie group share <id> [--title …] [--about …] [--by …]

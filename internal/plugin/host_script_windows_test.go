@@ -6,7 +6,7 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/yetone/magpie/internal/steady"
+	"github.com/CleoCheng/magpie/internal/steady"
 )
 
 func TestHostScriptDestinationHeld(t *testing.T) {

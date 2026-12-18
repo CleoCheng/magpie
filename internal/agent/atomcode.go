@@ -23,7 +23,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // atomcodeAccount is the account table magpie writes, and atomcodeModels the

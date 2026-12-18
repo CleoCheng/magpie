@@ -3,8 +3,8 @@ package gui
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/sessions"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // A list, a manage page and a detail never read a gateway session's days,

@@ -70,7 +70,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // TakesUsageCap says whether p has usage windows a cap can hold it at: a

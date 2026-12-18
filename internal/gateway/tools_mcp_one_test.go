@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gwtool"
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/gwtool"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 func toolsPostTo(h http.Handler, path, body string) *httptest.ResponseRecorder {

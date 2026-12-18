@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/artifact"
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // stdinThread is a thread whose comment has a line break in it, as

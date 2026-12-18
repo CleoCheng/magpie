@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // sideTimedOut is why a request magpie asks of itself (an image's

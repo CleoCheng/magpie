@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/artifact"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // The comments API (docs/subsystems/artifacts.md, "Comments"): what the

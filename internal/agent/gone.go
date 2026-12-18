@@ -6,9 +6,9 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/claudecode"
-	"github.com/yetone/magpie/internal/desktopdir"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/claudecode"
+	"github.com/CleoCheng/magpie/internal/desktopdir"
 )
 
 // An agent uninstalled outside magpie leaves its folder behind (~/.dsh,

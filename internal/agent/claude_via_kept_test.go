@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // Claude Code's magpie list is kept as viaMagpie is: its model and tier

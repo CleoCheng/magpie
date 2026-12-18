@@ -33,15 +33,15 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/bridgesid"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/dirent"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
 	"github.com/klauspost/compress/zstd"
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/bridgesid"
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/dirent"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
 )
 
 // Tokens is a count of tokens. Input excludes what was read from cache.

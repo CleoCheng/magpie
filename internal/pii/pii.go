@@ -41,8 +41,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/pii/guard"
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/CleoCheng/magpie/internal/pii/guard"
+	"github.com/CleoCheng/magpie/internal/redact"
 )
 
 // The model, at a revision of LocalAI's repo, so the file is always the

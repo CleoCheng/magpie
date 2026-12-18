@@ -3,7 +3,7 @@ package agent
 import (
 	"cmp"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // decisionEndpoints are the gateway paths a decision model is asked on:

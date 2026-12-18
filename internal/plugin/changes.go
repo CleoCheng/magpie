@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/source"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/source"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // What changed in each version of the community repo's packages, for the

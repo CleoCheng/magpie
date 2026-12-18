@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/artifact"
 )
 
 // Work › Artifacts lists what agents published, newest first with each

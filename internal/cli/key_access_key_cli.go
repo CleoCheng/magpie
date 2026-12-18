@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 const keyAccessKeyUsage = "magpie provider key-access-key <id> <key> <access-key-id> <secret|-> | <id> <key> off"

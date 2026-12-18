@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/mtls"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/mtls"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // mtlsCert is a client certificate magpie issued (hhdaxia on X, #5596),

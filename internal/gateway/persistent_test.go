@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // lmio07426558 on X: GPT-6.3 Astra's Persistent, Codex's way of working on

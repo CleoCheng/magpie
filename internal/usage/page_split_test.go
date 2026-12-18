@@ -10,7 +10,7 @@ import (
 	"time"
 	"unique"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // A page's cells before the last days are kept in page-v1.json: a start

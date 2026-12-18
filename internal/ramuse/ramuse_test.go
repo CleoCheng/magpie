@@ -5,24 +5,24 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 func TestPkgOfFunc(t *testing.T) {
 	for fn, want := range map[string]string{
-		"github.com/yetone/magpie/internal/sessions.(*reader).state":         "sessions",
-		"github.com/yetone/magpie/internal/gateway.(*Server).serve.func3":    "gateway",
-		"github.com/yetone/magpie/internal/plugin/host.start":                "plugin/host",
-		"github.com/yetone/magpie/internal/usage.read[go.shape.struct {}]":   "usage",
-		"github.com/yetone/magpie/cmd/magpie.main":                           "",
-		"net/http.(*conn).serve":                                             "",
-		"runtime.malg":                                                       "",
-		"github.com/yetone/magpie/internal/dirent.Read":                      "dirent",
-		"github.com/yetone/magpie/internalx.f":                               "",
-		"github.com/other/thing/internal/sessions.(*reader).state":           "",
-		"github.com/yetone/magpie/internal/provider.init.0.func1":            "provider",
-		"github.com/yetone/magpie/internal/gui.Handler.func12.1":             "gui",
-		"github.com/yetone/magpie/internal/redact.(*masker[...]).mask.func2": "redact",
+		"github.com/CleoCheng/magpie/internal/sessions.(*reader).state":         "sessions",
+		"github.com/CleoCheng/magpie/internal/gateway.(*Server).serve.func3":    "gateway",
+		"github.com/CleoCheng/magpie/internal/plugin/host.start":                "plugin/host",
+		"github.com/CleoCheng/magpie/internal/usage.read[go.shape.struct {}]":   "usage",
+		"github.com/CleoCheng/magpie/cmd/magpie.main":                           "",
+		"net/http.(*conn).serve":                                                "",
+		"runtime.malg":                                                          "",
+		"github.com/CleoCheng/magpie/internal/dirent.Read":                      "dirent",
+		"github.com/CleoCheng/magpie/internalx.f":                               "",
+		"github.com/other/thing/internal/sessions.(*reader).state":              "",
+		"github.com/CleoCheng/magpie/internal/provider.init.0.func1":            "provider",
+		"github.com/CleoCheng/magpie/internal/gui.Handler.func12.1":             "gui",
+		"github.com/CleoCheng/magpie/internal/redact.(*masker[...]).mask.func2": "redact",
 	} {
 		if got := pkgOfFunc(fn); got != want {
 			t.Errorf("pkgOfFunc(%q) = %q, want %q", fn, got, want)

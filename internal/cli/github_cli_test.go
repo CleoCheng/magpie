@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/davsync"
+	"github.com/CleoCheng/magpie/internal/davsync"
 )
 
 func TestGitHubCmd(t *testing.T) {

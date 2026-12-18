@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/CleoCheng/magpie/internal/redact"
 )
 
 // What Find learned is kept on disk too, so that a restart doesn't ask the

@@ -14,9 +14,9 @@ import (
 
 	"golang.org/x/net/publicsuffix"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Rename gives a provider another id, the one its models are picked by

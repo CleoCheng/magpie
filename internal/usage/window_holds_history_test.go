@@ -2,7 +2,7 @@ package usage
 
 import (
 	"encoding/json"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 	"testing"
 	"time"
 )

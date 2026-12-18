@@ -10,8 +10,8 @@ import (
 	"unicode"
 	"unsafe"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // quotaModel is the model a reply's usage.quota says the request was

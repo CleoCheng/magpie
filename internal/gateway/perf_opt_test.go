@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 func TestDecodeJSONMisfitMatchesStdlib(t *testing.T) {

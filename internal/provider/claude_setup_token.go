@@ -26,7 +26,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // claudeTokenAuth is a setup-token as savedLogin.Auth keeps it.

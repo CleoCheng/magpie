@@ -22,7 +22,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/lastgood"
+	"github.com/CleoCheng/magpie/internal/lastgood"
 )
 
 const (

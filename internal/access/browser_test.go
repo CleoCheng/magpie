@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // The key a magpie from before made for the Magpie Browser extension had

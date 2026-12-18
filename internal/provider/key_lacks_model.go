@@ -3,8 +3,8 @@ package provider
 import (
 	"net/http"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // PointsSpent: AStudio's (iFlytek Astron Studio) 429 for an account

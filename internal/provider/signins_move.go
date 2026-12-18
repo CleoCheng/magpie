@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 // SignInsMove is an export moving the sign-ins a copy can't carry into

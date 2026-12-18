@@ -16,8 +16,8 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/klauspost/compress/zstd"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // NeoPengZhile's Codex session had read many images; Codex sends the

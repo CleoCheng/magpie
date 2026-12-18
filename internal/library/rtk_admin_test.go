@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/testenv"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // elevation fakes Windows' administrator prompt: writable is whether the

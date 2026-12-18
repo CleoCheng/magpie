@@ -29,8 +29,8 @@ import (
 	"log"
 	"time"
 
-	"github.com/yetone/magpie/internal/beat"
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/beat"
+	"github.com/CleoCheng/magpie/internal/filememo"
 )
 
 // Grace is how long after the last request ended sleep is still held off.

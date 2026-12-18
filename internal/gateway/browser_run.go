@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/coderun"
+	"github.com/CleoCheng/magpie/internal/coderun"
 )
 
 // The run action is the browser's code mode: a script, the body of an

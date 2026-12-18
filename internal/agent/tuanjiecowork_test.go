@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // coworkUser is a ~/.codely/settings.json as Tuanjie Cowork 2.1.6 saves

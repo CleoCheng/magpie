@@ -4,7 +4,7 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/yetone/magpie/internal/dirent"
+	"github.com/CleoCheng/magpie/internal/dirent"
 )
 
 // held is the session folders' listings kept while a request that reads

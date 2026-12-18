@@ -44,7 +44,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/tidwall/jsonc"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/appdir"
 )
 
 // Pi's words for a summary it gives its model (Pi 1.7 core/messages.js).

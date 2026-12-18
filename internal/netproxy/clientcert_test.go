@@ -15,7 +15,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/mtls"
+	"github.com/CleoCheng/magpie/internal/mtls"
 )
 
 // mtlsServer is an HTTPS server with a certificate st's CA signs, that

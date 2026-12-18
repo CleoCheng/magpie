@@ -12,11 +12,11 @@ package redact
 import (
 	"slices"
 
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/gwmw"
-	"github.com/yetone/magpie/internal/masking"
-	"github.com/yetone/magpie/internal/pluginrt"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/gwmw"
+	"github.com/CleoCheng/magpie/internal/masking"
+	"github.com/CleoCheng/magpie/internal/pluginrt"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 func init() {

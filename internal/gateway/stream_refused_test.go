@@ -8,8 +8,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // A claude-relay-service Responses endpoint answers a request for one body

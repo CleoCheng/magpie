@@ -20,8 +20,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/zipzstd"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/zipzstd"
 )
 
 // compressed already: a zstd frame of one only costs time

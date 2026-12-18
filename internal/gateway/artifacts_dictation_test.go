@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/artifact"
 )
 
 // hearCall posts a piece of recording to the artifact's dictation route

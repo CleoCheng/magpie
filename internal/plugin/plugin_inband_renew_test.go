@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // familyVendor spends a refresh token once, as WorkBuddy's does: the

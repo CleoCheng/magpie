@@ -18,8 +18,8 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/events"
 	"golang.org/x/sys/windows"
 
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // vsoullai on X (0.1.4096, Windows): the restart after an update didn't

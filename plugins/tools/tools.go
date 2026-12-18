@@ -10,9 +10,9 @@
 package tools
 
 import (
-	"github.com/yetone/magpie/internal/gwtool"
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/pluginrt"
+	"github.com/CleoCheng/magpie/internal/gwtool"
+	"github.com/CleoCheng/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/pluginrt"
 )
 
 func init() {

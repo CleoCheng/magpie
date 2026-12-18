@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 type otelAttribute struct {
@@ -64,7 +64,7 @@ func gatewayKeyAttr(a []otelAttribute, r Record) []otelAttribute {
 func otelEnvelope(signal string, data any) map[string]any {
 	return map[string]any{"resource" + signal: []any{map[string]any{
 		"resource":       map[string]any{"attributes": otelResourceAttributes()},
-		"scope" + signal: []any{map[string]any{"scope": map[string]any{"name": "github.com/yetone/magpie"}, map[string]string{"Spans": "spans", "Metrics": "metrics"}[signal]: data}},
+		"scope" + signal: []any{map[string]any{"scope": map[string]any{"name": "github.com/CleoCheng/magpie"}, map[string]string{"Spans": "spans", "Metrics": "metrics"}[signal]: data}},
 	}}}
 }
 

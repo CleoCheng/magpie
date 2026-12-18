@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // Settings › Models' Check (EV_John_Liu on X): each pipeline besides chat

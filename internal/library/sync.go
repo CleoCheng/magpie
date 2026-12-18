@@ -9,9 +9,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/mcpauth"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/mcpauth"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Result is what a change did to the agents.

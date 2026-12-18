@@ -15,10 +15,10 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/browserext"
+	"github.com/CleoCheng/magpie/internal/settings"
 	"github.com/coder/websocket"
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/browserext"
-	"github.com/yetone/magpie/internal/settings"
 )
 
 // Magpie Browser: the agents magpie serves use the user's own browser,

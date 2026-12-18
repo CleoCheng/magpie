@@ -3,7 +3,7 @@ package cli
 import (
 	"fmt"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 const endpointRateUsage = "magpie provider endpoint-rate <id> [chat|responses|anthropic|gemini [rate|default]]"

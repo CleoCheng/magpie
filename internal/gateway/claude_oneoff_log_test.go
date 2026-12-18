@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/claudetui"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/claudetui"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // A one-off interactive run that fails says why in app.log: the reason

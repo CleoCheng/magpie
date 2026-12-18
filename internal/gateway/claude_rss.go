@@ -5,7 +5,7 @@ import (
 	"log"
 	"sync"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // A Claude Code run is kept for its conversation's next turn, turn after

@@ -14,13 +14,13 @@ import (
 	"sync"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/claudecode"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/settings"
 	"github.com/tidwall/jsonc"
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/claudecode"
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/settings"
 )
 
 // billion-context (npm billion-context, its CLI bili) compresses an

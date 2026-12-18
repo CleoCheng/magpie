@@ -6,8 +6,8 @@ import (
 	"io/fs"
 	"os"
 
-	"github.com/yetone/magpie/internal/lastgood"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/lastgood"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // AuthEntries is plugin-auth.json's sign-ins by key, each as written, for

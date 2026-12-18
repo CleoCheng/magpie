@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/yetone/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/artifact"
 )
 
 // An artifact's runtime (its _api: the store, publish, assets, Claude,

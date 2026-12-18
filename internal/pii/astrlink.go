@@ -10,9 +10,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/applog"
-	"github.com/yetone/magpie/internal/pii/guard"
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/CleoCheng/magpie/internal/applog"
+	"github.com/CleoCheng/magpie/internal/pii/guard"
+	"github.com/CleoCheng/magpie/internal/redact"
 )
 
 // AstrLink Guard (QuantumNous/astrlink-guard, Apache-2.0) is the second

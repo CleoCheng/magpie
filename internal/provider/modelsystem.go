@@ -12,7 +12,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // ModelSystemPrompt is the system prompt the user gave provider pid's

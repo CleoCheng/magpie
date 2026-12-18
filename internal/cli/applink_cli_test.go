@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/agent"
 )
 
 // sungt (10-29): with nothing here to open Cindy's links, `magpie cindy

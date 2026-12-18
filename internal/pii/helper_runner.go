@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/CleoCheng/magpie/internal/redact"
 )
 
 // helperRunner runs one plugin model's detector (external.go), a program

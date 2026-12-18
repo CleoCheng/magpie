@@ -11,9 +11,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/mtls"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/mtls"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // hhdaxia on X: a Remote magpie behind mTLS took the provider's client

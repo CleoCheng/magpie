@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/gateway"
 	toml "github.com/pelletier/go-toml/v2"
-	"github.com/yetone/magpie/internal/gateway"
 )
 
 // harnessSrc is a harness whose config is TOML, as Codex's is: a provider

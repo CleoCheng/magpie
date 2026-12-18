@@ -28,7 +28,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // ModelProviderPlaceholder is what a header writes for the provider part

@@ -37,11 +37,11 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/bridgesid"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/tuidrive"
-	"github.com/yetone/magpie/internal/wslrun"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/bridgesid"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/tuidrive"
+	"github.com/CleoCheng/magpie/internal/wslrun"
 )
 
 // ReadyWait is how long Claude Code may take to show its prompt before

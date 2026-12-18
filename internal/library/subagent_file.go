@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // A subagent's own file (JonahFu on X: show where a subagent is, to edit

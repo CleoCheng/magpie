@@ -30,7 +30,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // filmsDashScope is whether p is a key of a DashScope plan that names video

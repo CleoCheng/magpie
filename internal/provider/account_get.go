@@ -12,7 +12,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/yetone/magpie/internal/netproxy"
+	"github.com/CleoCheng/magpie/internal/netproxy"
 )
 
 // An account's own read (accountJSON: a ChatGPT account's usage and its

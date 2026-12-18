@@ -29,9 +29,9 @@ import (
 	"time"
 	"unsafe"
 
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/zstdidle"
 	"github.com/klauspost/compress/zstd"
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/zstdidle"
 )
 
 const (

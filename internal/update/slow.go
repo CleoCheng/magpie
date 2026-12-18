@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/yetone/magpie/internal/source"
+	"github.com/CleoCheng/magpie/internal/source"
 )
 
 var errFasterRoute = errors.New("the other download route was faster")

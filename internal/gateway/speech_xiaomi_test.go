@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 func audioNamedFormBody(t *testing.T, filename string, audio []byte, fields ...string) ([]byte, string) {

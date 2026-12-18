@@ -18,7 +18,7 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // trackOptOut is how one server is told not to report: the variables it

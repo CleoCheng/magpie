@@ -13,7 +13,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // A Part is memory held in one place. Kind is "app" (magpie's own
@@ -170,7 +170,7 @@ func heapObjects() int64 {
 }
 
 // modulePrefix is where magpie's own packages are.
-const modulePrefix = "github.com/yetone/magpie/internal/"
+const modulePrefix = "github.com/CleoCheng/magpie/internal/"
 
 // helpers are magpie's packages that do a small job for the others: an
 // allocation made in one counts for the package that called it.
@@ -275,7 +275,7 @@ func pkgOfPC(pc uintptr) string {
 }
 
 // pkgOfFunc is the magpie package of a function's full name:
-// github.com/yetone/magpie/internal/sessions.(*reader).state is
+// github.com/CleoCheng/magpie/internal/sessions.(*reader).state is
 // "sessions", and internal/plugin/host.x is "plugin/host". magpie's
 // package paths have no dot, so the path ends at the first one.
 func pkgOfFunc(fn string) string {

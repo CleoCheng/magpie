@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/agent"
 )
 
 // TestBiliServeWithoutBiliDetectsNothing: KeepLinked runs keepBiliServe

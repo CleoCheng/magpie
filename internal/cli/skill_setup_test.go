@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/agent"
 )
 
 // skillSetupPath is the magpie-setup skill (iTokFE5B7bmR9Bg on X asked for

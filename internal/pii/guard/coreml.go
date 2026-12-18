@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/yetone/magpie/internal/pii/guard/coreml"
+	"github.com/CleoCheng/magpie/internal/pii/guard/coreml"
 )
 
 // On a Mac the encoder runs on CoreML, which puts it on the Neural Engine

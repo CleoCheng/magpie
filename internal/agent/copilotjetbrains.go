@@ -48,9 +48,9 @@ import (
 	"path/filepath"
 	"runtime"
 
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/edit"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/edit"
 )
 
 // copilotJBID is the agent's id, and what its token names.

@@ -13,7 +13,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/skillscan"
+	"github.com/CleoCheng/magpie/internal/skillscan"
 )
 
 // The skill check (狮子座 on Discord): what a skill's files tell an agent

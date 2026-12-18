@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // A project in a git repository keeps what magpie places in it out of git

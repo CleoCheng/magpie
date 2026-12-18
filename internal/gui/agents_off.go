@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // The models turned off for agents on the Gateway page's model list

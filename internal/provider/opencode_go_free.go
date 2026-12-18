@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/CleoCheng/magpie/internal/lazyre"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/lazyre"
 )
 
 // OpenCode's two gateways serve different free models. Zen's free tier

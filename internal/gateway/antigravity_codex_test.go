@@ -2,7 +2,7 @@ package gateway
 
 import (
 	"fmt"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 	"io"
 	"net/http"
 	"net/http/httptest"

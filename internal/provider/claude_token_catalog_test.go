@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/filememo"
 )
 
 // DD on Discord: a setup-token account's Claude Code was offered Claude

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
-	stats "github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/provider"
+	stats "github.com/CleoCheng/magpie/internal/usage"
 )
 
 const budgetUsage = "magpie provider budget <id> [day|week|month <amount>|off]"

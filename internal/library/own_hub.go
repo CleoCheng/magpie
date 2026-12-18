@@ -3,7 +3,7 @@ package library
 import (
 	"context"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // A Remote magpie added with a key that may use all of it is the user's

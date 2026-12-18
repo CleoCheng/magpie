@@ -24,7 +24,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // kimiStatusTable is tui.toml's table of the footer's first line.

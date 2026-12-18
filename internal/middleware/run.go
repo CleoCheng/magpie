@@ -10,8 +10,8 @@ import (
 
 	"github.com/MoeForge/moejs"
 
-	"github.com/yetone/magpie/internal/gwmw"
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/gwmw"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 func jsonMarshal(v any) ([]byte, error) { return json.Marshal(v) }

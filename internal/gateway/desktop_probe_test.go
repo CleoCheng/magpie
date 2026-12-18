@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/usage"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/usage"
 )
 
 // relayNeedsCacheKey answers as CyberCaius's AnyRouter did a request

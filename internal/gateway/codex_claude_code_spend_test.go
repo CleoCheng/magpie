@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // qingchen060106 on X (11-14): gpt-6-astra through a Codex account seemed

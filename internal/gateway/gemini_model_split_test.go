@@ -8,8 +8,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // splitRelay is a gateway that lists its models as "<provider>/<model>"

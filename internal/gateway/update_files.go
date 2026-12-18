@@ -15,8 +15,8 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // updateFile answers update.UpstreamPath.

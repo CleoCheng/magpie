@@ -43,9 +43,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/codexsummary"
+	"github.com/CleoCheng/magpie/internal/proc"
 	"github.com/google/uuid"
-	"github.com/yetone/magpie/internal/codexsummary"
-	"github.com/yetone/magpie/internal/proc"
 )
 
 // carryItem is one thing said in a conversation, in neither agent's form.

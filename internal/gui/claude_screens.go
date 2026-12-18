@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // claudeScreensFrom is the gateway the Claude editor's look at the hidden

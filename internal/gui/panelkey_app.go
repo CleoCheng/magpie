@@ -7,8 +7,8 @@ import (
 	"log"
 	"strings"
 
+	"github.com/CleoCheng/magpie/internal/settings"
 	"github.com/wailsapp/wails/v3/pkg/application"
-	"github.com/yetone/magpie/internal/settings"
 )
 
 // errPanelKeyFailed is a refusal that isn't another app's hold: a key

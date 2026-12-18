@@ -7,7 +7,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // edgeReset is the 503 ChatGPT's front (Cloudflare, then Envoy) answers,

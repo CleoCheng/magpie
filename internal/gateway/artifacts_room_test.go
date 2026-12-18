@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/artifact"
 	"github.com/coder/websocket"
-	"github.com/yetone/magpie/internal/artifact"
 )
 
 // livePage is one page's room socket, as runtime.js opens it: from its

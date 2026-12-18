@@ -3,7 +3,7 @@ package gui
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/tune"
+	"github.com/CleoCheng/magpie/internal/tune"
 )
 
 // TestCodexAsyncAt: the advice as a share of the window Codex's background

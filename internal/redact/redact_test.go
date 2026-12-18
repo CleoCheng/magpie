@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/claudeseal"
+	"github.com/CleoCheng/magpie/internal/claudeseal"
 )
 
 const (

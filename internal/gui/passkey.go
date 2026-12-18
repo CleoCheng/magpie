@@ -19,8 +19,8 @@ import (
 
 	"golang.org/x/crypto/scrypt"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Passkeys sign a browser in to magpie's page (magpie web, or the app's

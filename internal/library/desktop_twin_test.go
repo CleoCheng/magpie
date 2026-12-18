@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/desktopdir"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/desktopdir"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // twinSandbox is the sandbox with Claude Desktop and Claude Magpie, the

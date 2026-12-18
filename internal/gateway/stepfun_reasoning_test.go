@@ -7,8 +7,8 @@ import (
 	"net/url"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // StepFun's step-5 models read reasoning_content in common Chat

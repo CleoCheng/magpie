@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/usage"
-	"github.com/yetone/magpie/internal/usageapi"
+	"github.com/CleoCheng/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/usageapi"
 )
 
 // The usage stream (#6060, LoneFireBlossom's dashboard): GET

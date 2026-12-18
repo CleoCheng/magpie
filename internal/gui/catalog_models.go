@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // catalogModel is one model of the synced models.dev catalog, as the model

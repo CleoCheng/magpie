@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/filelock"
+	"github.com/CleoCheng/magpie/internal/filelock"
 )
 
 // hubo31377762 on X: switching Codex's provider between magpie and OpenAI

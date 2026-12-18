@@ -25,7 +25,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // jcodeProfile is magpie's profile's table in jcode's config.toml, and

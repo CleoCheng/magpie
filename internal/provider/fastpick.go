@@ -6,9 +6,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/codexcat"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/codexcat"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // An agent's pick of a model may be sent in its vendor's fast mode (#954),

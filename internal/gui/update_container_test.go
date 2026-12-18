@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // The Docker image runs /magpie as nonroot, in a folder it may not write
@@ -35,7 +35,7 @@ func TestUpdateInContainerSaysPullTheImage(t *testing.T) {
 	inContainer = func() bool { return true }
 	u := &updater{state: "available", latest: &update.Release{Version: "0.1.4479"}, channel: "daily"}
 	u.placeExe(exe)
-	if j := u.json(); u.exe != "" || j.Stuck != "container" || j.StuckDir != "" || j.Image != "ghcr.io/yetone/magpie:0.1.4479" {
+	if j := u.json(); u.exe != "" || j.Stuck != "container" || j.StuckDir != "" || j.Image != "ghcr.io/cleocheng/magpie:0.1.4479" {
 		t.Fatalf("in a container: exe %q, %+v", u.exe, j)
 	}
 

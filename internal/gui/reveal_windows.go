@@ -7,8 +7,8 @@ import (
 	"os"
 	"syscall"
 
+	"github.com/CleoCheng/magpie/internal/proc"
 	"github.com/wailsapp/wails/v3/pkg/application"
-	"github.com/yetone/magpie/internal/proc"
 )
 
 // revealFolder shows the folder selected in its parent's Explorer window,

@@ -23,8 +23,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // agyPrintOnlyMin is the first agy-cli that reads with `agy -p /usage`

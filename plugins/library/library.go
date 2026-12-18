@@ -4,8 +4,8 @@
 package library
 
 import (
-	lib "github.com/yetone/magpie/internal/library"
-	"github.com/yetone/magpie/internal/pluginrt"
+	lib "github.com/CleoCheng/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/pluginrt"
 )
 
 // Settings are the page's settings, at their defaults. Hide is the page's

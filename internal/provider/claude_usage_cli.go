@@ -22,7 +22,7 @@ import (
 	// and without one a reset was read in the machine's own zone
 	_ "time/tzdata"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // claudeCLIUsage runs Claude Code's /usage in configDir, or its own

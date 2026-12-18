@@ -22,7 +22,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 // pluginNowID is the model pp lists now that it listed once as id

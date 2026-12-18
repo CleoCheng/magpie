@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // Who holds the gateway's port when it can't listen there (pluoki on X:

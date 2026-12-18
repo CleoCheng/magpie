@@ -9,8 +9,8 @@ import (
 
 	"github.com/pelletier/go-toml/v2/unstable"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/filememo"
 )
 
 // What magpie's Library writes in each folder an agent shares with an app

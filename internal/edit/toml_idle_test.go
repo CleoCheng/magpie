@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/filememo"
 )
 
 // Once nothing has used a file's whole parse for tomlIdle it is let go,

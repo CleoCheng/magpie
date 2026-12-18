@@ -15,7 +15,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // fakeAvibe is Avibe's internal Model Hub API (core/handlers/model_hub/

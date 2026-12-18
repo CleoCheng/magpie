@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/skillscan"
+	"github.com/CleoCheng/magpie/internal/skillscan"
 )
 
 // A prompt handed to agents as text gets the skill's text rules (gandli

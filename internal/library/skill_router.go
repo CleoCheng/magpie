@@ -60,11 +60,11 @@ import (
 	"sync/atomic"
 	"unicode"
 
+	"github.com/CleoCheng/magpie/internal/capre"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/settings"
 	"github.com/tidwall/jsonc"
-	"github.com/yetone/magpie/internal/capre"
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/sessions"
-	"github.com/yetone/magpie/internal/settings"
 )
 
 // RouterSkill is the name of the one skill the router gives an agent,

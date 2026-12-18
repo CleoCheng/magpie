@@ -4,7 +4,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // notAnAPIReply turns a 2xx reply that can't be a model API's answer into

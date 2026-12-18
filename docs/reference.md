@@ -4389,7 +4389,7 @@ hour. A release is never marked prerelease for this.
 From source:
 
 ```sh
-go install github.com/yetone/magpie@latest
+go install github.com/CleoCheng/magpie@latest
 ```
 
 or build locally:
@@ -4713,7 +4713,7 @@ An example Docker Compose project is:
 ```yaml
 services:
   magpie:
-    image: ghcr.io/yetone/magpie:latest
+    image: ghcr.io/cleocheng/magpie:latest
     restart: unless-stopped
     ports:
       # 127.0.0.1: the host alone; every caller outside the container needs a gateway key.
@@ -4753,7 +4753,7 @@ it in Settings › About › Advanced › Update webhook (shown in a container
 only), or with `MAGPIE_UPDATE_HOOK` and, when it needs one,
 `MAGPIE_UPDATE_HOOK_TOKEN` (one set in Settings comes first). magpie POSTs
 it `{"version": "0.1.N", "current": "0.1.M", "image":
-"ghcr.io/yetone/magpie:0.1.N"}` as JSON, with `Authorization: Bearer
+"ghcr.io/cleocheng/magpie:0.1.N"}` as JSON, with `Authorization: Bearer
 <token>` when a token is set, follows no redirect, and counts only a 2xx
 answer as taken. The version row says what came back: the answer's status,
 no answer in 3 minutes (Watchtower answers only once it has recreated the
@@ -4831,7 +4831,7 @@ application:
     - /magpie-ca.crt
 services:
   magpie:
-    image: ghcr.io/yetone/magpie:0.1.N
+    image: ghcr.io/cleocheng/magpie:0.1.N
     command: web --addr 0.0.0.0:3430 --no-open
     environment:
       - MAGPIE_WEB_SIGN_IN=lazycat

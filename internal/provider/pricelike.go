@@ -1,7 +1,7 @@
 package provider
 
 import (
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // PricedModels are the models a model no list prices can be priced like

@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/agent"
 	"github.com/pelletier/go-toml/v2"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/jsonc"
-	"github.com/yetone/magpie/internal/agent"
 )
 
 func claudeEnv(t *testing.T, p string) map[string]string {

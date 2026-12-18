@@ -15,8 +15,8 @@ import (
 	ole "github.com/go-ole/go-ole"
 	"golang.org/x/sys/windows"
 
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // askInstallFolder has update.Settle ask where to install, in the

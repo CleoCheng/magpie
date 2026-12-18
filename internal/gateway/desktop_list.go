@@ -8,7 +8,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // A model the user picks for one of Claude Desktop's tiers is, for the

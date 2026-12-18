@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/davsync"
+	"github.com/CleoCheng/magpie/internal/davsync"
 )
 
 // magpie github set commit-as= names who the sync's commits are by

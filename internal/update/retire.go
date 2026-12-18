@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // retiredName is the folder beside the app where Install moves the copy

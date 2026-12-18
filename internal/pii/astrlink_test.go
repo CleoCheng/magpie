@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/pii/guard"
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/CleoCheng/magpie/internal/pii/guard"
+	"github.com/CleoCheng/magpie/internal/redact"
 )
 
 // guardSandbox gives AstrLink Guard a folder of the test's own, and

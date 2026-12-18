@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/appdir"
 )
 
 // childEnv has the test binary, started again by an unended-run test,
@@ -275,9 +275,9 @@ func TestCrashedIn(t *testing.T) {
 		"",
 		"runtime.cgocall(0x7ff6d9b3c2a0, 0xc000a3f1c8)",
 		"syscall.SyscallN(0x7ffb07712345, {0xc000a3f2a8, 0x1, 0x1})",
-		"github.com/yetone/magpie/internal/pii/guard/levelzero.zeCall(0x7ffb07712345, {0xc000a3f2a8, 0x1, 0x1})",
+		"github.com/CleoCheng/magpie/internal/pii/guard/levelzero.zeCall(0x7ffb07712345, {0xc000a3f2a8, 0x1, 0x1})",
 		"\tD:/a/magpie/magpie/internal/pii/guard/levelzero/levelzero_windows.go:35 +0x52",
-		"github.com/yetone/magpie/internal/pii/guard/levelzero.handles.close({0x1, 0x2, 0x40000006, 0x4})",
+		"github.com/CleoCheng/magpie/internal/pii/guard/levelzero.handles.close({0x1, 0x2, 0x40000006, 0x4})",
 		"\tD:/a/magpie/magpie/internal/pii/guard/levelzero/levelzero_ze.go:563 +0x8d",
 		"runtime.callCleanup",
 		"2026/12/03 12:00:00 magpie 0.1.5867 started (app, pid 9, windows/amd64); this log: x",

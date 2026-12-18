@@ -1,6 +1,6 @@
 package agent
 
-import "github.com/yetone/magpie/internal/update"
+import "github.com/CleoCheng/magpie/internal/update"
 
 // writable says whether this user can write in dir. npm's global folder is
 // the user's own (%APPDATA%\npm) by default, but Node.js's own folder

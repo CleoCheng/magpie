@@ -10,7 +10,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // statsAnswer writes the stats answer a day at a time, and the answer is

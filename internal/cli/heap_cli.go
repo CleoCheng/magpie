@@ -17,8 +17,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/ramuse"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/ramuse"
 )
 
 const heapUsage = `usage: magpie heap [<file>]

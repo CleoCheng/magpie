@@ -8,8 +8,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // A folder on the way to magpie's own that this user can't write — most

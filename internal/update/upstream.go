@@ -37,7 +37,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/appdir"
 )
 
 // UpstreamPath is where a magpie's gateway serves a release's file it has,

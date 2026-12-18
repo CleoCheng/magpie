@@ -44,7 +44,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // vibeID is Mistral Vibe's id; Avibe (avibe.go) is another program whose

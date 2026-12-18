@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/agent"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/jsonc"
-	"github.com/yetone/magpie/internal/agent"
 )
 
 // zcodeHere makes ZCode an agent of this sandbox: its app, its v2 data

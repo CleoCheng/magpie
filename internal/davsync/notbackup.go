@@ -15,9 +15,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/CleoCheng/magpie/internal/backup"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 	"github.com/klauspost/compress/zstd"
-	"github.com/yetone/magpie/internal/backup"
-	"github.com/yetone/magpie/internal/lazyre"
 )
 
 // ServerFile is what the server held, or answered with, where the backup

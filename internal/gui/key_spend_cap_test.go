@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/fx"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/fx"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // A key's spend cap through the GUI's own routes: provider/keyspendcap

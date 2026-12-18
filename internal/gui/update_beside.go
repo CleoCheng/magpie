@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // restartBeside answers the gateway's RestartPath: `magpie update`, run in

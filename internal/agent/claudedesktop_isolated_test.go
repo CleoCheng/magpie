@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/desktopdir"
-	"github.com/yetone/magpie/internal/desktopiso"
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/desktopdir"
+	"github.com/CleoCheng/magpie/internal/desktopiso"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // isolatedSandbox is desktopSandbox on a Mac, with the user's choice held

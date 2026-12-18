@@ -11,7 +11,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // jinaUp is api.jina.ai as its own OpenAPI spec (api.jina.ai/openapi.json,

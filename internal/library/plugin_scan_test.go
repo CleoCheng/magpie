@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/skillscan"
+	"github.com/CleoCheng/magpie/internal/skillscan"
 )
 
 // An OpenCode plugin's package is read in plugin mode, its own files

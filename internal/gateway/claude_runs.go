@@ -31,8 +31,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/claudetui"
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/CleoCheng/magpie/internal/claudetui"
+	"github.com/CleoCheng/magpie/internal/redact"
 )
 
 // ClaudeRunsPath is where the gateway lists its Claude Code runs.

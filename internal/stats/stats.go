@@ -25,11 +25,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/groupshare"
-	"github.com/yetone/magpie/internal/libshare"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/groupshare"
+	"github.com/CleoCheng/magpie/internal/libshare"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // Key is the Magpie project's key on PostHog: it can send events there and

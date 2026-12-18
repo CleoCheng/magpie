@@ -17,8 +17,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/dirent"
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/dirent"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // The Codex app greys its Send for every model, magpie's too, while the

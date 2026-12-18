@@ -31,8 +31,8 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/yetone/magpie/internal/netproxy"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/netproxy"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // ModelProxyGlobal is ModelProxies' word for the proxy in Settings.

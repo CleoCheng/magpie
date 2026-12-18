@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/filelock"
+	"github.com/CleoCheng/magpie/internal/filelock"
 )
 
 // anotherMagpieRefreshing holds lock as another magpie mid-refresh would

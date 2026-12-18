@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yetone/magpie/internal/desktopiso"
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/desktopiso"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // bundleOf is the Mac app exe is in: the outermost ".app" folder on its

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // Toby5080 on X, Maxxxxx-Wang in #7107: Qoder CN's calls through magpie were

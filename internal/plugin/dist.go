@@ -18,9 +18,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/source"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/source"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // The community repo's dist branch: every version of each

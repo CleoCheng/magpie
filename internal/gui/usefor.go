@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // What the user does with magpie (the onboarding sheet, usefor.js):

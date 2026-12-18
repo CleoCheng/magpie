@@ -3,7 +3,7 @@ package usageapi
 import (
 	"context"
 
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // The request feed as GET /v1/magpie/usage/requests?cursor= tells it

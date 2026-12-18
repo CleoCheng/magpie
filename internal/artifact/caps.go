@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // Capabilities (docs/subsystems/artifacts.md, "Page runtime"): what a page

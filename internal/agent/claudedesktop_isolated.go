@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/desktopdir"
-	"github.com/yetone/magpie/internal/desktopiso"
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/desktopdir"
+	"github.com/CleoCheng/magpie/internal/desktopiso"
+	"github.com/CleoCheng/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // The isolated Claude Desktop (#5671, baranwang on X): on a Mac magpie can

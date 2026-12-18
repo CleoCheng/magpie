@@ -14,8 +14,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/wslrun"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/wslrun"
 )
 
 // wslCommand starts a check's command in t's distro; a var for tests.

@@ -8,8 +8,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/davsync"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/davsync"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // azureServer is the emulator's Blob service for the account

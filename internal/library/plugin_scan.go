@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/yetone/magpie/internal/skillscan"
+	"github.com/CleoCheng/magpie/internal/skillscan"
 )
 
 // The plugin check (gandli on X): the skill check's rules, read over a

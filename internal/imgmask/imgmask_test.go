@@ -21,7 +21,7 @@ import (
 	"golang.org/x/image/font/opentype"
 	"golang.org/x/image/math/fixed"
 
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/CleoCheng/magpie/internal/redact"
 )
 
 // The values the fixtures show: a made-up key, an email and a phone

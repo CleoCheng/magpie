@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/klauspost/compress/zstd"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 func TestRequestBodyTooLarge(t *testing.T) {

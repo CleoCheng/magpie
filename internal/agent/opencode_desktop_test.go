@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/proc"
 	"github.com/google/uuid"
-	"github.com/yetone/magpie/internal/proc"
 )
 
 // runeAppPlist is the Info.plist OpenCode (Rune)'s build-app.sh writes

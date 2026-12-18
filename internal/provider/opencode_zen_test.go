@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/catalog"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/catalog"
 )
 
 // OpenCode Zen's free models are listed: magpie asks them as OpenCode does

@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"slices"
 
-	"github.com/yetone/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/library"
 )
 
 // The management API's Library routes (new_niu_ma on X): the Library's

@@ -5,9 +5,9 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/yetone/magpie/internal/daemon"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/daemon"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // updateBase is where `magpie update` asks the running magpie to restart.

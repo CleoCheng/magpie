@@ -9,7 +9,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // copyImageOS puts a PNG on the system's clipboard with the system's own

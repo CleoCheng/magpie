@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/mcpauth/mcpauthtest"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/mcpauth/mcpauthtest"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // keyHeldToMCP is a gateway key (and its secret) held to the MCP servers

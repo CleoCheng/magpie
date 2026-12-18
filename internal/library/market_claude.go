@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/source"
+	"github.com/CleoCheng/magpie/internal/source"
 )
 
 // The Claude plugins market: the plugins of Claude Code's own official

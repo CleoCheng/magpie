@@ -10,7 +10,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/access"
 )
 
 // A gateway key held to some MCP servers and tools (access.Key.MCP,

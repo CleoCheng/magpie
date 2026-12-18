@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // imageAsk is #3820's request (GuoJinguang): a frame and the words to redraw

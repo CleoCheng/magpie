@@ -10,11 +10,11 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/agentplug"
-	"github.com/yetone/magpie/internal/codexcat"
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/lastgood"
+	"github.com/CleoCheng/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/agentplug"
+	"github.com/CleoCheng/magpie/internal/codexcat"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/lastgood"
 )
 
 // Codex's profile-only wiring (hpnjstar on X: `codex -p magpie` on magpie,

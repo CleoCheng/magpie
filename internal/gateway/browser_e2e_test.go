@@ -23,7 +23,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/browserext"
+	"github.com/CleoCheng/magpie/internal/browserext"
 )
 
 // The fixture page the real browser works in, served from this test.

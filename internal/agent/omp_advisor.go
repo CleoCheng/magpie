@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // omp's advisor (src/advisor in @oh-my-pi/pi-coding-agent): a second model,

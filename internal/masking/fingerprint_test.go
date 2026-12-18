@@ -3,8 +3,8 @@ package masking
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/pii"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/pii"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Fingerprint is the same for settings that mask alike and differs for

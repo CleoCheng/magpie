@@ -3,8 +3,8 @@ package tui
 import (
 	"slices"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // usageShown is the cards the Usage page leaves as the app's Overview does

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agentplug"
+	"github.com/CleoCheng/magpie/internal/agentplug"
 )
 
 // agyLaunchDesc is agent-agy's launch: the gateway in env, magpie's own

@@ -6,7 +6,7 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // OpenCode 2 reads OpenCode 1's config and turns it into its own words as

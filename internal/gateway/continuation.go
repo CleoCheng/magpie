@@ -30,7 +30,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // streamRetries is how many times a cut reply is asked to go on before it

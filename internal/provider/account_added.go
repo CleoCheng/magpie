@@ -5,7 +5,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // A model the user added to some of a provider's accounts or keys

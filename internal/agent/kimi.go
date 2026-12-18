@@ -21,7 +21,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // kimiModelTable is the header prefix of every model table magpie writes.

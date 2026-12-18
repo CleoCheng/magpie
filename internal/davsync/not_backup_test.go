@@ -12,10 +12,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/backup"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
 	"github.com/klauspost/compress/zstd"
-	"github.com/yetone/magpie/internal/backup"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
 )
 
 // "not a magpie backup" was all a sync said whatever the server sent where

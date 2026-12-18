@@ -4,7 +4,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/uninstall"
+	"github.com/CleoCheng/magpie/internal/uninstall"
 )
 
 // what Settings › Uninstall magpie asks of the system; the tests put

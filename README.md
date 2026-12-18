@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://usemagpie.ai"><img src="site/public/img/icon-256.png" width="112" alt="magpie"></a>
+<a href="https://github.com/CleoCheng/magpie"><img src="site/public/img/icon-256.png" width="112" alt="magpie"></a>
 
 # magpie
 
@@ -10,18 +10,13 @@
 Add every plan you pay for once, and every agent can use all of them.<br>
 No plan stays locked to the agent you bought it for, and when one runs out, the next takes over.
 
-[![Release](https://img.shields.io/github/v/release/yetone/magpie-releases?label=release&color=111111)](https://github.com/yetone/magpie-releases/releases/latest) [![Stars](https://img.shields.io/github/stars/yetone/magpie?style=flat&color=111111)](https://github.com/yetone/magpie/stargazers) [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/vGSnD3ZKQF) [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
+[![Stars](https://img.shields.io/github/stars/CleoCheng/magpie?style=flat&color=111111)](https://github.com/CleoCheng/magpie/stargazers) [![Upstream](https://img.shields.io/badge/upstream-yetone%2Fmagpie-111111?logo=github)](https://github.com/yetone/magpie) [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
 ![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white) ![Windows](https://img.shields.io/badge/Windows-0078D4?logo=windows&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black) ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) ![Termux](https://img.shields.io/badge/Termux-000000?logo=android&logoColor=white)
 
-Thanks to [Kimi](https://usemagpie.ai/go/kimi/readme) for supporting magpie and the open source community.
+> Maintained by **[CleoCheng](https://github.com/CleoCheng)** as a derivative repository based on **[yetone/magpie](https://github.com/yetone/magpie)** (MIT License).<br>
+> Deep respect and gratitude to original author **[yetone](https://github.com/yetone)** and all **[220+ contributors](https://github.com/yetone/magpie/graphs/contributors)** — see [Attribution & Acknowledgments](#attribution--acknowledgments) and [NOTICE](NOTICE).
 
-<sub>Sponsors</sub>
-
-<a href="https://usemagpie.ai/go/wandapi/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-wandapi-dark.svg"><img src="site/public/img/sponsor-wandapi.svg" width="200" height="50" alt="WandAPI"></picture></a>&emsp;&emsp;<a href="https://usemagpie.ai/go/aigocode/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-aigocode-readme-dark.png"><img src="site/public/img/sponsor-aigocode-readme.png" width="200" height="50" alt="AIGoCode"></picture></a><br>
-<a href="https://usemagpie.ai/go/modelgo/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-modelgo-dark.svg"><img src="site/public/img/sponsor-modelgo.svg" width="200" height="50" alt="ModelGo"></picture></a>&emsp;&emsp;<a href="https://usemagpie.ai/go/x6ai/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-x6ai-dark.svg"><img src="site/public/img/sponsor-x6ai.svg" width="200" height="50" alt="x6.ai"></picture></a><br>
-<a href="https://usemagpie.ai/go/ccodes/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-ccodes-dark.png"><img src="site/public/img/sponsor-ccodes.png" width="200" height="50" alt="Ccode-AI"></picture></a>
-
-**[Website](https://usemagpie.ai)** &nbsp;·&nbsp; **[Download](https://usemagpie.ai/#get)** &nbsp;·&nbsp; **[Docs](https://usemagpie.ai/docs/start)** &nbsp;·&nbsp; **[Reference](docs/reference.md)** &nbsp;·&nbsp; **[Plugins](https://github.com/magpie-community/plugins)** &nbsp;·&nbsp; **[Discord](https://discord.gg/vGSnD3ZKQF)** &nbsp;·&nbsp; **English** · [简体中文](README.zh-CN.md)
+**[Repository](https://github.com/CleoCheng/magpie)** &nbsp;·&nbsp; **[Issues](https://github.com/CleoCheng/magpie/issues)** &nbsp;·&nbsp; **[Reference](docs/reference.md)** &nbsp;·&nbsp; **[Upstream Project](https://github.com/yetone/magpie)** &nbsp;·&nbsp; **[Upstream Docs](https://usemagpie.ai/docs/start)** &nbsp;·&nbsp; **[Plugins](https://github.com/magpie-community/plugins)** &nbsp;·&nbsp; **English** · [简体中文](README.zh-CN.md)
 
 <br>
 
@@ -49,13 +44,21 @@ Runs on macOS, Windows and Linux (menu bar app, window, TUI, web UI and CLI), in
 
 ## Quick start
 
-**1 · Install.** Download the app from **[usemagpie.ai](https://usemagpie.ai)**, or run:
+**1 · Install.** Install directly from this repository with Go, build from source, or run via Docker:
 
 ```sh
-curl -fsSL https://usemagpie.ai/install.sh | sh
+go install github.com/CleoCheng/magpie@latest
 ```
 
-<sub>Mac builds are signed and notarised, every release file carries a GitHub Actions build attestation (`gh attestation verify <file> -R yetone/magpie-releases`), and every build updates itself. On Linux the script installs the desktop app, and on a desktop without WebKitGTK 4.1 installs it first with your package manager (sudo asks for your password); with no desktop, or no terminal to ask at, it installs the terminal build and says which package to add. `--gui` or `--tui` chooses. Behind a firewall, use `--proxy` or `--mirror`. With Nix, `nix profile install github:yetone/magpie-releases` (`#magpie-cli` for the terminal build; Linux and Apple silicon Macs, updated with each release). Or `go install github.com/yetone/magpie@latest`, or the [Docker image](https://usemagpie.ai/docs/docker). Remove magpie with `curl -fsSL https://usemagpie.ai/install.sh | sh -s -- --uninstall`: it puts your agents back as they were, then takes off what the script installed (with magpie deleted already, it downloads one to put them back); your settings in `~/.config/magpie` stay unless you add `--purge`.</sub>
+```sh
+# Or build locally from source
+git clone https://github.com/CleoCheng/magpie.git
+cd magpie
+make build   # desktop app (requires cgo + platform webview)
+make cli     # terminal-only build (CGO_ENABLED=0)
+```
+
+<sub>You can also use the container image `ghcr.io/cleocheng/magpie` (see [Docker docs](docs/reference.md)), or obtain upstream prebuilt signed installers from the original project at [yetone/magpie](https://github.com/yetone/magpie) / [usemagpie.ai](https://usemagpie.ai).</sub>
 
 **2 · Add a provider.** Open magpie and go to **Providers → Add provider**. Pick a preset and paste a key, or sign in with a subscription.
 
@@ -270,7 +273,7 @@ Find them under Plugins › Discover › Gateway middleware. See [Gateway middle
 | :-- | :-- |
 | **Local network** | Turn on *Share on local network* and give each client a named gateway key with its own daily, weekly or monthly token and cost limit |
 | **[Remote magpie](https://usemagpie.ai/docs/remote)** | A laptop uses the providers, accounts and groups of the magpie on your desktop, and still wires its own agents |
-| **[Docker](https://usemagpie.ai/docs/docker)** | Run `ghcr.io/yetone/magpie` on a server or a NAS and manage it from the web UI |
+| **[Docker](https://usemagpie.ai/docs/docker)** | Run `ghcr.io/cleocheng/magpie` on a server or a NAS and manage it from the web UI |
 | **Sync** | Back up to a file, or sync machines over WebDAV (Nutstore, Nextcloud…), S3, or an encrypted GitHub repository backup |
 
 ### Also
@@ -300,21 +303,36 @@ Your prompts, replies, keys and accounts go only to the providers you use, and w
 
 ## Community
 
-Questions, ideas, or a model that won't show up? Tell us on **[Discord](https://discord.gg/vGSnD3ZKQF)**. That is where feedback goes.
+Questions, ideas, or issues regarding this repository? Open an issue at **[CleoCheng/magpie/issues](https://github.com/CleoCheng/magpie/issues)**. For upstream community discussions, you can also visit the original project at **[yetone/magpie](https://github.com/yetone/magpie)** or its **[Discord](https://discord.gg/vGSnD3ZKQF)**.
 
-**This repository doesn't take pull requests.** Only maintainers can open them. If you'd like a fix or a feature, describe it on Discord and we'll build it.
+If this project is helpful to you, **a ⭐ on both [CleoCheng/magpie](https://github.com/CleoCheng/magpie) and the upstream [yetone/magpie](https://github.com/yetone/magpie) is greatly appreciated.**
 
-If magpie saved you from editing one more config file, **a ⭐ helps others find it.**
-
-<a href="https://star-history.com/#yetone/magpie&Date">
+<a href="https://star-history.com/#CleoCheng/magpie&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=yetone/magpie&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=yetone/magpie&type=Date" width="600" alt="Star history">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=CleoCheng/magpie&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=CleoCheng/magpie&type=Date" width="600" alt="Star history">
   </picture>
 </a>
 
+## Attribution & Acknowledgments
+
+This repository is derived from and builds upon the outstanding open-source project **[yetone/magpie](https://github.com/yetone/magpie)** (MIT License, synced from upstream baseline `v0.1.6651` / commit `2cf5f35`).
+
+We extend our sincerest respect and gratitude to:
+
+- **Original Author — [yetone](https://github.com/yetone)** for conceiving, architecting, and leading the development of magpie, its multi-protocol local gateway, subscription pooling, smart routing engine, privacy masking pipeline, plugin ecosystem, and multi-platform desktop/TUI/CLI experience.
+- **All [220+ Open-Source Contributors](https://github.com/yetone/magpie/graphs/contributors)** who have generously contributed code, agent adapters, plugins, bug fixes, tests, documentation, translations, and feedback to the upstream project.
+
+Key links:
+
+- Upstream Repository: <https://github.com/yetone/magpie>
+- Upstream Website: <https://usemagpie.ai>
+- Upstream Contributors: <https://github.com/yetone/magpie/graphs/contributors>
+- This Repository: <https://github.com/CleoCheng/magpie>
+- Detailed attribution and copyright notice: [NOTICE](NOTICE) · [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) — Copyright (c) 2026 yetone & Copyright (c) 2026 CleoCheng. Full license text is in [LICENSE](LICENSE), upstream attribution in [NOTICE](NOTICE), and third-party component notices in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
 
 magpie is not affiliated with [Apache Magpie](https://magpie.apache.org) or the [Apache Software Foundation](https://apache.org).

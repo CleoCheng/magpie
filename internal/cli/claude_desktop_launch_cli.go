@@ -6,7 +6,7 @@ import (
 	"os"
 	"slices"
 
-	"github.com/yetone/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/agent"
 )
 
 // `magpie claude-desktop launcher [add|remove]` is the isolated Claude

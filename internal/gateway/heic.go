@@ -15,7 +15,7 @@ import (
 
 	"github.com/gen2brain/h265/heic"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // An iPhone's photos are HEIC, and an agent sends one dragged in as it is

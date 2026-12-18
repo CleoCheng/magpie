@@ -10,10 +10,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/groupshare"
-	"github.com/yetone/magpie/internal/libshare"
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/groupshare"
+	"github.com/CleoCheng/magpie/internal/libshare"
+	"github.com/CleoCheng/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // An import link (magpie://import?…, see provider.ParseImport) is parsed

@@ -6,11 +6,11 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/autostart"
-	"github.com/yetone/magpie/internal/daemon"
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/autostart"
+	"github.com/CleoCheng/magpie/internal/daemon"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // On Linux with no desktop session (a WSL distro, a server over SSH)

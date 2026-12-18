@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/sqlitedb"
+	"github.com/CleoCheng/magpie/internal/sqlitedb"
 )
 
 // What context-mode kept out of its agents' context, read from its own

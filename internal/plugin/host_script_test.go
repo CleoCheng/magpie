@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/steady"
+	"github.com/CleoCheng/magpie/internal/steady"
 )
 
 func TestHostScriptConcurrent(t *testing.T) {

@@ -17,7 +17,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/source"
+	"github.com/CleoCheng/magpie/internal/source"
 )
 
 // ---- fetching only a repository's skills ----------------------------------

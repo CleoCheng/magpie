@@ -1,6 +1,6 @@
 package provider
 
-import "github.com/yetone/magpie/internal/plugin"
+import "github.com/CleoCheng/magpie/internal/plugin"
 
 // PluginRiskNote is what magpie says before a first account of a plugin's
 // provider is signed in, when the plugin's package.json declares that its

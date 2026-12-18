@@ -16,7 +16,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // claudeFolderOf is the Claude Code config folder a session file at path

@@ -61,7 +61,7 @@ const strings = [
 
 const rows = [
   remote("home", "Home", { remoteUpdate: { say: "updating to {v}", tip: strings[2], v: "v0.1.200" } }),
-  remote("nas", "NAS", { remoteUpdate: { say: "can't update itself", tip: strings[8], v: "v0.1.200", image: "ghcr.io/yetone/magpie:0.1.200" } }),
+  remote("nas", "NAS", { remoteUpdate: { say: "can't update itself", tip: strings[8], v: "v0.1.200", image: "ghcr.io/cleocheng/magpie:0.1.200" } }),
   remote("arch", "Arch", { remoteUpdate: { say: "can't update itself", tip: strings[10], manager: "pacman", cmd: "yay -S magpie-bin" } }),
   remote("lab", "Lab", { remoteUpdate: { say: "automatic updates off", tip: strings[4] } }),
   remote("old", "Old", { remoteUpdate: { say: "update it there", tip: strings[6] } }),

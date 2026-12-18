@@ -40,7 +40,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // agyFamily and agyEnvOf are how agy's processes are listed and told

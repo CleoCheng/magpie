@@ -27,7 +27,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // dashScopeDraws is whether model draws on DashScope's multimodal-

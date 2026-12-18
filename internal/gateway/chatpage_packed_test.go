@@ -11,7 +11,7 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/yetone/magpie/internal/zipzstd"
+	"github.com/CleoCheng/magpie/internal/zipzstd"
 )
 
 // chatDemoRelease is the release's zip, from the tree: a release build

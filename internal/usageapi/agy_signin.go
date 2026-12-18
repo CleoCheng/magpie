@@ -3,8 +3,8 @@ package usageapi
 import (
 	"log"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/sessions"
 )
 
 // A call agy or the Antigravity app made on its own (with "Only switch

@@ -112,7 +112,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       const view = page.locator("#view-library");
       const sideways = () => page.evaluate(() => document.documentElement.scrollWidth > innerWidth
         || [...document.querySelectorAll("#modal .lib-scan, #modal .lib-scan *")].some((e) => e.getBoundingClientRect().right > document.querySelector("#modal .dialog").getBoundingClientRect().right + 1));
-      const ISSUE_URL = "https://github.com/yetone/magpie/issues/new";
+      const ISSUE_URL = "https://github.com/CleoCheng/magpie/issues/new";
 
       // the library: steal warns, fs has nothing, a plugin's isn't asked
       const row = (name) => view.locator(`.lib-server[data-server="${name}"]`);

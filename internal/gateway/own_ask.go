@@ -3,7 +3,7 @@ package gateway
 import (
 	"slices"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // AskProtocol is the API magpie's own ask of model ("<provider>/<model>")

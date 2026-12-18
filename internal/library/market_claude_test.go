@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/source"
+	"github.com/CleoCheng/magpie/internal/source"
 )
 
 // claudeForget empties the market's memory, before the test and after it.

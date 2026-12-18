@@ -21,7 +21,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/yetone/magpie/internal/conptypair"
+	"github.com/CleoCheng/magpie/internal/conptypair"
 )
 
 const out = "internal/conptypair"

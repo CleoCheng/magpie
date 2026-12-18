@@ -20,7 +20,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/zipzstd"
+	"github.com/CleoCheng/magpie/internal/zipzstd"
 )
 
 // already compressed: deflating them only costs time

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // How WebKitGTK draws the pages, set in the environment before the app

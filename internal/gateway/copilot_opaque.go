@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
 )
 
 // Copilot's Chat API sends a reply's reasoning sealed, as

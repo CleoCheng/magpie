@@ -52,8 +52,8 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // openSpeechRoot is where an Agent Plan's speech is asked; a test points

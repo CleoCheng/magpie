@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // Agents on other computers (#8318, phase 1; AGI_on_the_way on X,

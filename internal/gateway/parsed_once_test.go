@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // forgetParsed empties parsedMemo, for a read that finds nothing kept.

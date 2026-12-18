@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // updateProgressOut is where `magpie update` draws its download's

@@ -7,8 +7,8 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // lsregister is the tool that edits LaunchServices' list of apps; -u on a

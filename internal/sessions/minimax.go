@@ -10,7 +10,7 @@ import (
 	"sync"
 	"unicode/utf16"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // MiniMax Code's sessions, its desktop app's and its CLI's (zyh6036 on X:

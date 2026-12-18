@@ -4,8 +4,8 @@ import (
 	"log"
 	"time"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Settings › General › Put agents back when quitting (tudjam17795 on X:

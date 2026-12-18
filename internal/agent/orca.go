@@ -10,9 +10,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/agentplug"
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/agentplug"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // Orca (orca.dev, github.com/stablyai/orca, read at v1.4.290) is a

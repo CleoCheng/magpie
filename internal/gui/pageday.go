@@ -7,10 +7,10 @@ import (
 	"path"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/usage"
-	"github.com/yetone/magpie/internal/usageapi"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/usageapi"
 )
 
 // The usage:day read (plugin.PageReads): a day of usage for a plugin's

@@ -6,9 +6,9 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/usage"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/usage"
 )
 
 // A Claude Code clone is an agent that sends Claude Code's own headers,

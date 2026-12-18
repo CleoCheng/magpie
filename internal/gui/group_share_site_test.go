@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/groupshare"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/groupshare"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // shareSite is usemagpie.ai's groups API, held in memory: one group can

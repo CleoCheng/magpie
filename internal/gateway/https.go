@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/mtls"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/mtls"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // HTTPS for other computers without a certificate of a server's own

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/filelock"
+	"github.com/CleoCheng/magpie/internal/filelock"
 )
 
 // A Kubernetes rolling update runs the new pod beside the old one on one

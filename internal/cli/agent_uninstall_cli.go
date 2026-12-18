@@ -8,8 +8,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/yetone/magpie/internal/agent"
-	"github.com/yetone/magpie/internal/gui"
+	"github.com/CleoCheng/magpie/internal/agent"
+	"github.com/CleoCheng/magpie/internal/gui"
 )
 
 // agentUninstallUsage is `magpie agents uninstall --help`.

@@ -85,7 +85,7 @@ func docsIndexHere() error {
 	}
 	for {
 		if b, err := os.ReadFile(filepath.Join(dir, "go.mod")); err == nil {
-			if !strings.HasPrefix(string(b), "module github.com/yetone/magpie\n") {
+			if !strings.HasPrefix(string(b), "module github.com/CleoCheng/magpie\n") {
 				return nil
 			}
 			break

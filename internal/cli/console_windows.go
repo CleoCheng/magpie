@@ -4,8 +4,8 @@ import (
 	"os"
 	"syscall"
 
+	"github.com/CleoCheng/magpie/internal/update"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/yetone/magpie/internal/update"
 )
 
 // The desktop build is linked as a GUI program so double-clicking it opens

@@ -1,6 +1,6 @@
 package libshare
 
-import "github.com/yetone/magpie/internal/skillscan"
+import "github.com/CleoCheng/magpie/internal/skillscan"
 
 // Check is the skill check of what a shared item tells an agent (gandli
 // on X: "提示词安全检测"): a rule's body or a set's text, read with the

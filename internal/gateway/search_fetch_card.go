@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/budget"
+	"github.com/CleoCheng/magpie/internal/budget"
 )
 
 // A page magpie's web_fetch read for the model in a Claude subscription's

@@ -52,8 +52,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/tuidrive"
-	"github.com/yetone/magpie/internal/tuitools"
+	"github.com/CleoCheng/magpie/internal/tuidrive"
+	"github.com/CleoCheng/magpie/internal/tuitools"
 )
 
 // Command is the hidden subcommand that runs it.

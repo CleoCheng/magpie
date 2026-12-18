@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/memory"
-	"github.com/yetone/magpie/internal/pii/guard"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/memory"
+	"github.com/CleoCheng/magpie/internal/pii/guard"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 func TestMain(m *testing.M) { testenv.Main(m) }

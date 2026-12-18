@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/CleoCheng/magpie/internal/lazyre"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/lazyre"
 )
 
 // A TOML file edited by key path, as SetJSON and SetYAML edit theirs: the

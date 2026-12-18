@@ -1,6 +1,6 @@
 package memdistill
 
-import "github.com/yetone/magpie/internal/provider"
+import "github.com/CleoCheng/magpie/internal/provider"
 
 // The model picked to read conversations with is named by the id its
 // provider has now (#8934), so the picker still shows it picked after

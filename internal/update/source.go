@@ -1,6 +1,6 @@
 package update
 
-import "github.com/yetone/magpie/internal/settings"
+import "github.com/CleoCheng/magpie/internal/settings"
 
 // Source is Settings' update source, "" when it is automatic: the
 // usemagpie.ai feed, then GitHub when the feed can't be reached

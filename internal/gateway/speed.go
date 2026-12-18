@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/routes"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/routes"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // Speed lately, for Speed first (routes.Fastest): of each account or key

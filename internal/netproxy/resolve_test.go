@@ -22,7 +22,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // resolveEnv is a TLS server whose certificate is for api.example.com, at

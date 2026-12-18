@@ -32,9 +32,9 @@
         "fixed": { "file_version": "0.0.0.0", "product_version": "0.0.0.0" },
         "info": {
           "0409": {
-            "CompanyName": "magpie",
+            "CompanyName": "CleoCheng",
             "FileDescription": "magpie",
-            "LegalCopyright": "© 2026 yetone · MIT",
+            "LegalCopyright": "© 2026 CleoCheng · Derived from yetone/magpie · MIT",
             "OriginalFilename": "magpie.exe",
             "ProductName": "magpie"
           }

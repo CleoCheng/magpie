@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/browserext"
+	"github.com/CleoCheng/magpie/internal/browserext"
 )
 
 // Every action is one of the extension's tools, and the one schema names

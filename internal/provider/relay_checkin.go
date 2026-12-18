@@ -35,7 +35,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // relayCheckinBy is the WorkBuddyCheckin.By of a relay's check-in.

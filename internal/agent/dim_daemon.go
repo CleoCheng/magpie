@@ -25,7 +25,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // errDimAway is Dim's daemon not reachable, and none started.

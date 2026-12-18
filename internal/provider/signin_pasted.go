@@ -15,7 +15,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // errSignInAddressOver is a sign-in's end pasted after its sign-in is over,

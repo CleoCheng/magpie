@@ -3,7 +3,7 @@ package agent
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/codexcat"
+	"github.com/CleoCheng/magpie/internal/codexcat"
 )
 
 // The catalog says a model takes audio only when every Codex reading the

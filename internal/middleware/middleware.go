@@ -24,10 +24,10 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/filememo"
+	"github.com/CleoCheng/magpie/internal/jsmod"
+	"github.com/CleoCheng/magpie/internal/plugin"
 	"github.com/MoeForge/moejs"
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/jsmod"
-	"github.com/yetone/magpie/internal/plugin"
 )
 
 // How long a hook may run before it is stopped and its input kept as it

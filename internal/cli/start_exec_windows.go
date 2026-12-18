@@ -6,7 +6,7 @@ import (
 	"os/exec"
 	"os/signal"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // startExecOS starts the agent at path and waits for it, its exit code

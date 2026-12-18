@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // qwenPlanHost is the Qwen AI platform's Token Plan host, its preset's

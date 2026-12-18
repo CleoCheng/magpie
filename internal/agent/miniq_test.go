@@ -17,7 +17,7 @@ import (
 	"github.com/coder/websocket"
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // fakeMiniqDaemon is a miniq-daemon's local WebSocket as the daemon serves

@@ -18,8 +18,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/update/delta"
 	"github.com/klauspost/compress/zstd"
-	"github.com/yetone/magpie/internal/update/delta"
 )
 
 // noise is n bytes that don't compress, the same each run.

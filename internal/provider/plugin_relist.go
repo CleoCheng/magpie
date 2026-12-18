@@ -21,7 +21,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/plugin"
 )
 
 // relistEvery is how often the gateway's magpie lists the plugins'

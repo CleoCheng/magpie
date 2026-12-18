@@ -7,8 +7,8 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // A Volcengine Ark provider set to Flex (provider.Flex, AMC_Azi on

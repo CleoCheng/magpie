@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // deepseekToolPatterns normalizes the ECMAScript null escape \0 in tool schemas

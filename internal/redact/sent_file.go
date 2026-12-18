@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/steady"
+	"github.com/CleoCheng/magpie/internal/steady"
 )
 
 // What sentSpans remembers is kept on disk too, so a text sent before a

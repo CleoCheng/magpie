@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // ClaudeSubagent is the model set for Claude Code's subagents

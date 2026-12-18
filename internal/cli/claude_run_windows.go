@@ -6,7 +6,7 @@ import (
 	"os/exec"
 	"os/signal"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // claudeRunOS starts claude and waits for it, its exit code magpie's, as

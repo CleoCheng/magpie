@@ -10,11 +10,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/bark"
-	"github.com/yetone/magpie/internal/chatpush"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/bark"
+	"github.com/CleoCheng/magpie/internal/chatpush"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // barkLate is how long after its time of day a summary is still pushed: a

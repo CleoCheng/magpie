@@ -32,7 +32,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // keyMarks are, by key fingerprint, the provider's own ids of the models

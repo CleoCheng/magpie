@@ -3,7 +3,7 @@ package gateway
 import (
 	"bytes"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // Mistral's Responses API (provider/mistral_responses.go: a Studio key's

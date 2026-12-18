@@ -17,8 +17,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/artifact"
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // A page's files (docs/subsystems/artifacts.md, "Files") are the files of

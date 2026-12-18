@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/davsync"
+	"github.com/CleoCheng/magpie/internal/davsync"
 )
 
 // A build without magpie's Google client (davsync's gdriveClientID unset,

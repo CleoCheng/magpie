@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/clientapp"
+	"github.com/CleoCheng/magpie/internal/clientapp"
 )
 
 // installed is curl installed as the app "Local Notes" the way this

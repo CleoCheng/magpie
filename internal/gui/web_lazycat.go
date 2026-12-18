@@ -8,7 +8,7 @@ import (
 	"net/netip"
 	"os"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // On a LazyCat (懒猫微服, lazycat.cloud) box every app is behind the box's

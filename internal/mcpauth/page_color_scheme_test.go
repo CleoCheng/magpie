@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/signinpage"
+	"github.com/CleoCheng/magpie/internal/signinpage"
 )
 
 // The page an MCP sign-in ends on takes the reader's theme, and says so,

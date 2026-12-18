@@ -18,8 +18,8 @@ import (
 	"unicode/utf8"
 	"unsafe"
 
+	"github.com/CleoCheng/magpie/internal/desktopdir"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/desktopdir"
 )
 
 // Call is one model call as an agent's own session file records it.

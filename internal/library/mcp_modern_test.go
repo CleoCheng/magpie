@@ -16,7 +16,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // The fakes here speak MCP 2026-07-28, which has no initialize, in the

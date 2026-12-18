@@ -22,7 +22,7 @@ import (
 	"net"
 	"net/url"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // Unreach is the kind of connection to a Remote magpie that wasn't had.

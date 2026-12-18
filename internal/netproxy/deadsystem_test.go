@@ -3,7 +3,7 @@ package netproxy
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // downPort stubs the listening check: addr is down until the returned up

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 func TestOpenCodeBrowserDirectoryAloneIsNotOpenCode(t *testing.T) {

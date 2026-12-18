@@ -53,7 +53,7 @@ func TestCallHookPostsTheVersion(t *testing.T) {
 		t.Fatal(err)
 	}
 	g := <-seen
-	want := map[string]string{"version": "0.1.5001", "current": "0.1.5000", "image": "ghcr.io/yetone/magpie:0.1.5001"}
+	want := map[string]string{"version": "0.1.5001", "current": "0.1.5000", "image": "ghcr.io/cleocheng/magpie:0.1.5001"}
 	if g.method != http.MethodPost || g.path != hookPath || g.query != hookQuery || g.auth != "Bearer "+hookToken || g.ctype != "application/json" || !mapsEqual(g.body, want) {
 		t.Fatalf("the webhook got %+v", g)
 	}

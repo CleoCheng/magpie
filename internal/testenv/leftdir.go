@@ -86,7 +86,7 @@ func magpieStacks() string {
 	buf = buf[:runtime.Stack(buf, true)]
 	var keep []string
 	for _, g := range strings.Split(string(buf), "\n\n") {
-		if strings.Contains(g, "github.com/yetone/magpie/") && !strings.Contains(g, "testenv.magpieStacks") {
+		if strings.Contains(g, "github.com/CleoCheng/magpie/") && !strings.Contains(g, "testenv.magpieStacks") {
 			keep = append(keep, g)
 		}
 	}

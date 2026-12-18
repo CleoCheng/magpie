@@ -28,7 +28,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // AutoPrefix starts the id agents are given for a group magpie found:

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // lazyCatDomain is the app's domain a box gives magpie (LAZYCAT_APP_DOMAIN).

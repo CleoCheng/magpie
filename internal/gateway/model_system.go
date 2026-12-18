@@ -7,8 +7,8 @@ import (
 
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 const conciseOutputPrompt = "When you give the final answer, be concise: lead with the result and omit greetings, restatement of the request, process narration, and repeated summaries. Keep all code, commands, paths, URLs, numbers, caveats, assumptions, and necessary steps complete."

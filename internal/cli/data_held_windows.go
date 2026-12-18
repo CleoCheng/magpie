@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/proc"
 )
 
 // On Windows a folder can't be renamed while a process has a file in it

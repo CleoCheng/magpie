@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/awake"
+	"github.com/CleoCheng/magpie/internal/awake"
 )
 
 // Busy is what a restart of the magpie serving the gateway would cut

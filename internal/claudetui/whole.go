@@ -14,7 +14,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/tuidrive"
+	"github.com/CleoCheng/magpie/internal/tuidrive"
 )
 
 // A message is checked whole once Claude Code has it: the words its

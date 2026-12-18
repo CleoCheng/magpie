@@ -10,8 +10,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // Antigravity's accounts, onto Antigravity (local agy CLI). The withdrawn

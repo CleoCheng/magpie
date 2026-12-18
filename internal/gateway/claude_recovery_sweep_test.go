@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/bridgesid"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/bridgesid"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // An account can wait for its quota longer than the ordinary idle hour.

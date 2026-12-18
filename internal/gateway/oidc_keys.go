@@ -9,9 +9,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/oidc"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/oidc"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // OIDCKeysPath trades an OIDC token for a short-lived gateway key (#4531):

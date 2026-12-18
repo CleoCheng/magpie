@@ -21,8 +21,8 @@ import (
 	"unicode/utf16"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/testenv"
-	"github.com/yetone/magpie/internal/tuidrive"
+	"github.com/CleoCheng/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/tuidrive"
 )
 
 // The test binary is also the shim (MAGPIE_TUI_TEST=shim) and a fake

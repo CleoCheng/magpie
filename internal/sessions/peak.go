@@ -3,8 +3,8 @@ package sessions
 import (
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // A vendor that bills by the hour (DeepSeek's API: 01:00 to 04:00 and

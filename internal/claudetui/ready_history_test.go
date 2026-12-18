@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/tuidrive"
+	"github.com/CleoCheng/magpie/internal/tuidrive"
 )
 
 // typed is a terminal that keeps what the helper types into it.

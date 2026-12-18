@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/library"
 )
 
 const libraryProjectUsage = `magpie library project [--json]      the projects (Library › Projects) and the skills each has

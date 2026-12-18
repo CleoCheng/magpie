@@ -18,7 +18,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yetone/magpie/internal/oidc"
+	"github.com/CleoCheng/magpie/internal/oidc"
 )
 
 // Issuer is one issuer. Fetches counts the times its keys were read;

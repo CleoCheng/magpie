@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 // TestQuotaHistoryMonthStartsAMonthBefore (skytechfyh, plugins#1845): a

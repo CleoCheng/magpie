@@ -7,9 +7,9 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // mu (qybaihe/mu, xteam3301 on X) is Pi in ~/.mu/agent: a model through

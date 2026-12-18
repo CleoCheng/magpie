@@ -26,7 +26,7 @@ import (
 
 	"golang.org/x/image/webp"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // classifyThumbSide is the long side, in pixels, of the image a classifier

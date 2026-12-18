@@ -163,7 +163,7 @@ func TestRunsMagpieByItsBuild(t *testing.T) {
 	if !RunsMagpie(pid, bin) {
 		t.Fatalf("%s, built from %s, not told as magpie", bin, bi.Path)
 	}
-	magpieMain = "github.com/yetone/magpie"
+	magpieMain = "github.com/CleoCheng/magpie"
 	if RunsMagpie(pid, bin) {
 		t.Fatal("another program's build told as magpie")
 	}

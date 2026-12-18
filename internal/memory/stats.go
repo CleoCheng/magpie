@@ -36,8 +36,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/filelock"
+	"github.com/CleoCheng/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/filelock"
 )
 
 // Who set a memory aside, for Day.Cleaned.

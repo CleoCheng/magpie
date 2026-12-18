@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/codexsummary"
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/codexsummary"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // canlee886 on X: Codex App on a ChatGPT Plus account, with a cap set in

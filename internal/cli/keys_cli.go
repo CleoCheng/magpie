@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 const keysUsage = "magpie provider keys <id> [add [key… | -]]"

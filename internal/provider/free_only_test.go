@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/catalog"
 )
 
 // Free only (niuniu_8964 on X: 将"只选免费"按钮改成和"每系最新"一样的筛选条件;

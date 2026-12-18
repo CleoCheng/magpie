@@ -10,7 +10,7 @@ import (
 	"html"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 )
 
 // logo is magpie's mark (build/icon/magpie-small.svg), signing the page.

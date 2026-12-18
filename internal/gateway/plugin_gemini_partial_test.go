@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/testenv"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/testenv"
 )
 
 // A plugin's Gemini model on Vertex AI (the GCP AI plugin's project

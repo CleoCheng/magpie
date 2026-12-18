@@ -11,7 +11,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // #2593: with Clash's TUN fake-ip (Clash Verge Rev on Windows, TomXPRIME),

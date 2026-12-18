@@ -38,7 +38,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // ReviewAgent is the User-Agent of the reviews magpie asks a group's

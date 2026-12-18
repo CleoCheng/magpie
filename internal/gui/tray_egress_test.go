@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/egress"
+	"github.com/CleoCheng/magpie/internal/egress"
 )
 
 // The tray's tooltip begins with a warning while the Claude accounts' way

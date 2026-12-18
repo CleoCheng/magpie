@@ -6,8 +6,8 @@ import (
 	"unicode"
 	"unicode/utf16"
 
-	"github.com/yetone/magpie/internal/agentplug"
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/agentplug"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // Claude Desktop on a gateway shows, at the foot of its sidebar and atop

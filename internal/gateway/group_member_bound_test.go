@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // GokoShiki on Discord: a group "GPT-6.2 Sol" on Quota first has ChatGPT's

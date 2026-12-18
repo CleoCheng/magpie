@@ -7,8 +7,8 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // hermesTranscript reads a Hermes Agent session's conversation from its

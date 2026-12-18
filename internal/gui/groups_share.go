@@ -6,9 +6,9 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/groupshare"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/stats"
+	"github.com/CleoCheng/magpie/internal/groupshare"
+	"github.com/CleoCheng/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/stats"
 )
 
 // Sharing a routing group on usemagpie.ai (internal/groupshare): the

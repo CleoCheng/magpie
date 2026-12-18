@@ -8,7 +8,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // A SIGTERM to `magpie serve` is how Kubernetes, Docker and a service

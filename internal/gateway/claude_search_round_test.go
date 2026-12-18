@@ -11,8 +11,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/claudeseal"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/claudeseal"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // strictClaude is a Messages upstream that checks the thinking blocks of

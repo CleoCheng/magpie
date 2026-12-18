@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // Gemini's thought signatures on tool calls (#687). Gemini 3 signs the

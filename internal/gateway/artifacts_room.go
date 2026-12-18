@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/artifact"
+	"github.com/CleoCheng/magpie/internal/lazyre"
 	"github.com/coder/websocket"
-	"github.com/yetone/magpie/internal/artifact"
-	"github.com/yetone/magpie/internal/lazyre"
 )
 
 // The page runtime's room on this computer (docs/subsystems/artifacts.md,

@@ -6,7 +6,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 const imageOmitted = "[Image omitted: this model accepts text only.]"

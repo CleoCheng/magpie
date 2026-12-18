@@ -12,8 +12,8 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/yetone/magpie/internal/library"
-	"github.com/yetone/magpie/internal/memory"
+	"github.com/CleoCheng/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/memory"
 )
 
 const libraryUsage = `magpie library                     what the library gives each agent: instructions, MCP servers, skills

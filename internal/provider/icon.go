@@ -18,11 +18,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/clientapp"
-	"github.com/yetone/magpie/internal/iconproxy"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/netguard"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/clientapp"
+	"github.com/CleoCheng/magpie/internal/iconproxy"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/netguard"
+	"github.com/CleoCheng/magpie/internal/settings"
 )
 
 // A provider's own picture lives in the icons folder beside providers.json,

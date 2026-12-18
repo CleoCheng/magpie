@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/coderun"
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/CleoCheng/magpie/internal/coderun"
+	"github.com/CleoCheng/magpie/internal/gateway"
 )
 
 // The hub gives an agent the skills it is given that have a code.js, with

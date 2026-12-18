@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // Ollama's own chat routes, POST /api/chat and POST /api/generate, for a

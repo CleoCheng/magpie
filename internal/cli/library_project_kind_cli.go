@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/library"
 )
 
 // projectKind is one of the library's resources a project takes besides

@@ -14,8 +14,8 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/sqlitedb"
+	"github.com/CleoCheng/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/sqlitedb"
 )
 
 // Orca (orca.dev, github.com/stablyai/orca, read at v1.4.304) runs the

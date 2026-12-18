@@ -1,6 +1,6 @@
 package plugin
 
-import "github.com/yetone/magpie/internal/proc"
+import "github.com/CleoCheng/magpie/internal/proc"
 
 // SetEfficiencyMode puts the running plugin hosts (magpie-bun), and any
 // host started while on, in Windows' efficiency mode, or hands the choice

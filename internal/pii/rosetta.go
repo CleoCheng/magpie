@@ -1,8 +1,8 @@
 package pii
 
 import (
-	"github.com/yetone/magpie/internal/rosetta"
-	"github.com/yetone/magpie/internal/winarm"
+	"github.com/CleoCheng/magpie/internal/rosetta"
+	"github.com/CleoCheng/magpie/internal/winarm"
 )
 
 // translated says magpie runs under Rosetta: an Intel build on Apple

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 const copilotInputEnumRefusal = `{"error":{"message":"Copilot: Invalid value: 'other'. Supported values are: 'additional_tools', 'agent_message', 'apply_patch_call', 'message', 'reasoning', and 'web_search_call'.","param":"input[1].type"}}`

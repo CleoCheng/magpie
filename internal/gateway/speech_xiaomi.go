@@ -25,7 +25,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 func xiaomiProvider(p provider.Provider) bool {

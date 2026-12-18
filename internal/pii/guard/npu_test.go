@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/pii/guard/coreml"
-	"github.com/yetone/magpie/internal/pii/guard/levelzero"
+	"github.com/CleoCheng/magpie/internal/pii/guard/coreml"
+	"github.com/CleoCheng/magpie/internal/pii/guard/levelzero"
 )
 
 func guardCopyDir(t *testing.T, src string) string {

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/backup"
+	"github.com/CleoCheng/magpie/internal/backup"
 )
 
 // The agents' own settings in sync (@Elizabe38532427 on X): with the

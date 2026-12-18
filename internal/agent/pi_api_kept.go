@@ -5,7 +5,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // The API Pi asks magpie's models on, set by hand in Pi's models.json,

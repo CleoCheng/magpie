@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/zipzstd"
+	"github.com/CleoCheng/magpie/internal/zipzstd"
 )
 
 const release = "../../internal/gateway/chatpage/chat-demo-v0.1.1.zip"

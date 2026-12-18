@@ -20,7 +20,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	_ "github.com/yetone/magpie/internal/sqlitedb"
+	_ "github.com/CleoCheng/magpie/internal/sqlitedb"
 )
 
 // The db capability (docs/subsystems/artifacts.md, "Page runtime"): each

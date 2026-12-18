@@ -13,7 +13,7 @@ import (
 
 	_ "embed"
 
-	"github.com/yetone/magpie/internal/zipzstd"
+	"github.com/CleoCheng/magpie/internal/zipzstd"
 )
 
 // A release build embeds the UI's files as one zip (build/assetpack, run by

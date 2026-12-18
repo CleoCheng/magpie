@@ -45,7 +45,7 @@
     };
     return b;
   }
-  const ISSUE_URL = "https://github.com/yetone/magpie/issues/new";
+  const ISSUE_URL = "https://github.com/CleoCheng/magpie/issues/new";
   // Local rule checks can produce false positives: say so plainly and link to
   // GitHub Issues so users can report them (POM_JUMPING on X).
   function hint(text, cls = "") {

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/CleoCheng/magpie/internal/testenv"
 )
 
 const link = "ccswitch://v1/import?resource=provider&app=claude&name=Relay&apiKey=sk-x"

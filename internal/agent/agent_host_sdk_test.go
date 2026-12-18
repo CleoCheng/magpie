@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/yetone/magpie/internal/desktopdir"
+	"github.com/CleoCheng/magpie/internal/desktopdir"
 )
 
 // VS Code's cache target uses Node's platform/architecture spellings

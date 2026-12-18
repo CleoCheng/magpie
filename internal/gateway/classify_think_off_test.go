@@ -8,9 +8,9 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // thinkUp is a vendor answering the routing classifier "1" on Chat,

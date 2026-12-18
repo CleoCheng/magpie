@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/yetone/magpie/internal/library"
-	"github.com/yetone/magpie/internal/libshare"
-	"github.com/yetone/magpie/internal/stats"
+	"github.com/CleoCheng/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/libshare"
+	"github.com/CleoCheng/magpie/internal/stats"
 )
 
 // Sharing the Library's rules and sets of instructions on usemagpie.ai

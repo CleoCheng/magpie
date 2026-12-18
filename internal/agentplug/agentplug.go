@@ -129,10 +129,10 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/jsmod"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/plugin"
 	"github.com/MoeForge/moejs"
-	"github.com/yetone/magpie/internal/jsmod"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/plugin"
 )
 
 // Formats are the config files an agent plugin's file may be, by the

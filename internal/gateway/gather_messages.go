@@ -8,7 +8,7 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // gatherMessages reads one Messages stream from a remote magpie, or from

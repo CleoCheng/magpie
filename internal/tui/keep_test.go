@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/daemon"
+	"github.com/CleoCheng/magpie/internal/daemon"
 )
 
 // zaidu259434 on X: magpie in WSL, its agents failed once magpie tui was

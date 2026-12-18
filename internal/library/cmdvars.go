@@ -33,8 +33,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/wslrun"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/wslrun"
 )
 
 // cmdVar is a variable in a command or an arg: ${NAME}, $NAME, or

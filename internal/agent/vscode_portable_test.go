@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/edit"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/edit"
 )
 
 // portableVSCode lays VS Code out under home as a portable build is: its

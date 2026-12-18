@@ -43,9 +43,9 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/edit"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/edit"
 )
 
 // zooImport is the setting naming the file Zoo Code imports at start-up,

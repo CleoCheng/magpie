@@ -13,8 +13,8 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/settings"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // #894: on Windows with Smart App Control on, the new unsigned exe was

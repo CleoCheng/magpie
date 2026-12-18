@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/yetone/magpie/internal/skillscan"
+	"github.com/CleoCheng/magpie/internal/skillscan"
 )
 
 // A shared rule or set of instructions comes with the skill check of its

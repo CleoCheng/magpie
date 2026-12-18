@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // A tool parameter that is an object of any fields — {"type":"object"},

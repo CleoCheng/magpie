@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // ZCode (4.1) keeps the model of each built-in subagent in

@@ -211,5 +211,5 @@ config, so it is not how an app registers itself.
   [Plugin links](reference.md#plugin-links).
 
 Questions, or an adapter you'd like to discuss first: open an issue at
-<https://github.com/yetone/magpie/issues> or ask on
-[Discord](https://discord.gg/vGSnD3ZKQF).
+<https://github.com/CleoCheng/magpie/issues> or visit the upstream project
+at <https://github.com/yetone/magpie>.

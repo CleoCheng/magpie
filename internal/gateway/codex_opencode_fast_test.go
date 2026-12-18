@@ -5,8 +5,8 @@ import (
 	"net/url"
 	"testing"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // #2379 (jiz4oh): OpenCode's fast variant of a Codex account's GPT model

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/gwmw"
+	"github.com/CleoCheng/magpie/internal/gwmw"
 )
 
 // A hook that takes longer than an idle machine needs is still applied:

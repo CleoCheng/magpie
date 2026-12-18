@@ -116,7 +116,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       const view = page.locator("#view-library");
       const sideways = () => page.evaluate(() => document.documentElement.scrollWidth > innerWidth
         || [...document.querySelectorAll("#modal .lib-scan, #modal .lib-scan *, #modal .lib-scanpickhint, #modal .lib-scanpickhint *")].some((e) => e.getBoundingClientRect().right > document.querySelector("#modal .dialog").getBoundingClientRect().right + 1));
-      const ISSUE_URL = "https://github.com/yetone/magpie/issues/new";
+      const ISSUE_URL = "https://github.com/CleoCheng/magpie/issues/new";
 
       // the library: dash warns, pdf has nothing; the list shows the
       // false-positive reminder and GitHub issue link once while any row warns

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/browserext"
+	"github.com/CleoCheng/magpie/internal/browserext"
 )
 
 // An extension older than magpie's keeps running its old code until it is

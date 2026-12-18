@@ -5,7 +5,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // maskedHistory is chatHistory(turns) with a placeholder first met in a

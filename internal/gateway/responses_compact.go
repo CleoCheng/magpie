@@ -8,8 +8,8 @@ import (
 	"slices"
 	"time"
 
+	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
 )
 
 // POST /v1/responses/compact (and /responses/compact) is OpenAI's unary

@@ -5,7 +5,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // OpenCode 2 keeps a provider under providers, in words of its own, and

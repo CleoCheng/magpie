@@ -4,8 +4,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/yetone/magpie/internal/fasttools"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/CleoCheng/magpie/internal/fasttools"
+	"github.com/CleoCheng/magpie/internal/update"
 )
 
 // fastToolsExe is the magpie the fast-tools plugin is kept starting; a var

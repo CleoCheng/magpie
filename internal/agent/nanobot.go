@@ -33,7 +33,7 @@ import (
 
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 // nanobotUA is the User-Agent magpie has nanobot send, in its provider's

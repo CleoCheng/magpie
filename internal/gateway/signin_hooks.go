@@ -15,8 +15,8 @@ import (
 	"log"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/plugin"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // signInEvent is what a hook's onSignIn is handed for a: the provider,

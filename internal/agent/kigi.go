@@ -19,7 +19,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/CleoCheng/magpie/internal/edit"
 )
 
 func kigi(home string) *Agent { return kigiIn(here(home)) }

@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // accountsBackend is a ChatGPT backend with several accounts, by

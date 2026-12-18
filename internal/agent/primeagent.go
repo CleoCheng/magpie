@@ -19,7 +19,7 @@ package agent
 // subagentDefaultModel.
 
 import (
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/CleoCheng/magpie/internal/appdir"
 )
 
 func primeAgent(home string) *Agent { return primeAgentIn(here(home)) }

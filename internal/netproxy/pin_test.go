@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/mtls"
+	"github.com/CleoCheng/magpie/internal/mtls"
 )
 
 func pinServer(t *testing.T, answer string) *httptest.Server {

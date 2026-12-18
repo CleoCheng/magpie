@@ -5,7 +5,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // Hide accounts (app.js) hides the addresses the user gave a provider

@@ -13,11 +13,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/CleoCheng/magpie/internal/access"
 	// search by meaning, when switched on (memory.Semantic)
-	_ "github.com/yetone/magpie/internal/memembed"
-	"github.com/yetone/magpie/internal/memory"
-	"github.com/yetone/magpie/internal/usage"
+	_ "github.com/CleoCheng/magpie/internal/memembed"
+	"github.com/CleoCheng/magpie/internal/memory"
+	"github.com/CleoCheng/magpie/internal/usage"
 )
 
 // magpie's memory (internal/memory) is an MCP server every agent can mount,

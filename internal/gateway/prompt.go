@@ -26,8 +26,8 @@ import (
 	"unicode/utf16"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 // The kinds of a prompt's parts, in the order they are shown.

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/CleoCheng/magpie/internal/provider"
 )
 
 const duplicateProviderPrefixBody = `{"error":{"message":"Trae CN: the model is not available to this account's plan","type":"permission_error","code":1005,"extra":{"trace":"t-9"}},"request_id":"req-77"}`

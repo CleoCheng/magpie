@@ -1,6 +1,6 @@
 package provider
 
-import "github.com/yetone/magpie/internal/catalog"
+import "github.com/CleoCheng/magpie/internal/catalog"
 
 // CodexTranscriber is the speech-to-text model a ChatGPT (Codex) account
 // serves through its dictation endpoint (POST /backend-api/transcribe,

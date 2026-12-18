@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/yetone/magpie/internal/library"
+	"github.com/CleoCheng/magpie/internal/library"
 )
 
 // projectExportCmd is magpie library project export <dir> [file] (#7278).

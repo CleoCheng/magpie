@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/mcpauth"
+	"github.com/CleoCheng/magpie/internal/mcpauth"
 )
 
 // A remote server can hold several accounts (Elorynth on X: several OAuth

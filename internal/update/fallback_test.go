@@ -130,7 +130,7 @@ func newFallbackWorld(t *testing.T, version string) *fallbackWorld {
 	}))
 	t.Cleanup(w.srv.Close)
 
-	oldWeb, oldAPI, oldFeed := githubWeb, githubAPI, siteFeed
+	oldWeb, oldAPI, oldFeed, oldBackupFeed, oldBackupNotes := githubWeb, githubAPI, siteFeed, backupSiteFeed, backupNotesFeed
 	githubWeb, githubAPI = w.srv.URL, w.srv.URL
 	// the site's feed: a port nobody listens on
 	l, err := net.Listen("tcp", "127.0.0.1:0")
@@ -138,8 +138,12 @@ func newFallbackWorld(t *testing.T, version string) *fallbackWorld {
 		t.Fatal(err)
 	}
 	siteFeed = "http://" + l.Addr().String() + "/api/latest"
+	backupSiteFeed = ""
+	backupNotesFeed = ""
 	l.Close()
-	t.Cleanup(func() { githubWeb, githubAPI, siteFeed = oldWeb, oldAPI, oldFeed })
+	t.Cleanup(func() {
+		githubWeb, githubAPI, siteFeed, backupSiteFeed, backupNotesFeed = oldWeb, oldAPI, oldFeed, oldBackupFeed, oldBackupNotes
+	})
 	t.Setenv("MAGPIE_UPDATE_FEED", "")
 	stableFor(t, "")
 	quickRetries(t)

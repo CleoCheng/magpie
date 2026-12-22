@@ -36,13 +36,17 @@ func NotesFeed() string {
 	return notesFeed
 }
 
-// notesFeed is the site's notes; a var for tests.
-var notesFeed = Site + "/api/notes"
+// notesFeed and backupNotesFeed are the primary and secondary self-hosted
+// notes feeds; vars for tests.
+var (
+	notesFeed       = Site + "/api/notes"
+	backupNotesFeed = BackupSite + "/api/notes"
+)
 
 // ReleasePage is version's page on GitHub, where its notes are when the
 // site can't give them (#661).
 func ReleasePage(version string) string {
-	return "https://github.com/yetone/magpie-releases/releases/tag/v" + strings.TrimPrefix(strings.TrimSpace(version), "v")
+	return "https://github.com/" + releaseRepo + "/releases/tag/v" + strings.TrimPrefix(strings.TrimSpace(version), "v")
 }
 
 // NotesBetween asks the site for the notes of every release after after
@@ -93,6 +97,11 @@ func askNotes(ctx context.Context, q url.Values, lang string) ([]Note, error) {
 		return githubNotes(ctx, q, lang)
 	}
 	notes, err := siteNotes(ctx, q, lang)
+	if err != nil && os.Getenv("MAGPIE_NOTES_FEED") == "" && NotesFeed() == notesFeed && backupNotesFeed != "" {
+		if bnotes, berr := siteNotesAt(ctx, backupNotesFeed, q, lang); berr == nil {
+			return bnotes, nil
+		}
+	}
 	// Automatic: the site's notes failing goes on to GitHub's release
 	// list, as the release itself does (fallsBack, #8225)
 	if err != nil && os.Getenv("MAGPIE_NOTES_FEED") == "" && fallsBack(ctx) {
@@ -107,6 +116,10 @@ func askNotes(ctx context.Context, q url.Values, lang string) ([]Note, error) {
 
 // siteNotes is askNotes' list for q from the notes feed (NotesFeed).
 func siteNotes(ctx context.Context, q url.Values, lang string) ([]Note, error) {
+	return siteNotesAt(ctx, NotesFeed(), q, lang)
+}
+
+func siteNotesAt(ctx context.Context, base string, q url.Values, lang string) ([]Note, error) {
 	sq := url.Values{}
 	for k, v := range q {
 		sq[k] = v
@@ -117,7 +130,7 @@ func siteNotes(ctx context.Context, q url.Values, lang string) ([]Note, error) {
 	// this app draws a markdown table; the site sends an app from before
 	// that (TABLES_FROM in site/worker.js) each row as a bullet
 	sq.Set("tables", "1")
-	req, err := http.NewRequestWithContext(ctx, "GET", NotesFeed()+"?"+sq.Encode(), nil)
+	req, err := http.NewRequestWithContext(ctx, "GET", base+"?"+sq.Encode(), nil)
 	if err != nil {
 		return nil, err
 	}

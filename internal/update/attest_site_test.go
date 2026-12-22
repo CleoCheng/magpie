@@ -51,9 +51,15 @@ func siteServer(t *testing.T, handler http.HandlerFunc) *int32 {
 		handler(w, r)
 	}))
 	t.Cleanup(srv.Close)
-	old := attestSite
+	oldSite, oldRepo, oldID := attestSite, attestRepo, attestID
 	attestSite = srv.URL
-	t.Cleanup(func() { attestSite = old })
+	attestRepo = "yetone/magpie-releases"
+	attestID = struct{ SAN, Issuer, Repo string }{
+		SAN:    `^https://github\.com/yetone/magpie-releases/\.github/workflows/release\.yml@refs/(heads/main|tags/v[0-9A-Za-z.+-]+)$`,
+		Issuer: "https://token.actions.githubusercontent.com",
+		Repo:   "https://github.com/yetone/magpie-releases",
+	}
+	t.Cleanup(func() { attestSite, attestRepo, attestID = oldSite, oldRepo, oldID })
 	return &asks
 }
 

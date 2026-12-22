@@ -43,8 +43,12 @@ import (
 	"github.com/CleoCheng/magpie/internal/winarm"
 )
 
-// Site is magpie's home; its /api/latest is the update feed.
-const Site = "https://usemagpie.ai"
+// Site and BackupSite are the primary and secondary self-hosted release hubs;
+// their /api/latest endpoints serve the signed update feed.
+const (
+	Site       = "https://mangor.cn:12896/magpie"
+	BackupSite = "https://22oi.com/magpie"
+)
 
 // Feed is where the newest release is described. MAGPIE_UPDATE_FEED points
 // it elsewhere, for testing an update against a local server.
@@ -73,6 +77,9 @@ type Asset struct {
 	// API is GitHub's API address of the file, asked when URL is busy
 	// (apiroute.go); a feed without it has it looked up from URL.
 	API string `json:"api,omitempty"`
+	// Backup is the secondary self-hosted mirror address of the file, asked
+	// when URL fails and before falling back to GitHub.
+	Backup string `json:"backup,omitempty"`
 	// GitHub is the file's github.com address when URL is another (the
 	// site's copy on R2): where a download goes on when URL fails, and
 	// what a mirror the user gave is put in front of.
@@ -162,26 +169,61 @@ func LatestStable(ctx context.Context) (*Release, error) {
 	return latestAt(ctx, u.String(), "", settings.UpdateStable)
 }
 
+// backupFeedFor returns the secondary self-hosted feed URL corresponding to
+// feed (preserving query parameters) when feed targets the default siteFeed.
+func backupFeedFor(feed string) string {
+	if backupSiteFeed == "" || !strings.HasPrefix(feed, siteFeed) {
+		return ""
+	}
+	suffix := strings.TrimPrefix(feed, siteFeed)
+	if suffix != "" && suffix[0] != '?' {
+		return ""
+	}
+	return backupSiteFeed + suffix
+}
+
 // latestAt is channel's release ("" every version) from feed, which asks
-// for it, or from GitHub as Settings' update source says (fallback.go).
+// for it, then BackupSite's feed when the primary site fails, or from GitHub
+// as Settings' update source says (fallback.go).
 func latestAt(ctx context.Context, feed, lang, channel string) (*Release, error) {
 	if githubOnly() {
 		return githubLatest(ctx, lang, channel)
 	}
+	backup := backupFeedFor(feed)
 	if !fallsBack(ctx) {
-		return latestFrom(ctx, feed, lang)
+		rel, err := latestFrom(ctx, feed, lang)
+		if err == nil || ctx.Err() != nil || backup == "" {
+			return rel, err
+		}
+		brel, berr := latestFrom(ctx, backup, lang)
+		if berr != nil {
+			return nil, fmt.Errorf("%w (and backup: %v)", err, berr)
+		}
+		return brel, nil
 	}
-	// the site may be unreachable where github.com is (a company's allow
-	// list): after a failed feed, GitHub's own release is read and held
-	// to the same signature (fallback.go)
+	// the primary site may be unreachable: try primary (bounded by feedWait),
+	// then secondary self-hosted site (bounded by feedWait), then GitHub's own
+	// release held to the same signature (fallback.go)
 	fctx, cancel := context.WithTimeout(ctx, feedWait)
-	defer cancel()
 	rel, err := latestFrom(fctx, feed, lang)
+	cancel()
 	if err == nil {
 		return rel, nil
 	}
 	if ctx.Err() != nil {
 		return nil, err
+	}
+	if backup != "" {
+		bctx, bcancel := context.WithTimeout(ctx, feedWait)
+		brel, berr := latestFrom(bctx, backup, lang)
+		bcancel()
+		if berr == nil {
+			return brel, nil
+		}
+		if ctx.Err() != nil {
+			return nil, berr
+		}
+		err = fmt.Errorf("%w (and backup: %v)", err, berr)
 	}
 	rel, gerr := githubLatest(ctx, lang, channel)
 	if gerr != nil {
@@ -1458,12 +1500,14 @@ func download(ctx context.Context, a Asset, path string) error {
 	// through the user's mirror when one is set), then GitHub's API
 	// route (apiroute.go), never through a mirror.
 	on, viaAPI := a, false
+	toBackup := a.Backup != "" && a.Backup != a.URL
 	toGitHub := a.GitHub != "" && a.GitHub != a.URL
 	toAPI := mirrorOf(ctx) == ""
 	// Settings' update source (source.go): GitHub only starts at github.com
-	// and goes on to its API route; the site only goes to no other
+	// and goes on to its API route; the site only stays on self-hosted nodes
 	switch Source() {
 	case settings.UpdateSourceGitHub:
+		toBackup = false
 		if toGitHub {
 			on.URL, toGitHub = a.GitHub, false
 		}
@@ -1494,6 +1538,9 @@ func download(ctx context.Context, a Asset, path string) error {
 			break
 		}
 		left := 0
+		if toBackup {
+			left++
+		}
 		if toGitHub {
 			left++
 		}
@@ -1501,7 +1548,11 @@ func download(ctx context.Context, a Asset, path string) error {
 			left++
 		}
 		if left > 0 && (errors.Is(err, errFasterRoute) || leaveRoute(err) || try >= len(retryWaits)-left) {
-			if toGitHub {
+			if toBackup {
+				toBackup = false
+				before = append(before, fmt.Sprintf("%v (from %s)", err, hostOf(on.URL)))
+				on.URL = a.Backup
+			} else if toGitHub {
 				toGitHub = false
 				before = append(before, fmt.Sprintf("%v (from %s)", err, hostOf(on.URL)))
 				on.URL = a.GitHub
@@ -1842,7 +1893,7 @@ func StartBeside(exe string, window bool, view string) error {
 // reached; the hash it is checked against is the same.
 func (rel *Release) githubAddresses() {
 	for name, a := range rel.Assets {
-		if a.GitHub != "" || rel.Version == "" || !strings.HasPrefix(a.URL, Site+"/") {
+		if a.GitHub != "" || rel.Version == "" || (!strings.HasPrefix(a.URL, Site+"/") && !strings.HasPrefix(a.URL, BackupSite+"/")) {
 			continue
 		}
 		a.GitHub = fmt.Sprintf("%s/%s/releases/download/v%s/%s", githubWeb, releaseRepo, rel.Version, url.PathEscape(name))

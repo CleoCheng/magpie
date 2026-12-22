@@ -93,19 +93,10 @@ jobs:
 
           format_ver() {
             local raw="${1#v}"
-            local base="${raw%%-*}"
-            local rest=""
-            if [[ "$raw" == *-* ]]; then
-              rest="-${raw#*-}"
-            fi
-            # Prefix prerelease with 0-g<sha> so internal/update.Released stays
-            # false (avoiding upstream usemagpie.ai auto-update prompts), while
-            # Makefile's WINVER still extracts X.Y.Z cleanly for Windows PE metadata.
-            if [[ "$base" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-              printf '%s-0-g%s%s' "$base" "$short_sha" "$rest"
-            else
-              printf '%s-0-g%s' "$raw" "$short_sha"
-            fi
+            # Strip leading "v" and preserve semver (e.g. 0.1.6651-cleo.3) so
+            # internal/update.Released returns true and clients auto-update
+            # cleanly from our self-hosted release hub (mangor.cn:12896 / 22oi.com).
+            printf '%s' "$raw"
           }
 
           build_macos=false
@@ -428,7 +419,7 @@ jobs:
           retention-days: 30
 
   release:
-    name: Publish GitHub Release
+    name: Publish & Deploy Release
     if: >-
       always() &&
       needs.plan.outputs.should_release == 'true' &&
@@ -438,14 +429,86 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+
       - uses: actions/download-artifact@v4
         with:
           path: dist
           pattern: release-*
           merge-multiple: true
 
-      - name: Publish Release
+      - name: Generate SHA256SUMS and sign release
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum magpie-* | tee SHA256SUMS
+
+          if [ -z "$UPDATE_SIGNING_KEY" ]; then
+            echo "ERROR: UPDATE_SIGNING_KEY secret is not set" >&2
+            exit 1
+          fi
+
+          cat > /tmp/sign_release.go <<'GOEOF'
+          package main
+          import (
+            "crypto/ed25519"
+            "encoding/base64"
+            "fmt"
+            "os"
+            "strings"
+          )
+          const expectedPub = "bJbO+bkIAzuJR6FjOWl1uJ3dSqJgmQUctHRmoRUOlmk="
+          func main() {
+            seed, err := base64.StdEncoding.DecodeString(strings.TrimSpace(os.Getenv("UPDATE_SIGNING_KEY")))
+            if err != nil || len(seed) != ed25519.SeedSize {
+              panic(fmt.Sprintf("invalid UPDATE_SIGNING_KEY length=%d err=%v", len(seed), err))
+            }
+            priv := ed25519.NewKeyFromSeed(seed)
+            pub := priv.Public().(ed25519.PublicKey)
+            if got := base64.StdEncoding.EncodeToString(pub); got != expectedPub {
+              panic(fmt.Sprintf("signing public key mismatch: got %s want %s", got, expectedPub))
+            }
+            sums, err := os.ReadFile("SHA256SUMS")
+            if err != nil { panic(err) }
+            msg := []byte("magpie release " + os.Getenv("VERSION") + "\n" + string(sums))
+            sig := ed25519.Sign(priv, msg)
+            if !ed25519.Verify(pub, msg, sig) { panic("self-verify failed") }
+            if err := os.WriteFile("SHA256SUMS.sig", []byte(base64.StdEncoding.EncodeToString(sig)+"\n"), 0o644); err != nil {
+              panic(err)
+            }
+            fmt.Println("Signed SHA256SUMS for version", os.Getenv("VERSION"))
+          }
+          GOEOF
+          go run /tmp/sign_release.go
+          rm -f /tmp/sign_release.go
+
+      - name: Attest build provenance
+        id: attest
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: 'dist/magpie-*'
+
+      - name: Package offline attestation bundle
+        env:
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          if [ -n "$BUNDLE_PATH" ] && [ -f "$BUNDLE_PATH" ]; then
+            jq -c . "$BUNDLE_PATH" > dist/attestations.jsonl
+            echo "Packaged dist/attestations.jsonl ($(wc -l < dist/attestations.jsonl) bundle(s))"
+          else
+            echo "WARNING: no bundle-path output from attest-build-provenance" >&2
+          fi
+
+      - name: Publish GitHub Release & Build Self-Hosted Feeds
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.plan.outputs.release_tag }}
@@ -454,11 +517,11 @@ jobs:
         run: |
           set -euo pipefail
           cd dist
-          sha256sum magpie-* | tee SHA256SUMS
 
           printf 'Release `%s` (build `%s`), derived from `yetone/magpie` (`v0.1.6651`).\n\n' "$TAG" "$VERSION" > notes.md
           cat >> notes.md <<'EOF'
           ### Highlights / 新增与增强功能
+          - **自建双节点自动更新托管**：客户端默认从自有高带宽主站（`mangor.cn:12896/magpie`）与阿里云备站（`22oi.com/magpie`）双活拉取更新，GitHub Releases 自动兜底；全链路 Ed25519 独立签名 + Sigstore SLSA 构建证明校验
           - **Codex 反降级哨兵与冷宫门禁**：开场预检拦截硬降级、被动推理 token 监控、持久化冷宫退避（2h–6h）、`待确认` 自动复测与低频恢复准入探针
           - **`lmfpd` 模型指纹检测引擎**：内置模型指纹检测与 6h 后台镜像同步，一键「检测质量」识别静默换模与混合路由
           - **多账号池隔离与防突发调度**：账号级独立 TCP/TLS 连接池、按账号派生的上下文/缓存键 UUID 隔离、`/wham/usage` 并发限流与随机错峰、保活错峰
@@ -483,8 +546,11 @@ jobs:
           > ```
           EOF
 
+          upload_files=(magpie-* SHA256SUMS SHA256SUMS.sig)
+          [ -f attestations.jsonl ] && upload_files+=(attestations.jsonl)
+
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" --clobber -R "$GITHUB_REPOSITORY" magpie-* SHA256SUMS
+            gh release upload "$TAG" --clobber -R "$GITHUB_REPOSITORY" "${upload_files[@]}"
             gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes-file notes.md --latest
           else
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" \
@@ -492,5 +558,143 @@ jobs:
               --title "magpie $TAG" \
               --notes-file notes.md \
               --latest \
-              magpie-* SHA256SUMS
+              "${upload_files[@]}"
           fi
+
+          # Generate primary & backup latest.json feeds + notes.json
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.parse
+
+          tag = os.environ["TAG"]
+          version = os.environ["VERSION"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          notes = pathlib.Path("notes.md").read_text(encoding="utf-8")
+          sums = pathlib.Path("SHA256SUMS").read_text(encoding="utf-8")
+          sig = pathlib.Path("SHA256SUMS.sig").read_text(encoding="utf-8").strip()
+          release_url = f"https://github.com/{repo}/releases/tag/{tag}"
+
+          entries = []
+          for line in sums.splitlines():
+              parts = line.split()
+              if len(parts) != 2:
+                  continue
+              digest, name = parts[0].lower(), parts[1].lstrip("*")
+              size = pathlib.Path(name).stat().st_size
+              entries.append((name, digest, size))
+
+          def make_feed(primary_base, backup_base):
+              assets = {}
+              for name, digest, size in entries:
+                  qname = urllib.parse.quote(name)
+                  assets[name] = {
+                      "url": f"{primary_base}/files/{tag}/{qname}",
+                      "backup": f"{backup_base}/files/{tag}/{qname}",
+                      "github": f"https://github.com/{repo}/releases/download/{tag}/{qname}",
+                      "size": size,
+                      "sha256": digest,
+                  }
+              return {
+                  "version": version,
+                  "notes": notes,
+                  "url": release_url,
+                  "assets": assets,
+                  "signed": {"sums": sums, "sig": sig},
+              }
+
+          primary = "https://mangor.cn:12896/magpie"
+          backup = "https://22oi.com/magpie"
+          pathlib.Path("latest-primary.json").write_text(json.dumps(make_feed(primary, backup), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          pathlib.Path("latest-backup.json").write_text(json.dumps(make_feed(backup, primary), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          pathlib.Path("notes-entry.json").write_text(json.dumps({"version": version, "notes": notes, "url": release_url}, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+
+      - name: Deploy to Self-Hosted Release Hub (mangor.cn:12896 & 22oi.com)
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.MAGPIE_DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.MAGPIE_DEPLOY_KNOWN_HOSTS }}
+          TAG: ${{ needs.plan.outputs.release_tag }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_SSH_KEY" ] || [ -z "$DEPLOY_KNOWN_HOSTS" ]; then
+            echo "Self-hosted deploy secrets not configured; skipping server deploy"
+            exit 0
+          fi
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/magpie_deploy
+          chmod 600 ~/.ssh/magpie_deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+          SSH_OPTS=(-i ~/.ssh/magpie_deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts -o ConnectTimeout=20 -o ServerAliveInterval=20 -o ServerAliveCountMax=3)
+
+          deploy_node() {
+            local label="$1" host="$2" port="$3" feed_file="$4" verify_url="$5"
+            echo "=== Deploying $TAG to $label ($host:$port) ==="
+            ssh "${SSH_OPTS[@]}" -p "$port" "magpie-deploy@${host}" "set -euo pipefail; rm -rf '/opt/releases/magpie/stage/${TAG}'; mkdir -p '/opt/releases/magpie/stage/${TAG}' /opt/releases/magpie/releases/api /opt/releases/magpie/releases/files /opt/releases/magpie/backups"
+
+            local files=(dist/magpie-* dist/SHA256SUMS dist/SHA256SUMS.sig)
+            [ -f dist/attestations.jsonl ] && files+=(dist/attestations.jsonl)
+            scp "${SSH_OPTS[@]}" -q -P "$port" "${files[@]}" "magpie-deploy@${host}:/opt/releases/magpie/stage/${TAG}/"
+            scp "${SSH_OPTS[@]}" -q -P "$port" "dist/${feed_file}" "magpie-deploy@${host}:/opt/releases/magpie/stage/${TAG}/latest.json"
+            scp "${SSH_OPTS[@]}" -q -P "$port" "dist/notes-entry.json" "magpie-deploy@${host}:/opt/releases/magpie/stage/${TAG}/notes-entry.json"
+
+            ssh "${SSH_OPTS[@]}" -p "$port" "magpie-deploy@${host}" "TAG='${TAG}' bash -s" <<'REOF'
+          set -euo pipefail
+          BASE="/opt/releases/magpie"
+          STAGE="$BASE/stage/$TAG"
+          FILES="$BASE/releases/files/$TAG"
+          API="$BASE/releases/api"
+
+          cd "$STAGE"
+          sha256sum -c SHA256SUMS >/dev/null
+          chmod 644 *
+
+          rm -rf "${FILES}.next"
+          mkdir -p "${FILES}.next"
+          cp -p magpie-* SHA256SUMS SHA256SUMS.sig "${FILES}.next/"
+          [ -f attestations.jsonl ] && cp -p attestations.jsonl "${FILES}.next/"
+          chmod 755 "${FILES}.next"
+
+          if [ -d "$FILES" ]; then
+            rm -rf "${FILES}.prev"
+            mv "$FILES" "${FILES}.prev"
+          fi
+          mv "${FILES}.next" "$FILES"
+          rm -rf "${FILES}.prev"
+
+          if [ -f "$API/latest.json" ]; then
+            cp -p "$API/latest.json" "$BASE/backups/latest-$(date -u +%Y%m%d%H%M%S).json"
+          fi
+
+          # Merge release note entry into api/notes.json (newest first, deduped by version)
+          python3 - "$API/notes.json" "$STAGE/notes-entry.json" "$STAGE/notes.json" <<'PY'
+          import json, pathlib, sys
+          cur_path, entry_path, out_path = map(pathlib.Path, sys.argv[1:4])
+          entry = json.loads(entry_path.read_text(encoding="utf-8"))
+          releases = []
+          if cur_path.is_file():
+              try:
+                  releases = json.loads(cur_path.read_text(encoding="utf-8")).get("releases", [])
+              except Exception:
+                  releases = []
+          releases = [entry] + [r for r in releases if r.get("version") != entry.get("version")]
+          out_path.write_text(json.dumps({"releases": releases[:100]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+          chmod 644 "$STAGE/notes.json" "$STAGE/latest.json"
+          mv -f "$STAGE/notes.json" "$API/notes.json"
+          mv -f "$STAGE/latest.json" "$API/latest.json"
+          rm -rf "$STAGE"
+          echo "DEPLOY_ATOMIC_OK=$TAG"
+          REOF
+
+            local got_ver
+            got_ver="$(curl -fsSL --max-time 20 "$verify_url" | jq -r '.version')"
+            echo "Verified $verify_url -> version=$got_ver"
+            [ "$got_ver" = "$VERSION" ]
+          }
+
+          # Deploy backup first, then primary (same order as AccountManager / RunToken)
+          deploy_node "Backup (22oi.com)" "47.116.58.115" "22" "latest-backup.json" "https://22oi.com/magpie/api/latest"
+          deploy_node "Primary (mangor.cn:12896)" "mangor.cn" "19109" "latest-primary.json" "https://mangor.cn:12896/magpie/api/latest"

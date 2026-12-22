@@ -88,8 +88,9 @@ import (
 // (yetone/magpie-releases 9213fbd).
 const firstAttested = "0.1.3891"
 
-// attestRepo is where the attestations are stored and what they must name.
-const attestRepo = "yetone/magpie-releases"
+// attestRepo is where the attestations are stored and what they must name;
+// a var for tests.
+var attestRepo = "CleoCheng/magpie"
 
 //go:embed attest_root.json
 var attestRootJSON []byte
@@ -97,9 +98,12 @@ var attestRootJSON []byte
 // attestAPI is the address of the attestation API; a var for tests.
 var attestAPI = "https://api.github.com"
 
-// attestSite is where a file the feed names on Site has its release's
-// bundles asked first; a var for tests.
-var attestSite = Site
+// attestSite and attestBackupSite are where a file the feed names on Site or
+// BackupSite has its release's bundles asked first; vars for tests.
+var (
+	attestSite       = Site
+	attestBackupSite = BackupSite
+)
 
 // siteBundles is the name of a release's bundles on the site
 // (site/files.js BUNDLES).
@@ -107,7 +111,7 @@ const siteBundles = "attestations.jsonl"
 
 // attestID is the identity a bundle must show; a var for tests.
 var attestID = struct{ SAN, Issuer, Repo string }{
-	SAN:    `^https://github\.com/` + regexp.QuoteMeta(attestRepo) + `/\.github/workflows/release\.yml@refs/(heads/main|tags/v[0-9A-Za-z.+-]+)$`,
+	SAN:    `^https://github\.com/` + regexp.QuoteMeta(attestRepo) + `/\.github/workflows/build-release\.yml@refs/(heads/main|tags/v[0-9A-Za-z.+-]+)$`,
 	Issuer: "https://token.actions.githubusercontent.com",
 	Repo:   "https://github.com/" + attestRepo,
 }
@@ -207,15 +211,22 @@ func siteBundlesURL(a Asset) string {
 	if Source() == settings.UpdateSourceGitHub {
 		return ""
 	}
-	rest, ok := strings.CutPrefix(a.URL, Site+"/files/")
-	if !ok {
+	var base, rest string
+	switch {
+	case strings.HasPrefix(a.URL, Site+"/files/"):
+		base = attestSite
+		rest = strings.TrimPrefix(a.URL, Site+"/files/")
+	case strings.HasPrefix(a.URL, BackupSite+"/files/"):
+		base = attestBackupSite
+		rest = strings.TrimPrefix(a.URL, BackupSite+"/files/")
+	default:
 		return ""
 	}
 	tag, _, ok := strings.Cut(rest, "/")
 	if !ok || tag == "" {
 		return ""
 	}
-	return attestSite + "/files/" + url.PathEscape(tag) + "/" + siteBundles
+	return base + "/files/" + url.PathEscape(tag) + "/" + siteBundles
 }
 
 // fetchSiteBundles reads the site's attestations.jsonl at u, nil on any

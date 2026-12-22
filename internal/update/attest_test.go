@@ -47,9 +47,15 @@ func attestServer(t *testing.T, code int, body []byte) *int32 {
 		w.Write(body)
 	}))
 	t.Cleanup(srv.Close)
-	old := attestAPI
+	oldAPI, oldRepo, oldID := attestAPI, attestRepo, attestID
 	attestAPI = srv.URL
-	t.Cleanup(func() { attestAPI = old })
+	attestRepo = "yetone/magpie-releases"
+	attestID = struct{ SAN, Issuer, Repo string }{
+		SAN:    `^https://github\.com/yetone/magpie-releases/\.github/workflows/release\.yml@refs/(heads/main|tags/v[0-9A-Za-z.+-]+)$`,
+		Issuer: "https://token.actions.githubusercontent.com",
+		Repo:   "https://github.com/yetone/magpie-releases",
+	}
+	t.Cleanup(func() { attestAPI, attestRepo, attestID = oldAPI, oldRepo, oldID })
 	t.Setenv("MAGPIE_UPDATE_FEED", "")
 	return &asks
 }

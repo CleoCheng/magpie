@@ -6799,6 +6799,7 @@ const I18N = {
     "Uncertain": "待确认",
     "Mixed routing detected": "检测到混合路由",
     "Samples: {n}": "样本 {n} 次",
+    "Auto-rechecks in background · click Check quality to retest now": "后台将自动复测 · 点击上方「测智」可立即重测",
   },
   "zh-TW": {
     // what the user does with magpie (usefor.js)
@@ -13580,6 +13581,7 @@ const I18N = {
     "Uncertain": "待確認",
     "Mixed routing detected": "偵測到混合路由",
     "Samples: {n}": "樣本 {n} 次",
+    "Auto-rechecks in background · click Check quality to retest now": "背景將自動複測 · 點擊上方「測智」可立即重測",
   },
   ja: {
     // what the user does with magpie (usefor.js)
@@ -20363,6 +20365,7 @@ const I18N = {
     "Uncertain": "未確定",
     "Mixed routing detected": "混合ルーティングを検出",
     "Samples: {n}": "サンプル {n} 回",
+    "Auto-rechecks in background · click Check quality to retest now": "バックグラウンドで自動再確認します · 上の「品質チェック」ですぐに再テストできます",
   },
   de: {
     // what the user does with magpie (usefor.js)
@@ -27146,6 +27149,7 @@ const I18N = {
     "Uncertain": "Unklar",
     "Mixed routing detected": "Gemischtes Routing erkannt",
     "Samples: {n}": "Stichproben: {n}",
+    "Auto-rechecks in background · click Check quality to retest now": "Wird automatisch im Hintergrund erneut geprüft · Oben auf „Qualität prüfen“ klicken, um sofort neu zu testen",
   },
   ko: {
     // what the user does with magpie (usefor.js)
@@ -33912,6 +33916,7 @@ const I18N = {
     "Uncertain": "불확실",
     "Mixed routing detected": "혼합 라우팅 감지됨",
     "Samples: {n}": "샘플 {n}개",
+    "Auto-rechecks in background · click Check quality to retest now": "백그라운드에서 자동으로 재측정해요 · 위 품질 측정을 누르면 바로 다시 측정할 수 있어요",
   },
 };
 

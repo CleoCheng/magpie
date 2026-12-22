@@ -38,7 +38,7 @@ import (
 //     reasoning budget collapse (4 strikes -> persisted cold storage +
 //     confirm verify).
 //  3. Persisted cold storage & recovery admission gate: degraded accounts sit
-//     in escalating cold storage ([2h, 4h, 8h, 12h, 24h]) saved to
+//     in escalating cold storage ([2h, 3h, 4h, 6h]) saved to
 //     codex-sentinel.json so restarts never release them. Once cold storage
 //     expires, the account enters pending_recovery and stays out of live
 //     traffic until a low-frequency staggered background recovery probe
@@ -106,6 +106,7 @@ const (
 	sentinelEffortMismatchWindow   = 30 * time.Minute
 	sentinelAuditCooldown          = 60 * time.Minute
 	sentinelProbeMinGap            = 15 * time.Minute
+	sentinelUncertainRecheck       = 90 * time.Minute
 	sentinelRecoveryTick           = 3 * time.Minute
 	sentinelFiveHourFloorPct       = 80.0
 	sentinelSevenDayFloorPct       = 95.0
@@ -114,13 +115,13 @@ const (
 var (
 	// sentinelColdBackoff is the escalating cold-storage ("冷宫") cooldown
 	// ladder applied whenever degradation is confirmed or a recovery probe
-	// fails: 2h -> 4h -> 8h -> 12h -> 24h.
+	// fails: 2h -> 3h -> 4h -> 6h (capped at 6h so recovered accounts return
+	// to the pool promptly instead of sitting out 12-24h).
 	sentinelColdBackoff = []time.Duration{
 		2 * time.Hour,
+		3 * time.Hour,
 		4 * time.Hour,
-		8 * time.Hour,
-		12 * time.Hour,
-		24 * time.Hour,
+		6 * time.Hour,
 	}
 
 	// codexDegradationFallbacksOverride lets settings or tests supply allowed
@@ -408,9 +409,15 @@ func (e *codexSentinelEngine) ensureLoadedLocked() {
 		if key == "" {
 			continue
 		}
+		qUntil := rec.QuarantinedUntil
+		if rec.Cold && !rec.LastProbeAt.IsZero() && len(sentinelColdBackoff) > 0 {
+			if capUntil := rec.LastProbeAt.Add(sentinelColdBackoff[len(sentinelColdBackoff)-1]); qUntil.After(capUntil) {
+				qUntil = capUntil
+			}
+		}
 		st := &codexSentinelAccountState{
 			user:                   strings.TrimSpace(cmp.Or(rec.User, k)),
-			quarantinedUntil:       rec.QuarantinedUntil,
+			quarantinedUntil:       qUntil,
 			cold:                   rec.Cold,
 			coldLevel:              min(max(rec.ColdLevel, 0), len(sentinelColdBackoff)),
 			needsVerify:            rec.NeedsVerify,
@@ -468,7 +475,7 @@ func (e *codexSentinelEngine) marshalLocked() ([]byte, error) {
 		}
 	}
 	for k, st := range e.accounts {
-		if !st.cold && st.alertKind == "" && !st.needsVerify && st.samples == 0 && len(st.baselines) == 0 {
+		if !st.cold && st.alertKind == "" && !st.needsVerify && !st.fpUncertain && st.samples == 0 && len(st.baselines) == 0 {
 			continue
 		}
 		rec := codexSentinelRec{
@@ -743,7 +750,7 @@ func (e *codexSentinelEngine) Quarantined(user string, now time.Time) bool {
 
 // NoteModelMismatch records a hard response.model downgrade intercepted during
 // SSE/WS opening preflight or completed reply inspection, banishing the account
-// directly into persisted escalating cold storage ([2h..24h]).
+// directly into persisted escalating cold storage ([2h..6h]).
 func (e *codexSentinelEngine) NoteModelMismatch(user, requested, served string, now time.Time) {
 	if strings.TrimSpace(user) == "" {
 		return
@@ -1112,14 +1119,15 @@ func (e *codexSentinelEngine) hasPendingSuspect(now time.Time) bool {
 
 // ClaimNextProbe picks at most one account needing background verification
 // (prioritizing immediate suspect/confirm jobs, then expired cold-storage
-// recovery jobs) that passes eligible(user) and respects sentinelProbeMinGap.
+// recovery jobs, then stale uncertain/mixed-routing accounts) that passes
+// eligible(user) and respects sentinelProbeMinGap.
 // eligible is invoked outside e.mu to avoid lock inversion with provider/rest.
 func (e *codexSentinelEngine) ClaimNextProbe(now time.Time, eligible func(user string) bool) (codexProbeJob, bool) {
 	type cand struct {
 		key      string
 		user     string
 		kind     string
-		priority int // 0 = suspect/confirm, 1 = recovery
+		priority int // 0 = suspect/confirm, 1 = recovery, 2 = uncertain recheck
 		orderAt  time.Time
 	}
 	e.mu.Lock()
@@ -1138,6 +1146,8 @@ func (e *codexSentinelEngine) ClaimNextProbe(now time.Time, eligible func(user s
 			cands = append(cands, cand{key: k, user: st.user, kind: kind, priority: 0, orderAt: st.alertAt})
 		case st.cold && !now.Before(st.quarantinedUntil):
 			cands = append(cands, cand{key: k, user: st.user, kind: codexProbeRecovery, priority: 1, orderAt: st.quarantinedUntil})
+		case !st.cold && st.fpUncertain && (st.lastProbeAt.IsZero() || now.Sub(st.lastProbeAt) >= sentinelUncertainRecheck):
+			cands = append(cands, cand{key: k, user: st.user, kind: codexProbeSuspect, priority: 2, orderAt: st.lastProbeAt})
 		}
 	}
 	e.mu.Unlock()
@@ -1188,6 +1198,15 @@ func (e *codexSentinelEngine) ClaimNextProbe(now time.Time, eligible func(user s
 				RequireReasoning: !isLightweightCodexModel(model),
 				Gen:              st.probeGen,
 			}
+		case c.priority == 2 && !st.cold && st.fpUncertain && (st.lastProbeAt.IsZero() || now.Sub(st.lastProbeAt) >= sentinelUncertainRecheck):
+			model := cmp.Or(st.alertModel, st.lastModel)
+			job = codexProbeJob{
+				User:             st.user,
+				Kind:             codexProbeSuspect,
+				Model:            model,
+				RequireReasoning: !isLightweightCodexModel(model),
+				Gen:              st.probeGen,
+			}
 		default:
 			e.mu.Unlock()
 			continue
@@ -1203,7 +1222,7 @@ func (e *codexSentinelEngine) ClaimNextProbe(now time.Time, eligible func(user s
 // FinishProbe applies the verdict of one background fingerprint verification
 // or recovery probe. Transient/uncertain outcomes defer without escalating
 // cold-storage backoff; confident model downgrades enter or escalate cold
-// storage ([2h..24h]); healthy fingerprint matches release or re-admit the
+// storage ([2h..6h]); healthy fingerprint matches release or re-admit the
 // account immediately and start the 60m audit cooldown.
 func (e *codexSentinelEngine) FinishProbe(job codexProbeJob, outcome codexProbeOutcome, now time.Time) (verdict string) {
 	k := strings.ToLower(strings.TrimSpace(job.User))
@@ -1252,6 +1271,7 @@ func (e *codexSentinelEngine) applyProbeOutcomeLocked(st *codexSentinelAccountSt
 	st.lastAt = now
 
 	saveFP := func() {
+		st.fpUncertain = outcome.Uncertain
 		if outcome.DetectedModel != "" {
 			st.detectedModel = outcome.DetectedModel
 			st.detectedModelID = outcome.DetectedModelID
@@ -1259,7 +1279,6 @@ func (e *codexSentinelEngine) applyProbeOutcomeLocked(st *codexSentinelAccountSt
 			st.hasConfidence = outcome.HasConfidence
 			st.margin = outcome.Margin
 			st.mixedRouting = outcome.MixedRouting
-			st.fpUncertain = outcome.Uncertain
 			if outcome.ProbeSamples > 0 {
 				st.probeSamples = outcome.ProbeSamples
 			}

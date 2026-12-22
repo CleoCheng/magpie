@@ -2125,7 +2125,12 @@ func (s *Server) probeCodexFingerprint(ctx context.Context, model, pin, wantUser
 		runnerName = ru.displayName
 		margin = top.score - ru.score
 	}
-	confident := fpVerdictConfident(top, ru)
+	// Require at least fpFastPathMinSamples (2) valid outputs before declaring a
+	// confident downgrade or healthy recovery: a single surviving sample after
+	// timeouts stays Uncertain so it neither escalates cold storage nor falsely
+	// clears a degraded account.
+	enoughSamples := analysis.usedOutputs >= fpFastPathMinSamples
+	confident := enoughSamples && fpVerdictConfident(top, ru)
 	degr, known := fpEvaluateDegradation(model, top.model, top.displayName, inBank)
 	// Honor user's configured degradation allowlist.
 	if degr {
@@ -2155,7 +2160,7 @@ func (s *Server) probeCodexFingerprint(ctx context.Context, model, pin, wantUser
 		Output:          totalOut,
 	}
 	switch {
-	case !known:
+	case !known || !enoughSamples:
 		out.Uncertain = true
 	case degr:
 		out.Degraded = confident

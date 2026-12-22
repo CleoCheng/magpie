@@ -13594,13 +13594,16 @@ function codexIntelBadge(p, user) {
     if (sent.detectedModel) meta = "→ " + fpLabel(sent);
     else if (sent.alertKind === "model_mismatch" && sent.servedModel) meta = "→ " + sent.servedModel;
     if (sent.alertReason) tips.push(sent.alertReason);
+    if (sent.lastProbeAt) tips.push(t("Last checked {time}", { time: restBack(sent.lastProbeAt) }));
     tips.push(t("Cold storage ended · waiting for background recovery check · click to lift"));
   } else if (sent && sent.cold) {
     tone = "cold"; label = t("Cold storage");
-    if (sent.detectedModel) meta = "→ " + fpLabel(sent);
-    else if (sent.quarantinedUntil) meta = t("Until {time}", { time: restBack(sent.quarantinedUntil) });
+    const until = sent.quarantinedUntil ? restBack(sent.quarantinedUntil) : "";
+    if (sent.detectedModel) meta = "→ " + fpLabel(sent) + (until ? " · " + until : "");
+    else if (until) meta = t("Until {time}", { time: until });
     if (sent.alertReason) tips.push(sent.alertReason);
-    tips.push(t("Cold storage until {time} (tier {n}) · click to lift", { time: sent.quarantinedUntil ? restBack(sent.quarantinedUntil) : "?", n: sent.coldLevel || 1 }));
+    if (sent.lastProbeAt) tips.push(t("Last checked {time}", { time: restBack(sent.lastProbeAt) }));
+    tips.push(t("Cold storage until {time} (tier {n}) · click to lift", { time: until || "?", n: sent.coldLevel || 1 }));
   } else if (sent && (sent.quarantined || sent.alertKind)) {
     const kind = sent.alertKind;
     if (kind === "model_mismatch" || kind === "fingerprint_mismatch") {
@@ -13648,22 +13651,13 @@ function codexIntelBadge(p, user) {
     if (sent.detectedModel) meta = fpLabel(sent);
     if (sent.detectedModel) tips.push(sent.confidence > 0 ? t("Fingerprint: {model} ({pct}%)", { model: sent.detectedModel, pct: Math.round(sent.confidence * 100) }) : t("Fingerprint: {model}", { model: sent.detectedModel }));
     if (sent.mixedRouting) tips.push(t("Mixed routing detected"));
-  } else if (stat && stat.verdict) {
-    if (stat.verdict === "moved") {
-      tone = "bad"; label = t("Downgraded");
-      if (stat.served) meta = "→ " + stat.served;
-      tips.push(t("The backend said {served} answered {moved} of this account's latest {n} {model} requests", { served: stat.served, moved: stat.moved, n: stat.latest, model: stat.model }));
-    } else if (stat.verdict === "slower") {
-      tone = "warn"; label = t("Slower");
-      if (stat.tps) meta = t("{n} tok/s", { n: Math.round(stat.tps) });
-      tips.push(t("{model} wrote {tps} here and {others} on the other accounts, over {n} requests. Speed alone doesn't prove another model.", { model: stat.model, tps: t("{n} tok/s", { n: Math.round(stat.tps) }), others: t("{n} tok/s", { n: Math.round(stat.others_tps) }), n: stat.speed_n }));
-    } else {
-      tone = "ok"; label = t("Full quality");
-      if (sent?.detectedModel) meta = fpLabel(sent);
-      else if (stat.tps) meta = t("{n} tok/s", { n: Math.round(stat.tps) });
-      tips.push([sent?.detectedModel ? (sent.confidence > 0 ? t("Fingerprint: {model} ({pct}%)", { model: sent.detectedModel, pct: Math.round(sent.confidence * 100) }) : t("Fingerprint: {model}", { model: sent.detectedModel })) : stat.model, stat.tps ? t("{n} tok/s", { n: Math.round(stat.tps) }) : "", stat.reasoning ? t("Reasoning {n}", { n: stat.reasoning }) : "", t("Observed {n} turns", { n: stat.n })].filter(Boolean).join(" · "));
-    }
-  } else if (sent?.state === "healthy" || (stat && stat.n > 0)) {
+    if (sent.lastProbeAt) tips.push(t("Last checked {time}", { time: restBack(sent.lastProbeAt) }));
+    tips.push(t("Auto-rechecks in background · click Check quality to retest now"));
+  } else if (stat?.verdict === "moved") {
+    tone = "bad"; label = t("Downgraded");
+    if (stat.served) meta = "→ " + stat.served;
+    tips.push(t("The backend said {served} answered {moved} of this account's latest {n} {model} requests", { served: stat.served, moved: stat.moved, n: stat.latest, model: stat.model }));
+  } else if (sent?.state === "healthy" || (stat && stat.verdict !== "slower" && stat.n > 0)) {
     tone = "ok"; label = t("Full quality");
     if (sent?.detectedModel) meta = fpLabel(sent);
     else if (sent?.lastReasoning > 0) meta = t("Reasoning {n}", { n: sent.lastReasoning });
@@ -13682,6 +13676,14 @@ function codexIntelBadge(p, user) {
     const turns = Math.max(sent?.samples || 0, stat?.n || 0);
     if (turns > 0) parts.push(t("Observed {n} turns", { n: turns }));
     if (parts.length) tips.push(parts.join(" · "));
+    if (sent?.lastProbeAt) tips.push(t("Last checked {time}", { time: restBack(sent.lastProbeAt) }));
+    if (stat?.verdict === "slower" && stat.tps) {
+      tips.push(t("{model} wrote {tps} here and {others} on the other accounts, over {n} requests. Speed alone doesn't prove another model.", { model: stat.model, tps: t("{n} tok/s", { n: Math.round(stat.tps) }), others: t("{n} tok/s", { n: Math.round(stat.others_tps) }), n: stat.speed_n }));
+    }
+  } else if (stat?.verdict === "slower") {
+    tone = "warn"; label = t("Slower");
+    if (stat.tps) meta = t("{n} tok/s", { n: Math.round(stat.tps) });
+    tips.push(t("{model} wrote {tps} here and {others} on the other accounts, over {n} requests. Speed alone doesn't prove another model.", { model: stat.model, tps: t("{n} tok/s", { n: Math.round(stat.tps) }), others: t("{n} tok/s", { n: Math.round(stat.others_tps) }), n: stat.speed_n }));
   } else {
     tips.push(t("No degradation data yet. Updates passively as you use this account, or click Check quality above."));
   }

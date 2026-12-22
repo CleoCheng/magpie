@@ -371,9 +371,9 @@ func TestCodexSentinelColdStorageLadderAndPersistence(t *testing.T) {
 		t.Fatalf("ClaimNextProbe should enforce sentinelProbeMinGap")
 	}
 
-	// Failed recovery probes escalate cleanly: 4h -> 8h -> 12h -> 24h -> 24h.
-	wantDurs := []time.Duration{4 * time.Hour, 8 * time.Hour, 12 * time.Hour, 24 * time.Hour, 24 * time.Hour}
-	wantLevels := []int{2, 3, 4, 5, 5}
+	// Failed recovery probes escalate cleanly: 3h -> 4h -> 6h -> 6h (capped at 6h).
+	wantDurs := []time.Duration{3 * time.Hour, 4 * time.Hour, 6 * time.Hour, 6 * time.Hour}
+	wantLevels := []int{2, 3, 4, 4}
 	cur := after2h.Add(16 * time.Minute)
 	for i, wantDur := range wantDurs {
 		job, ok := reloaded.ClaimNextProbe(cur, nil)
@@ -733,7 +733,7 @@ func TestCodexSentinelBackgroundLoopEndToEndAndQuotaFloor(t *testing.T) {
 		t.Fatalf("expected 0 probe calls while below quota floor, got %d", h0)
 	}
 
-	// Quota safe, fingerprint confirms downgrade -> escalates to Tier 2 (4h) cold storage.
+	// Quota safe, fingerprint confirms downgrade -> escalates to Tier 2 (3h) cold storage.
 	codexProbeQuotaHook = func(_ *provider.Provider, _ string, _ time.Time) (bool, bool) {
 		return true, true
 	}
@@ -741,23 +741,89 @@ func TestCodexSentinelBackgroundLoopEndToEndAndQuotaFloor(t *testing.T) {
 		t.Fatalf("expected recovery step to run when quota is safe")
 	}
 	st := codexSentinel.Snapshot(expired.Add(time.Minute))["me@example.com"]
-	if !st.Cold || st.ColdLevel != 2 || st.AlertKind != sentinelAlertFingerprintMismatch || !st.QuarantinedUntil.Equal(expired.Add(4*time.Hour)) {
-		t.Fatalf("degraded recovery probe should escalate to Tier 2 (4h), got %+v", st)
+	if !st.Cold || st.ColdLevel != 2 || st.AlertKind != sentinelAlertFingerprintMismatch || !st.QuarantinedUntil.Equal(expired.Add(3*time.Hour)) {
+		t.Fatalf("degraded recovery probe should escalate to Tier 2 (3h), got %+v", st)
 	}
 
-	// After 4h expires, healthy fingerprint match re-admits account and keeps badge!
-	after4h := expired.Add(4*time.Hour + time.Minute)
+	// After 3h expires, healthy fingerprint match re-admits account and keeps badge!
+	after3h := expired.Add(3*time.Hour + time.Minute)
 	mu.Lock()
 	mode = "healthy"
 	mu.Unlock()
-	if !s.runCodexSentinelStep(context.Background(), after4h) {
+	if !s.runCodexSentinelStep(context.Background(), after3h) {
 		t.Fatalf("expected recovery step to run after Tier 2 expiry")
 	}
-	if codexSentinel.Quarantined("me@example.com", after4h.Add(time.Second)) {
+	if codexSentinel.Quarantined("me@example.com", after3h.Add(time.Second)) {
 		t.Fatalf("healthy recovery probe should re-admit me@example.com")
 	}
-	if got := codexSentinel.Snapshot(after4h.Add(time.Second))["me@example.com"]; got.State != "healthy" || got.Cold || got.DetectedModel != "GPT-6.3-Astra" || got.Confidence != 0.96 {
+	if got := codexSentinel.Snapshot(after3h.Add(time.Second))["me@example.com"]; got.State != "healthy" || got.Cold || got.DetectedModel != "GPT-6.3-Astra" || got.Confidence != 0.96 {
 		t.Fatalf("expected healthy state with fingerprint badge after recovery, got %+v", got)
+	}
+}
+
+func TestCodexSentinelUncertainAutoRecheckAndLegacyBackoffClamp(t *testing.T) {
+	diskPath := filepath.Join(t.TempDir(), "codex-sentinel.json")
+	pathFn := func() string { return diskPath }
+	eng := newPersistedCodexSentinelEngine(pathFn)
+	base := time.Date(2026, 12, 21, 16, 0, 0, 0, time.UTC)
+
+	// An Uncertain (mixed-routing) fingerprint result is persisted and auto-rechecked
+	// after sentinelUncertainRecheck (90m) instead of staying stuck forever.
+	eng.NoteFingerprintResult("mixed@example.com", "gpt-6.3-astra", fpProbeVerdict{
+		TargetModel:     "gpt-6.3-astra",
+		DetectedModel:   "gpt-6.3-astra",
+		DetectedModelID: "gpt-6.3-astra",
+		Uncertain:       true,
+		MixedRouting:    true,
+		ValidSamples:    5,
+	}, base)
+	if _, ok := eng.ClaimNextProbe(base.Add(30*time.Minute), nil); ok {
+		t.Fatalf("uncertain account should wait for sentinelUncertainRecheck before background retry")
+	}
+	reloaded := newPersistedCodexSentinelEngine(pathFn)
+	t90 := base.Add(sentinelUncertainRecheck + time.Minute)
+	job, ok := reloaded.ClaimNextProbe(t90, nil)
+	if !ok || job.User != "mixed@example.com" || job.Kind != codexProbeSuspect {
+		t.Fatalf("expected uncertain account to be auto-rechecked after 90m, got ok=%v job=%+v", ok, job)
+	}
+	if v := reloaded.FinishProbe(job, codexProbeOutcome{
+		Model:           "gpt-6.3-astra",
+		ServedModel:     "gpt-6.3-astra",
+		DetectedModel:   "gpt-6.3-astra",
+		DetectedModelID: "gpt-6.3-astra",
+		Confidence:      0.99,
+		HasConfidence:   true,
+		ProbeSamples:    3,
+	}, t90); v != "released" {
+		t.Fatalf("verdict = %q, want released", v)
+	}
+	if got := reloaded.Snapshot(t90.Add(time.Second))["mixed@example.com"]; got.FingerprintUncertain || got.State != "healthy" {
+		t.Fatalf("rechecked uncertain account should become healthy, got %+v", got)
+	}
+
+	// Legacy persisted 12h/24h cold-storage windows clamp down to the 6h cap on reload.
+	eng2 := newPersistedCodexSentinelEngine(pathFn)
+	eng2.mu.Lock()
+	eng2.ensureLoadedLocked()
+	eng2.accounts["legacy@example.com"] = &codexSentinelAccountState{
+		user:             "legacy@example.com",
+		cold:             true,
+		coldLevel:        5,
+		lastProbeAt:      base,
+		quarantinedUntil: base.Add(24 * time.Hour),
+		alertKind:        sentinelAlertFingerprintMismatch,
+		alertModel:       "gpt-6.3-astra",
+		baselines:        map[string][]int{},
+	}
+	eng2.mu.Unlock()
+	eng2.save()
+
+	clamped := newPersistedCodexSentinelEngine(pathFn)
+	got := clamped.Snapshot(base.Add(time.Hour))["legacy@example.com"]
+	wantCap := base.Add(6 * time.Hour)
+	if got.ColdLevel != len(sentinelColdBackoff) || !got.QuarantinedUntil.Equal(wantCap) {
+		t.Fatalf("legacy 24h cold entry should clamp to level=%d until=%v, got level=%d until=%v",
+			len(sentinelColdBackoff), wantCap, got.ColdLevel, got.QuarantinedUntil)
 	}
 }
 

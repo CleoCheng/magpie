@@ -6009,12 +6009,14 @@ zero-probe degradation defense:
   `reasoning_effort="low"` with 2-sample fast-path, 3-sample calibrated
   posterior, and up to 5 samples on borderline or mixed-routing cases). Only
   hard `model_mismatch` (headers/events/`response.model`) or a confident
-  fingerprint mismatch (`fingerprint_mismatch`, `prob >= 0.85` and `margin >=
-  0.35`, not in `SetCodexDegradationFallbacks`) banishes the account into
-  **persisted cold storage** (`codex-sentinel.json`, `0600`) with escalating
-  backoff `[2h, 4h, 8h, 12h, 24h]`. Healthy fingerprint matches release or
-  re-admit the account immediately and start a 60m passive-audit cooldown
-  (`sentinelAuditCooldown`). Cold/quarantined accounts immediately yield active
+  fingerprint mismatch (`fingerprint_mismatch`, `>= 2` valid samples with
+  `prob >= 0.85` and `margin >= 0.35`, not in `SetCodexDegradationFallbacks`)
+  banishes the account into **persisted cold storage** (`codex-sentinel.json`,
+  `0600`) with escalating backoff `[2h, 3h, 4h, 6h]` (capped at 6h so recovered
+  accounts return promptly). Healthy fingerprint matches release or re-admit
+  the account immediately and start a 60m passive-audit cooldown
+  (`sentinelAuditCooldown`); `Uncertain` / mixed-routing results are
+  automatically rechecked in the background after 90m (`sentinelUncertainRecheck`). Cold/quarantined accounts immediately yield active
   `maxAccounts` seats to healthy warm reserves (`keepAtOnce`), are skipped by
   concurrency/session spillover (`laneMate` / `waitMate` / `convoBusy`), and
   once cold storage expires transition to `pending_recovery` while staying

@@ -741,6 +741,9 @@ type providerJSON struct {
 	// its own and each of its models' (maxleebeta on Discord: WorkBuddy's
 	// 429 "将在 … 重置" rested a model, credits left, and nothing here said so)
 	AccountRests map[string][]provider.KeyRest `json:"accountRests,omitempty"`
+	// CodexSentinel reports active zero-probe anti-degradation alerts and
+	// quarantines for Codex accounts, by lower-cased user.
+	CodexSentinel map[string]gateway.CodexSentinelStatus `json:"codexSentinel,omitempty"`
 	// Budgets are a provider of API keys' budgets (provider.Budgets,
 	// #1410), each with what magpie's usage says it spent in the period
 	Budgets []budgetJSON `json:"budgets,omitempty"`
@@ -1597,6 +1600,9 @@ func providerInfoWith(p provider.Provider, ls provider.Listing, agents []agentUs
 	}
 	if p.Account != nil {
 		out.AccountRests = accountRests(p.ID)
+		if p.ID == "codex" {
+			out.CodexSentinel = codexSentinelSnapshot()
+		}
 	}
 	exposed := map[string]bool{}
 	exposedList := ls.Exposed
@@ -2060,6 +2066,9 @@ func noticeRest(n gateway.LimitNotice) *provider.KeyRest {
 // models' (provider@user/model), as the gateway keys them (restKey,
 // restID); then the rate limits and quotas whose rests ended before the
 // limit did (gateway.LimitNotice, @eachg0 on X); nil when there are none.
+// codexSentinelSnapshot is gateway.CodexSentinelSnapshot; a test replaces it.
+var codexSentinelSnapshot = gateway.CodexSentinelSnapshot
+
 func accountRests(id string) map[string][]provider.KeyRest {
 	var out map[string][]provider.KeyRest
 	add := func(key string, r provider.KeyRest) {
@@ -2081,6 +2090,24 @@ func accountRests(id string) map[string][]provider.KeyRest {
 	for _, n := range limitNoticesUnder(id + "@") {
 		if !resting[n.Key] {
 			add(n.Key, *noticeRest(n))
+		}
+	}
+	if id == "codex" {
+		for user, st := range codexSentinelSnapshot() {
+			if !st.Cold && !st.Quarantined && st.AlertKind == "" {
+				continue
+			}
+			key := "codex@" + user
+			add(key, provider.KeyRest{
+				Why:    "degraded",
+				By:     st.AlertKind,
+				Until:  st.QuarantinedUntil,
+				Key:    key,
+				Model:  st.Model,
+				Error:  st.AlertReason,
+				Notice: !st.Quarantined && !st.Cold,
+				At:     st.AlertAt,
+			})
 		}
 	}
 	return out

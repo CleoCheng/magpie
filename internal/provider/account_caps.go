@@ -80,6 +80,12 @@ import (
 // account's, by the key's id, and read from the key's windows as last read.
 func (p Provider) TakesUsageCap() bool { return p.Account != nil || readsKeyWindows(p) }
 
+// DefaultAccountCap is the wildcard key in AccountCaps / AccountWindowCaps /
+// AccountWindowAmounts that sets a provider-wide default cap (e.g. "5 hours"
+// capped at 80% = 20% minimum remaining quota guard across every account)
+// unless overridden by a specific account's own cap (100% opts an account out).
+const DefaultAccountCap = "*"
+
 // MinCap and MaxCap bound an account's cap, in percent, one decimal place
 // at most: none is no cap.
 const (
@@ -135,14 +141,20 @@ func (p Provider) AccountCap(user string) float64 {
 		}
 	}
 	k := accountKey(user)
-	return capFrom(caps[k], pm[k])
+	if v := capFrom(caps[k], pm[k]); v > 0 || k == DefaultAccountCap {
+		return v
+	}
+	return capFrom(caps[DefaultAccountCap], pm[DefaultAccountCap])
 }
 
 // AccountCapOf is AccountCap of the provider id, 0 when there is none.
 func AccountCapOf(id, user string) float64 {
 	if s, ok := storedPicks(id); ok {
 		k := accountKey(user)
-		return capFrom(s.AccountCaps[k], s.AccountCapsPermille[k])
+		if v := capFrom(s.AccountCaps[k], s.AccountCapsPermille[k]); v > 0 || k == DefaultAccountCap {
+			return v
+		}
+		return capFrom(s.AccountCaps[DefaultAccountCap], s.AccountCapsPermille[DefaultAccountCap])
 	}
 	return 0
 }
@@ -343,9 +355,79 @@ func (p Provider) CapsOf(user string) WindowCaps {
 	return capsOfKey(src, accountKey(user))
 }
 
-// capsOfKey is the caps p keeps for the account k (accountKey).
+// capsOfKey is the caps p keeps for the account k (accountKey), inheriting
+// any provider-wide DefaultAccountCap ("*") defaults when k has no override.
 func capsOfKey(p Provider, k string) WindowCaps {
-	return WindowCaps{All: capFrom(p.AccountCaps[k], p.AccountCapsPermille[k]), Windows: p.AccountWindowCaps[k], Permille: p.AccountWindowCapsPermille[k], Amounts: p.AccountWindowAmounts[k]}
+	own := WindowCaps{
+		All:      capFrom(p.AccountCaps[k], p.AccountCapsPermille[k]),
+		Windows:  p.AccountWindowCaps[k],
+		Permille: p.AccountWindowCapsPermille[k],
+		Amounts:  p.AccountWindowAmounts[k],
+	}
+	if k == DefaultAccountCap {
+		return own
+	}
+	defAll := capFrom(p.AccountCaps[DefaultAccountCap], p.AccountCapsPermille[DefaultAccountCap])
+	defWin := p.AccountWindowCaps[DefaultAccountCap]
+	defPm := p.AccountWindowCapsPermille[DefaultAccountCap]
+	defAmt := p.AccountWindowAmounts[DefaultAccountCap]
+	if defAll == 0 && len(defWin) == 0 && len(defAmt) == 0 {
+		return own
+	}
+	if own.All == 0 {
+		own.All = defAll
+	}
+	ownWin := p.AccountWindowCaps[k]
+	ownPm := p.AccountWindowCapsPermille[k]
+	ownAmt := p.AccountWindowAmounts[k]
+	if len(defWin) > 0 {
+		ws := maps.Clone(defWin)
+		for w, v := range ownWin {
+			ws[w] = v
+		}
+		own.Windows = ws
+	}
+	if len(defPm) > 0 || len(ownPm) > 0 {
+		pm := maps.Clone(defPm)
+		if pm == nil {
+			pm = map[string]int{}
+		}
+		for w := range ownWin {
+			// An account's own whole/opt-out window entry replaces any default tenths.
+			if v, ok := ownPm[w]; ok {
+				pm[w] = v
+			} else {
+				delete(pm, w)
+			}
+		}
+		if len(pm) == 0 {
+			pm = nil
+		}
+		own.Permille = pm
+	}
+	if len(defAmt) > 0 {
+		am := maps.Clone(defAmt)
+		for w, v := range ownAmt {
+			am[w] = v
+		}
+		// An account's own percentage cap on window w clears an inherited amount cap on w.
+		for w := range ownWin {
+			delete(am, w)
+		}
+		if len(am) == 0 {
+			am = nil
+		}
+		own.Amounts = am
+	}
+	return own
+}
+
+// capRef resolves ref as DefaultAccountCap ("*") or a real account/key of p.
+func (p Provider) capRef(ref string) (string, bool) {
+	if strings.TrimSpace(ref) == DefaultAccountCap {
+		return DefaultAccountCap, true
+	}
+	return p.accountRef(ref)
 }
 
 // AccountCapsOf is CapsOf of the provider id.
@@ -387,14 +469,14 @@ func SetWindowCaps(id, ref string, windows []string, cap float64) error {
 	if !p.TakesUsageCap() {
 		return fmt.Errorf("%s has keys with no usage windows magpie reads, not subscription accounts with windows to cap", p.Name)
 	}
-	r, ok := p.accountRef(ref)
+	r, ok := p.capRef(ref)
 	if !ok {
 		return fmt.Errorf("%s has no account %q", p.Name, ref)
 	}
 	k := accountKey(r)
 	pm := permilleOf(cap)
 	if !slices.ContainsFunc(ws, func(w string) bool {
-		return permilleOf(capsOfKey(*p, k).Window(w)) != pm || p.AccountWindowAmounts[k][w] > 0
+		return permilleOf(capFrom(p.AccountWindowCaps[k][w], p.AccountWindowCapsPermille[k][w])) != pm || p.AccountWindowAmounts[k][w] > 0
 	}) {
 		return nil
 	}
@@ -478,7 +560,7 @@ func SetWindowAmount(id, ref string, windows []string, amount float64) error {
 	if !p.TakesUsageCap() {
 		return fmt.Errorf("%s has keys with no usage windows magpie reads, not subscription accounts with windows to cap", p.Name)
 	}
-	r, ok := p.accountRef(ref)
+	r, ok := p.capRef(ref)
 	if !ok {
 		return fmt.Errorf("%s has no account %q", p.Name, ref)
 	}
@@ -551,13 +633,13 @@ func SetAccountCap(id, ref string, cap float64) error {
 	if !p.TakesUsageCap() {
 		return fmt.Errorf("%s has keys with no usage windows magpie reads, not subscription accounts with windows to cap", p.Name)
 	}
-	r, ok := p.accountRef(ref)
+	r, ok := p.capRef(ref)
 	if !ok {
 		return fmt.Errorf("%s has no account %q", p.Name, ref)
 	}
 	k := accountKey(r)
 	pm := permilleOf(cap)
-	if permilleOf(p.AccountCap(r)) == pm && (cap != 0 || p.AccountCaps[k] == 0) {
+	if permilleOf(capFrom(p.AccountCaps[k], p.AccountCapsPermille[k])) == pm && (cap != 0 || p.AccountCaps[k] == 0) {
 		return nil
 	}
 	caps, fine := maps.Clone(p.AccountCaps), maps.Clone(p.AccountCapsPermille)

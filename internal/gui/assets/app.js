@@ -13449,7 +13449,7 @@ function arrangeAccountRows(list, p) {
     row.onpointerdown = (e) => {
       if (accountArranging || e.target.closest("input, textarea, select, a, [contenteditable=true], button:not(.rename)")) return;
       // Text selection is native; drag the row's background/empty space instead.
-      if (e.target.closest(".n:not(button), .plan, .aq, .acct-models")) return;
+      if (e.target.closest(".n:not(button), .plan, .codex-intel, .aq, .acct-models")) return;
       const current = [...list.children].filter((r) => r.dataset.accountId);
       accountArranging = dragRows(e, row, row, list, current, (to) => move(row, to), () => {},
         () => { if (!accountSaving) accountArrangementDone(); });
@@ -13514,9 +13514,249 @@ function putFirst(a, p, l) {
   return accountAction("login/switch", { agent: a.agent, user: l.user, first: true }, on && note ? (own ? "" : as + " ") + note : own ? gw : as);
 }
 
+// Account list density view ("compact" | "normal" | "detail"), persisted
+// locally so the user's preferred row layout sticks across modal opens.
+const ACCT_VIEWS = [["compact", "Compact"], ["normal", "Normal"], ["detail", "Details"]];
+let accountDensity = (() => {
+  try {
+    const v = localStorage.getItem("magpie.acctDensity");
+    return v === "compact" || v === "normal" || v === "detail" ? v : "normal";
+  } catch {
+    return "normal";
+  }
+})();
+function setAccountDensity(v) {
+  accountDensity = v;
+  try { localStorage.setItem("magpie.acctDensity", v); } catch {}
+}
+
+const TIER_GLYPHS = {
+  plus: "M8 2.2l1.6 4.2L13.8 8l-4.2 1.6L8 13.8l-1.6-4.2L2.2 8l4.2-1.6Z",
+  pro: "M2.4 11.8h11.2l1-6.6-3.4 2.6L8 3.4 4.8 7.8 1.4 5.2Z",
+  max: "M8 2.2l1.9 3.8 4.1.6-3 2.9.7 4.1L8 11.6l-3.7 2 .7-4.1-3-2.9 4.1-.6Z",
+  team: "M3 5.5h10v7H3ZM6 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M3 8.8h10",
+  go: "M9.2 1.8 3.6 9h4l-.8 5.2L12.4 7h-4Z",
+  free: "M8 3.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 1 0 0-9.6Z",
+};
+const INTEL_CHECK_GLYPH = "M2.5 8.2h2.4l1.6-4.2 2.4 8 1.7-3.8h2.9";
+
+function accountPlanTier(planText) {
+  const raw = String(planText || "").trim();
+  if (!raw) return null;
+  const s = raw.toLowerCase();
+  if (/\bpro\s*500\b|\bpromax\b/.test(s)) return { tier: "pro", label: "Pro 500", full: raw };
+  if (/\bpro\s*100\b|\bprolite\b/.test(s)) return { tier: "pro", label: "Pro 100", full: raw };
+  if (/\bpro\b/.test(s)) return { tier: "pro", label: "Pro", full: raw };
+  if (/\bmax\b/.test(s)) return { tier: "max", label: raw.replace(/^claude\s+/i, ""), full: raw };
+  if (/\bplus\b/.test(s)) return { tier: "plus", label: /\bedu\b/.test(s) ? "Edu+" : "Plus", full: raw };
+  if (/\b(team|business|enterprise)\b/.test(s)) return { tier: "team", label: /\benterprise\b/.test(s) ? "Ent" : /\bbusiness\b/.test(s) ? "Biz" : "Team", full: raw };
+  if (/\bgo\b/.test(s)) return { tier: "go", label: "Go", full: raw };
+  if (/\bfree\b/.test(s)) return { tier: "free", label: "Free", full: raw };
+  return null;
+}
+
+function accountPlanChip(planText, until) {
+  const raw = String(planText || "").trim();
+  if (!raw) return el("span", "plan");
+  const info = accountPlanTier(raw);
+  const tip = [raw, until && planTerm({ until })].filter(Boolean).join(" · ");
+  if (!info) return Object.assign(el("span", "plan", raw), { title: tip });
+  const chip = el("span", "plan plan-tier tier-" + info.tier);
+  chip.title = tip;
+  chip.setAttribute("aria-label", raw);
+  const ic = svg(TIER_GLYPHS[info.tier], 12, info.tier === "team" || info.tier === "free" ? 1.6 : 1.5);
+  if (info.tier === "plus" || info.tier === "pro" || info.tier === "max" || info.tier === "go") ic.classList.add("tier-fill");
+  chip.append(ic, el("span", "plan-text", info.label));
+  return chip;
+}
+
+function codexIntelBadge(p, user) {
+  const k = String(user || "").toLowerCase();
+  const sent = p?.codexSentinel?.[k] || null;
+  const check = window.servedCheckCache?.[p?.id]?.[k] || null;
+  const stats = window.servedStatsCache?.[p?.id]?.[k] || null;
+  const stat = stats?.length ? (stats.find((x) => x.verdict === "moved") || stats.find((x) => x.verdict) || [...stats].sort((a, b) => (b.n || 0) - (a.n || 0))[0]) : null;
+  let tone = "none", label = t("Untested"), meta = "";
+  const tips = [];
+
+  const fpLabel = (obj) => {
+    const dm = obj?.detectedModel;
+    if (!dm) return "";
+    const short = String(dm).replace(/^gpt-/i, "");
+    return obj.confidence > 0 ? short + " " + Math.round(obj.confidence * 100) + "%" : short;
+  };
+  if (sent && sent.verifying) {
+    tone = "busy"; label = t("Checking quality…");
+    tips.push(t("Background quality check in progress"));
+    if (sent.alertReason) tips.push(sent.alertReason);
+  } else if (sent && sent.cold && sent.pendingRecovery) {
+    tone = "pending"; label = t("Pending recheck");
+    if (sent.detectedModel) meta = "→ " + fpLabel(sent);
+    else if (sent.alertKind === "model_mismatch" && sent.servedModel) meta = "→ " + sent.servedModel;
+    if (sent.alertReason) tips.push(sent.alertReason);
+    tips.push(t("Cold storage ended · waiting for background recovery check · click to lift"));
+  } else if (sent && sent.cold) {
+    tone = "cold"; label = t("Cold storage");
+    if (sent.detectedModel) meta = "→ " + fpLabel(sent);
+    else if (sent.quarantinedUntil) meta = t("Until {time}", { time: restBack(sent.quarantinedUntil) });
+    if (sent.alertReason) tips.push(sent.alertReason);
+    tips.push(t("Cold storage until {time} (tier {n}) · click to lift", { time: sent.quarantinedUntil ? restBack(sent.quarantinedUntil) : "?", n: sent.coldLevel || 1 }));
+  } else if (sent && (sent.quarantined || sent.alertKind)) {
+    const kind = sent.alertKind;
+    if (kind === "model_mismatch" || kind === "fingerprint_mismatch") {
+      tone = "bad"; label = t("Downgraded");
+      if (sent.detectedModel) meta = "→ " + fpLabel(sent);
+      else if (sent.servedModel) meta = "→ " + sent.servedModel;
+    } else if (kind === "effort_mismatch") {
+      tone = "bad"; label = t("Degraded");
+    } else if (kind === "long_context_soft_degraded") {
+      tone = "warn"; label = t("Long-ctx drop");
+    } else if (kind === "soft_degraded") {
+      tone = "warn"; label = t("Soft degraded");
+    } else {
+      tone = "warn"; label = t("Low reasoning");
+    }
+    if (sent.alertReason) tips.push(sent.alertReason);
+    if (sent.quarantined && sent.quarantinedUntil) {
+      tips.push(t("Quarantined until {time} · click to lift", { time: restBack(sent.quarantinedUntil) }));
+    }
+  } else if (check) {
+    if (!check.ok) {
+      tone = "bad"; label = check.wrong ? t("Wrong answer") : t("Failed");
+      tips.push(check.error || t("No answer"));
+    } else if (check.moved) {
+      tone = "bad"; label = t("Downgraded");
+      if (check.detectedModel) meta = "→ " + fpLabel(check);
+      else if (check.served) meta = "→ " + check.served;
+      tips.push(check.detectedModel ? (check.confidence > 0 ? t("Fingerprint: {model} ({pct}%)", { model: check.detectedModel, pct: Math.round(check.confidence * 100) }) : t("Fingerprint: {model}", { model: check.detectedModel })) : t("Answered by {model}", { model: check.served || "?" }));
+    } else if (check.mode === "fingerprint" && check.uncertain) {
+      tone = "warn"; label = t("Uncertain");
+      if (check.detectedModel) meta = fpLabel(check);
+      if (check.mixedRouting) tips.push(t("Mixed routing detected"));
+    } else if (check.unlike === "slower") {
+      tone = "warn"; label = t("Slower");
+      if (check.tps) meta = t("{n} tok/s", { n: Math.round(check.tps) });
+    } else {
+      tone = "ok"; label = t("Full quality");
+      if (check.detectedModel) meta = fpLabel(check);
+      else meta = [check.tps ? t("{n} tok/s", { n: Math.round(check.tps) }) : "", check.reasoning ? t("Reasoning {n}", { n: check.reasoning }) : ""].filter(Boolean).join(" · ");
+    }
+    const line = [t("Checked just now"), check.detectedModel ? (check.confidence > 0 ? t("Fingerprint: {model} ({pct}%)", { model: check.detectedModel, pct: Math.round(check.confidence * 100) }) : t("Fingerprint: {model}", { model: check.detectedModel })) : check.model, check.samples > 0 ? t("Samples: {n}", { n: check.samples }) : "", check.tps ? t("{n} tok/s", { n: Math.round(check.tps) }) : "", check.reasoning ? t("Reasoning {n}", { n: check.reasoning }) : ""].filter(Boolean).join(" · ");
+    if (line) tips.push(line);
+  } else if (sent?.fingerprintUncertain) {
+    tone = "warn"; label = t("Uncertain");
+    if (sent.detectedModel) meta = fpLabel(sent);
+    if (sent.detectedModel) tips.push(sent.confidence > 0 ? t("Fingerprint: {model} ({pct}%)", { model: sent.detectedModel, pct: Math.round(sent.confidence * 100) }) : t("Fingerprint: {model}", { model: sent.detectedModel }));
+    if (sent.mixedRouting) tips.push(t("Mixed routing detected"));
+  } else if (stat && stat.verdict) {
+    if (stat.verdict === "moved") {
+      tone = "bad"; label = t("Downgraded");
+      if (stat.served) meta = "→ " + stat.served;
+      tips.push(t("The backend said {served} answered {moved} of this account's latest {n} {model} requests", { served: stat.served, moved: stat.moved, n: stat.latest, model: stat.model }));
+    } else if (stat.verdict === "slower") {
+      tone = "warn"; label = t("Slower");
+      if (stat.tps) meta = t("{n} tok/s", { n: Math.round(stat.tps) });
+      tips.push(t("{model} wrote {tps} here and {others} on the other accounts, over {n} requests. Speed alone doesn't prove another model.", { model: stat.model, tps: t("{n} tok/s", { n: Math.round(stat.tps) }), others: t("{n} tok/s", { n: Math.round(stat.others_tps) }), n: stat.speed_n }));
+    } else {
+      tone = "ok"; label = t("Full quality");
+      if (sent?.detectedModel) meta = fpLabel(sent);
+      else if (stat.tps) meta = t("{n} tok/s", { n: Math.round(stat.tps) });
+      tips.push([sent?.detectedModel ? (sent.confidence > 0 ? t("Fingerprint: {model} ({pct}%)", { model: sent.detectedModel, pct: Math.round(sent.confidence * 100) }) : t("Fingerprint: {model}", { model: sent.detectedModel })) : stat.model, stat.tps ? t("{n} tok/s", { n: Math.round(stat.tps) }) : "", stat.reasoning ? t("Reasoning {n}", { n: stat.reasoning }) : "", t("Observed {n} turns", { n: stat.n })].filter(Boolean).join(" · "));
+    }
+  } else if (sent?.state === "healthy" || (stat && stat.n > 0)) {
+    tone = "ok"; label = t("Full quality");
+    if (sent?.detectedModel) meta = fpLabel(sent);
+    else if (sent?.lastReasoning > 0) meta = t("Reasoning {n}", { n: sent.lastReasoning });
+    else if (stat?.reasoning > 0) meta = t("Reasoning {n}", { n: stat.reasoning });
+    else if (stat?.tps > 0) meta = t("{n} tok/s", { n: Math.round(stat.tps) });
+    else if (stat?.n > 0) meta = t("Observed {n} turns", { n: stat.n });
+    const parts = [];
+    if (sent?.detectedModel) parts.push(sent.confidence > 0 ? t("Fingerprint: {model} ({pct}%)", { model: sent.detectedModel, pct: Math.round(sent.confidence * 100) }) : t("Fingerprint: {model}", { model: sent.detectedModel }));
+    const model = sent?.model || stat?.model;
+    if (model) parts.push(model);
+    if (sent?.probeSamples > 0) parts.push(t("Samples: {n}", { n: sent.probeSamples }));
+    if (sent?.lastReasoning > 0 && sent?.medianReasoning > 0) parts.push(t("Reasoning {last} (median {median})", { last: sent.lastReasoning, median: sent.medianReasoning }));
+    else if (sent?.lastReasoning > 0) parts.push(t("Reasoning {n}", { n: sent.lastReasoning }));
+    else if (stat?.reasoning > 0) parts.push(t("Reasoning {n}", { n: stat.reasoning }));
+    if (stat?.tps > 0) parts.push(t("{n} tok/s", { n: Math.round(stat.tps) }));
+    const turns = Math.max(sent?.samples || 0, stat?.n || 0);
+    if (turns > 0) parts.push(t("Observed {n} turns", { n: turns }));
+    if (parts.length) tips.push(parts.join(" · "));
+  } else {
+    tips.push(t("No degradation data yet. Updates passively as you use this account, or click Check quality above."));
+  }
+
+  const liftable = !!(sent && (sent.quarantined || sent.cold));
+  const tag = liftable ? "button" : "span";
+  const b = el(tag, "codex-intel intel-" + tone + (liftable ? " liftable" : ""));
+  if (liftable) {
+    b.type = "button";
+    b.onclick = async (e) => {
+      e.stopPropagation();
+      b.disabled = true;
+      try {
+        await api("gateway/unrest", { key: "codex@" + k });
+        status(t("Quarantine lifted"), "ok");
+        await refresh();
+      } catch (err) {
+        statusErr(err);
+        b.disabled = false;
+      }
+    };
+  }
+  b.title = tips.join("\n");
+  b.append(el("span", "idot"), el("span", "ilabel", label));
+  if (meta) b.append(el("span", "imeta", meta));
+  return b;
+}
+
+window.refreshCodexIntel = function (list, p) {
+  if (!list || !p || p.id !== "codex") return;
+  for (const row of list.querySelectorAll(".acc[data-account-id]")) {
+    const old = row.querySelector(".acc-line > .codex-intel");
+    const fresh = codexIntelBadge(p, row.dataset.accountId);
+    if (old) old.replaceWith(fresh);
+    else row.querySelector(".acc-line > .acct-who")?.after(fresh);
+  }
+};
+
+function renderAccountsHead(list, a, p, ls) {
+  const head = el("div", "accts-head");
+  const seg = el("div", "accts-density");
+  seg.setAttribute("role", "group");
+  seg.setAttribute("aria-label", t("Account list view"));
+  for (const [id, name] of ACCT_VIEWS) {
+    const b = el("button", "accts-d-btn" + (accountDensity === id ? " on" : ""), t(name));
+    b.type = "button";
+    b.dataset.density = id;
+    b.setAttribute("aria-pressed", accountDensity === id ? "true" : "false");
+    b.onclick = () => {
+      setAccountDensity(id);
+      list.classList.remove("view-compact", "view-normal", "view-detail");
+      list.classList.add("view-" + id);
+      for (const x of seg.querySelectorAll(".accts-d-btn")) {
+        const on = x.dataset.density === id;
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    };
+    seg.append(b);
+  }
+  head.append(seg, el("span", "grow"));
+  if (p?.servedCheck) {
+    const checkBtn = el("button", "text accts-check-btn");
+    checkBtn.type = "button";
+    checkBtn.title = t("Check each active account for model downgrade and speed");
+    checkBtn.append(svg(INTEL_CHECK_GLYPH, 12, 1.7), el("span", "", t("Check quality")));
+    checkBtn.onclick = () => modDraw("runInlineServedCheck", () => import("./servedcheck.js"), () => window.runInlineServedCheck(list, p, checkBtn), statusErr);
+    head.append(checkBtn);
+  }
+  list.append(head);
+}
+
 function renderAccounts(a, p) {
   const sub = subOf(a.agent);
-  const list = el("div", "accts");
+  const list = el("div", "accts view-" + accountDensity);
   const ls = loginsInOrder(a, p);
   if (p) list.dataset.provider = p.id, list.classList.toggle("weighted", (draft?.routing ?? (p.routing || "")) === "weight");
   // none read of Antigravity's (provider.UsageWithheld)
@@ -13546,6 +13786,7 @@ function renderAccounts(a, p) {
   const pausable = (a.agent === "claude" || a.agent === "codex") && ls.some((l) => !unusable(l) && !l.active && l.on);
   // Select, its several ticked accounts removed at once, and its head (accountsbox.js)
   if (p && window.drawLoginPicks?.(list, p, ls, (l) => unusable(l) || signedOut(l), isOn)) return list;
+  if (ls.length) renderAccountsHead(list, a, p, ls);
   if (p && editing === p.id) window.loginPickStart?.(list, p, ls);
   // signed out while spent, back once it has room (#408)
   const back = ls.find((l) => l.returns && !l.active);
@@ -13604,7 +13845,11 @@ function renderAccounts(a, p) {
     // one line, First or Make first at its right end (the owner, 10-29)
     const line = el("div", "acc-line");
     row.append(line);
-    line.append(dot, accountNameButton(p, l.user), planChip(accountPlan({ ...l, agent: a.agent, builtin: a.builtin })));
+    const planUntil = l.until || !l.lapsed && quota?.[l.user]?.until;
+    line.append(dot, accountNameButton(p, l.user), accountPlanChip(accountPlan({ ...l, agent: a.agent, builtin: a.builtin }), planUntil));
+    if (a.agent === "codex" && p && !unusable(l) && !signedOut(l)) {
+      line.append(codexIntelBadge(p, l.user));
+    }
     if (p && on && several) line.append(keyWeight(p, { name: l.user }, wOf(l), weights, "provider/accountweight", { id: p.id, account: l.user }));
     // its own models (#474), when there is another account to send the rest to
     const [amPill, amBox] = ls.length > 1 || accountModelsOf(p, l.user).length || accountAddedOf(p, l.user).length ? accountModels(p, l.user, false, shownText(p, l.user)) : [];
@@ -13784,7 +14029,7 @@ function renderAccounts(a, p) {
   }
   if (pv.codexProjects) import("./codexprojects.js").then(() => list.append(codexProjectsNote(codexNote, accountAction)), () => {});
   // the accounts the backend said another model answered (servedcheck.js)
-  if (p?.servedCheck) import("./servedcheck.js").then(() => servedMarks(list, p), () => {});
+  if (p?.servedCheck || p?.id === "codex") import("./servedcheck.js").then(() => servedMarks(list, p), () => {});
   if (signing?.agent === a.agent) list.append(renderSigning(sub));
   else {
     list.append(addRow(t(sub.single && sub.plugin ? "Sign in again" : sub.single ? "Sign in to another {name} account" : sub.plugin?.keys ? "Add another key" : "Add another {name} account", { name: sub.name }), () => startSignIn(a.agent, 0, 0, { where: 1 })));
@@ -14087,17 +14332,26 @@ function accountQuota(data, user, capFor = () => 0, settable = null, prov) {
   if (q.samePlan) line.title = tipLines(line.title, t("The ChatGPT plan's windows, as Codex's sign-in to the same account reads them"));
   for (const w of ws) {
     const used = to100(w.used);
-    const m = el("span", "aq-w" + (used >= 90 ? " full" : ""));
+    const cap = capFor(w);
+    const tone = quotaToneClass(w, cap);
+    const horizon = windowHorizonClass(w);
+    const m = el("span", "aq-w" + (used >= 90 ? " full" : "") + (tone ? " " + tone : "") + (horizon ? " " + horizon : ""));
     const track = el("span", "aq-track");
     const fill = el("i");
     fill.style.width = (quotaGauge(w) ? 0 : quotaFill(w)) + "%";
     track.append(fill);
-    capMark(track, w, capFor(w));
-    m.append(el("span", "aq-n", winName(w)), ...(quotaNoShare(w) && !quotaGauge(w) ? [] : [track]), el("b", "", quotaText(w)));
+    capMark(track, w, cap);
+    const pct = el("b");
+    pct.append(el("span", "aq-pf", quotaText(w)), el("span", "aq-ps", quotaShortText(w)));
+    m.append(el("span", "aq-n", winName(w)), el("span", "aq-ns", shortWindow(w.name)), ...(quotaNoShare(w) && !quotaGauge(w) ? [] : [track]), pct);
     if (w.resetsAt) {
       const at = new Date(w.resetsAt);
-      m.title = resetTip(at);
-      m.append(el("span", "aq-r", resetInText(at)));
+      m.title = tipLines(winName(w) + " · " + quotaText(w), resetTip(at));
+      const rSpan = el("span", "aq-r");
+      rSpan.append(el("span", "aq-rf", resetInText(at)), el("span", "aq-rs", shortResetIn(at)));
+      m.append(rSpan);
+    } else {
+      m.title = winName(w) + " · " + quotaText(w);
     }
     const out = runsOutText(w, (at) => at.toLocaleString(intlLang()));
     if (out) m.title = tipLines(m.title, out);
@@ -14251,16 +14505,36 @@ function addRow(say, go, glyph = PLUS) {
   b.onclick = go;
   return b;
 }
-function accountCapOf(p, user) { return p?.accountCaps?.[String(user).toLowerCase()] || 0; }
+function accountCapOf(p, user) {
+  const k = String(user).toLowerCase();
+  return p?.accountCaps?.[k] || p?.accountCaps?.["*"] || 0;
+}
 // A window's own cap (provider.AccountWindowCaps, willz on Discord), by
 // capId: 0.1–99.9, 100 for none, 0 when it follows the account's.
 function windowOwnCapOf(p, user, w) {
-  return (w?.capId && p?.accountWindowCaps?.[String(user).toLowerCase()]?.[w.capId]) || 0;
+  if (!w?.capId) return 0;
+  const k = String(user).toLowerCase();
+  const own = p?.accountWindowCaps?.[k]?.[w.capId];
+  if (own) return own;
+  return p?.accountWindowCaps?.["*"]?.[w.capId] || 0;
 }
-function windowCapsOf(p, user) { const k = String(user).toLowerCase(); return Object.keys({ ...p?.accountWindowCaps?.[k], ...p?.accountWindowAmounts?.[k] }).length; }
+function windowCapsOf(p, user) {
+  const k = String(user).toLowerCase();
+  return Object.keys({
+    ...p?.accountWindowCaps?.["*"],
+    ...p?.accountWindowAmounts?.["*"],
+    ...p?.accountWindowCaps?.[k],
+    ...p?.accountWindowAmounts?.[k],
+  }).length;
+}
 // a window's cap at an amount of its unit (provider.AccountWindowAmounts), 0 for none
 function windowAmountOf(p, user, w) {
-  return (w?.capId && p?.accountWindowAmounts?.[String(user).toLowerCase()]?.[w.capId]) || 0;
+  if (!w?.capId) return 0;
+  const k = String(user).toLowerCase();
+  const own = p?.accountWindowAmounts?.[k]?.[w.capId];
+  if (own) return own;
+  if (p?.accountWindowCaps?.[k]?.[w.capId]) return 0;
+  return p?.accountWindowAmounts?.["*"]?.[w.capId] || 0;
 }
 // windowCapOf: the share the window holds the account at, 0 for none
 function windowCapOf(p, user, w) {
@@ -14542,6 +14816,35 @@ function quotaFill(w) {
 // winName is a window's name as shown: a quota group's as the user named
 // it, never taken for a word to translate ("Month" is not 本月)
 function winName(w) { return w.group ? w.name : winWord(w.name); }
+function quotaShortText(w) {
+  if (w.unlimited || w.balance != null || w.text || w.notReadSince || quotaNoShare(w)) return quotaText(w);
+  const used = to100(w.used);
+  const n = quotaLeft ? 100 - used : used;
+  return (Number.isInteger(n) ? n : n.toFixed(1)) + "%";
+}
+function quotaToneClass(w, cap) {
+  if (w.unlimited || w.notReadSince || quotaNoShare(w)) return "";
+  const used = to100(w.used);
+  const capped = cap > 0 && cap < 100 && used >= cap;
+  if (used >= 95) return "q-full";
+  if (used >= 80 || capped) return "q-high";
+  if (used >= 50) return "q-mid";
+  return "q-ok";
+}
+function windowHorizonClass(w) {
+  const n = String(w?.name || "").toLowerCase();
+  if (/minute|\b([1-9]|1\d|2[0-4])\s*h(our)?s?\b|\b5h\b|daily/.test(n)) return "q-short";
+  return "q-long";
+}
+function shortResetIn(at) {
+  const ms = at - Date.now();
+  if (ms <= 0) return "0m";
+  const m = Math.max(1, Math.round(ms / 60e3));
+  if (m < 60) return m + "m";
+  const h = Math.round(ms / 3600e3);
+  if (h < 48) return h + "h";
+  return Math.round(ms / 86400e3) + "d";
+}
 function quotaText(w) {
   if (w.unlimited) return t("Unlimited");
   // shown: money as the balances it adds up are written (mergeQuotas);
@@ -23521,8 +23824,55 @@ window.noteAccounts = noteAccounts;
   // an address a vendor has half masked itself (Zhipu's abc***gh@…) is one
   // address still, the letters before its stars hidden too
   const EMAIL = /[\w.+*•-]+@[\w*•-]+(?:\.[\w*•-]+)+/g, IS_EMAIL = new RegExp("^" + EMAIL.source + "$");
-  // stand-in letters of its shape, the same each time: blurred, a name
-  const dots = (s) => { let h = 7; return s.replace(/[^@.]/g, (c) => (h = (h * 31 + c.charCodeAt(0)) >>> 0, "aeiounrstlcmdh"[h % 14])); };
+  // Desensitize an account, email, phone number, URL or key mask in place:
+  // keeps recognizable leading/trailing characters so different accounts stay
+  // easy to tell apart while concealing the sensitive middle portion.
+  const maskChars = (s, keepHead, keepTail) => {
+    const cs = [...s];
+    if (cs.length <= 1) return "*";
+    if (cs.length === 2) return cs[0] + "*";
+    const head = Math.min(keepHead, Math.max(1, cs.length - 2));
+    const tail = Math.min(keepTail, Math.max(0, cs.length - head - 1));
+    return cs.slice(0, head).join("") + "***" + (tail ? cs.slice(-tail).join("") : "");
+  };
+  const maskEmail = (addr) => {
+    const idx = addr.lastIndexOf("@");
+    if (idx <= 0) return maskChars(addr, 2, 2);
+    const local = addr.slice(0, idx), domain = addr.slice(idx + 1);
+    const lcs = [...local];
+    const maskedLocal = lcs.length >= 6 ? maskChars(local, 3, 2)
+      : lcs.length >= 4 ? maskChars(local, 2, 1)
+      : lcs.length >= 2 ? lcs[0] + "***"
+      : "*";
+    const dot = domain.lastIndexOf(".");
+    let maskedDomain;
+    if (dot > 0 && dot < domain.length - 1) {
+      const host = domain.slice(0, dot), tld = domain.slice(dot);
+      const hcs = [...host];
+      maskedDomain = (hcs.length >= 5 ? hcs.slice(0, 2).join("") : hcs[0]) + "***" + tld;
+    } else {
+      maskedDomain = maskChars(domain, 1, 1);
+    }
+    return maskedLocal + "@" + maskedDomain;
+  };
+  const desensitize = (s) => {
+    if (!s) return s;
+    if (IS_EMAIL.test(s)) return maskEmail(s);
+    if (s.includes("@") && EMAIL.test(s)) {
+      EMAIL.lastIndex = 0;
+      return s.replace(EMAIL, maskEmail);
+    }
+    if (/^\+?\d[\d\s-]{6,}$/.test(s)) {
+      const digits = s.replace(/\D/g, "");
+      if (digits.length >= 7) return digits.slice(0, 3) + "****" + digits.slice(-4);
+    }
+    const url = /^(https?:\/\/)([^/?#]+)(.*)$/i.exec(s);
+    if (url) return url[1] + maskChars(url[2], 3, 3) + (url[3] ? "/…" : "");
+    const cs = [...s];
+    if (cs.length >= 6) return maskChars(s, 2, 2);
+    if (cs.length >= 3) return maskChars(s, 1, 1);
+    return maskChars(s, 1, 0);
+  };
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   // names: the accounts not addresses, longest first; a provider's, an
   // agent's or a card's own name ("WorkBuddy") is not one to hide
@@ -23647,7 +23997,7 @@ window.noteAccounts = noteAccounts;
         let last = 0;
         for (const m of hits(n.data, reOf(n.parentElement), n.parentElement)) {
           if (m.index > last) bits.push(n.data.slice(last, m.index));
-          const s = keep(el("span", "pii", dots(m[0])));
+          const s = keep(el("span", "pii", desensitize(m[0])));
           s.dataset.raw = m[0];
           bits.push(s);
           last = m.index + m[0].length;
@@ -23670,7 +24020,7 @@ window.noteAccounts = noteAccounts;
         if (d in e.dataset) { const w = tipWrote.get(e)?.[a]; if (w === undefined || w === v) continue; delete e.dataset[d]; }
         let out = "", last = 0;
         for (const m of hits(v, e.matches?.(TIPS) || e.closest?.(NAMELESS) ? lean : all, e)) {
-          out += v.slice(last, m.index) + m[0].replace(m[0].includes("@") ? /[^@.]/g : /./gu, "•"); // a tooltip can't blur
+          out += v.slice(last, m.index) + desensitize(m[0]);
           last = m.index + m[0].length;
         }
         if (!last) continue;

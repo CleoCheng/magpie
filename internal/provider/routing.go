@@ -382,6 +382,7 @@ var usedCache struct {
 	sync.Mutex
 	m       map[string]map[string]Allowance // agent → user → allowance
 	at      map[string]time.Time
+	ttl     map[string]time.Duration // per-agent jittered refresh interval
 	loading map[string]chan struct{} // closed when the fetch in flight is done
 	// renewed: the generation when an account's windows were started
 	// again. Read/reset order cannot use the clock: two events can have
@@ -1258,10 +1259,18 @@ func readAllowances(agent string) map[string]Allowance {
 	c := &usedCache
 	c.Lock()
 	if c.m == nil {
-		c.m, c.at, c.loading = map[string]map[string]Allowance{}, map[string]time.Time{}, map[string]chan struct{}{}
+		c.m, c.at, c.ttl, c.loading = map[string]map[string]Allowance{}, map[string]time.Time{}, map[string]time.Duration{}, map[string]chan struct{}{}
+	}
+	if c.ttl == nil {
+		c.ttl = map[string]time.Duration{}
+	}
+	ttl := c.ttl[agent]
+	if ttl <= 0 {
+		ttl = codexAllowanceRefreshTTL(agent)
+		c.ttl[agent] = ttl
 	}
 	done := c.loading[agent]
-	if done == nil && time.Since(c.at[agent]) > time.Minute {
+	if done == nil && time.Since(c.at[agent]) > ttl {
 		done = make(chan struct{})
 		c.loading[agent] = done
 		began := c.generation
@@ -1360,6 +1369,10 @@ func readAllowances(agent string) map[string]Allowance {
 				at = time.Time{}
 			}
 			c.m[agent], c.at[agent] = all, at
+			if c.ttl == nil {
+				c.ttl = map[string]time.Duration{}
+			}
+			c.ttl[agent] = codexAllowanceRefreshTTL(agent)
 			delete(c.loading, agent)
 			c.Unlock()
 			// told once the lock is let go (a hook may ask for these

@@ -217,12 +217,16 @@ func (s *Server) convoBusy(cands []candidate, i int, convo string) (here bool, a
 	if s.acctSessions.busyOn(c.who(), convo) {
 		return true, -1
 	}
+	now := time.Now()
 	for j := i + 1; j < len(cands); j++ {
 		m := cands[j]
 		if m.p.ID != c.p.ID || m.who() == c.who() || m.reserve > 0 || m.p.SessionLimit() <= 0 {
 			continue
 		}
 		if _, resting := restedUntil(m); resting {
+			continue
+		}
+		if codexCandidateDegraded(m, now) {
 			continue
 		}
 		if s.acctSessions.busyOn(m.who(), convo) {

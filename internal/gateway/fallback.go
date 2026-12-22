@@ -411,15 +411,20 @@ func keepAtOnce(n int, out, aside []candidate) ([]candidate, []candidate) {
 		byRank[i] = i
 	}
 	slices.SortStableFunc(byRank, func(a, b int) int { return all[a].rank - all[b].rank })
-	resting := make([]bool, len(all))
+	now := time.Now()
+	tier := make([]int, len(all)) // 0 = healthy, 1 = sentinel-quarantined/cold, 2 = resting
 	for i, c := range all {
-		_, resting[i] = restingOf(c)
+		if _, r := restingOf(c); r {
+			tier[i] = 2
+		} else if codexCandidateDegraded(c, now) {
+			tier[i] = 1
+		}
 	}
 	keep := make([]bool, len(all))
 	kept := 0
-	for _, rested := range []bool{false, true} {
+	for _, want := range []int{0, 1, 2} {
 		for _, i := range byRank {
-			if kept < n && resting[i] == rested && !keep[i] {
+			if kept < n && tier[i] == want && !keep[i] {
 				keep[i], kept = true, kept+1
 			}
 		}
@@ -3647,6 +3652,13 @@ type holdWriter struct {
 	// the tier the request went out at (stampTier), once it has a status
 	tierStamp func(http.Header)
 
+	// codexWantModel enables zero-byte opening preflight downgrade detection
+	// for Codex accounts when another candidate stands behind this try.
+	codexWantModel    string
+	codexDegraded     bool
+	codexServedModel  string
+	codexHeaderServed string
+
 	// emptyFails: a routing group's member stands behind the try, and a
 	// reply of it that ends having said nothing — reasoning at most, no
 	// text and no call — fails it, for that member to answer instead
@@ -3707,6 +3719,27 @@ func (h *holdWriter) unnote(k string) {
 	defer h.mu.Unlock()
 	h.header.Del(k)
 	h.notes.Del(k)
+}
+
+// checkCodexServedHeader records the upstream openai-model / x-openai-model
+// response header on h and, when opening preflight is active, immediately
+// aborts the try before any headers or body bytes reach the client if the
+// backend routed the turn to a materially downgraded model.
+func (h *holdWriter) checkCodexServedHeader(served string) bool {
+	if served == "" {
+		return false
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.codexHeaderServed = served
+	if h.codexWantModel != "" && !h.passing && isCodexModelDegraded(h.codexWantModel, served, codexDegradationFallbacks()) {
+		h.codexDegraded = true
+		h.codexServedModel = served
+		h.failure = http.StatusBadGateway
+		h.failMsg = fmt.Sprintf("model degraded: requested %s, upstream served %s", h.codexWantModel, served)
+		return true
+	}
+	return false
 }
 
 func (h *holdWriter) WriteHeader(code int) {
@@ -4181,6 +4214,18 @@ func (h *holdWriter) scan() {
 			h.spoke = true
 			h.flow()
 			return
+		}
+		if h.codexWantModel != "" && !h.passing {
+			if served := codexOpeningModel(rest[:end]); served != "" && isCodexModelDegraded(h.codexWantModel, served, codexDegradationFallbacks()) {
+				h.codexDegraded = true
+				h.codexServedModel = served
+				h.failure = http.StatusBadGateway
+				h.failMsg = fmt.Sprintf("model degraded: requested %s, upstream served %s", h.codexWantModel, served)
+				if h.stop != nil {
+					h.stop()
+				}
+				return
+			}
 		}
 		switch kind, status, msg := streamEvent(rest[:end]); kind {
 		case eventLead:

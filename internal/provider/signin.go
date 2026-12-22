@@ -914,7 +914,7 @@ func codexExchange(ctx context.Context, code, verifier, redirect string) (savedL
 	// sent as Codex sends it (codex-rs OAuthClient::exchange_code)
 	h := http.Header{}
 	codexClientHeaders(h, codexVersion())
-	if err := postTokenWith(ctx, codexTokenURL, "application/x-www-form-urlencoded", "", h, []byte(form.Encode()), &tok); err != nil {
+	if err := postTokenWith(netproxy.Fresh(ctx), codexTokenURL, "application/x-www-form-urlencoded", "", h, []byte(form.Encode()), &tok); err != nil {
 		return savedLogin{}, err
 	}
 	if tok.AccessToken == "" || tok.RefreshToken == "" || tok.IDToken == "" {

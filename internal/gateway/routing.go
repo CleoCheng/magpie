@@ -1519,9 +1519,14 @@ func (s *Server) Unrest(key string) bool {
 		saveRests()
 	}
 	unsink(key)
+	sentinelCleared := false
+	if user, _, has := strings.Cut(strings.TrimPrefix(key, "codex@"), "/"); strings.HasPrefix(key, "codex@") && user != "" {
+		_ = has
+		sentinelCleared = ClearCodexSentinel(user)
+	}
 	s.trace.lifted()
 	s.lanes.signal() // a request waiting in a full lane may go to it now (waitMate)
-	return ok
+	return ok || sentinelCleared
 }
 
 // UnrestAll lifts every rest of what rests by key: its own and each of its
@@ -1553,6 +1558,11 @@ func (s *Server) UnrestAll(key string) int {
 		saveRests()
 	}
 	unsinkAll(key)
+	if user, _, _ := strings.Cut(strings.TrimPrefix(key, "codex@"), "/"); strings.HasPrefix(key, "codex@") && user != "" {
+		if ClearCodexSentinel(user) {
+			n++
+		}
+	}
 	s.trace.lifted()
 	s.lanes.signal() // a request waiting in a full lane may go to it now (waitMate)
 	return n

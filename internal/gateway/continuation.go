@@ -728,6 +728,12 @@ func (s *Server) streamTranslated(w http.ResponseWriter, r *http.Request, p prov
 			}
 		}
 		if err == nil && res.StatusCode < 400 {
+			if p.Account != nil && p.Account.Agent == "codex" {
+				if hw, ok := w.(*holdWriter); ok && hw.checkCodexServedHeader(servedHeader(res.Header)) {
+					res.Body.Close()
+					return http.StatusBadGateway, hw.failMsg
+				}
+			}
 			rd, sse := eventStream(res)
 			if !sse {
 				// the provider ignored stream:true; read the whole reply as

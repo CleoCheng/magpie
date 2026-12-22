@@ -265,6 +265,9 @@ func (s *Server) alphaSearchAsked(w http.ResponseWriter, r *http.Request, body [
 			errs = append(errs, who+why)
 			continue
 		}
+		if acct := codexTurnAccount(on, req.Header); acct != "" {
+			scopeCodexAccount(r.Header, req, nil, acct)
+		}
 		res, err := s.client.Do(req)
 		if err != nil {
 			if r.Context().Err() != nil {

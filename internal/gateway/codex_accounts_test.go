@@ -656,13 +656,23 @@ func TestCodexPoolForwardsCodexHeaders(t *testing.T) {
 	}
 	for i, h := range heads {
 		for k, want := range map[string]string{
-			"x-openai-subagent":       "guardian",
-			"x-codex-turn-metadata":   `{"turn_id":"t1"}`,
-			"x-codex-installation-id": "inst-1",
-			"chatgpt-account-id":      "acct-" + string(rune('1'+i)),
+			"x-openai-subagent":     "guardian",
+			"x-codex-turn-metadata": `{"turn_id":"t1"}`,
+			"chatgpt-account-id":    "acct-" + string(rune('1'+i)),
 		} {
 			if got := h.Get(k); got != want {
 				t.Errorf("request %d: %s %q, want %q", i, k, got, want)
+			}
+		}
+		if i == 0 {
+			// Matching Codex's own chatgpt-account-id keeps its native installation id.
+			if got := h.Get("x-codex-installation-id"); got != "inst-1" {
+				t.Errorf("request 0: x-codex-installation-id %q, want %q", got, "inst-1")
+			}
+		} else {
+			// Failing over to a pool account isolates x-codex-installation-id per account.
+			if got := h.Get("x-codex-installation-id"); got == "" || got == "inst-1" {
+				t.Errorf("request %d: x-codex-installation-id %q, want isolated per-account UUID", i, got)
 			}
 		}
 		if h.Get("x-openai-codex-luna-reserve") != "" || h.Get("x-codex-turn-state") != "" || h.Get("x-openai-account-routing-override") != "" {

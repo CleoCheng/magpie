@@ -8,8 +8,12 @@
 // on the user's pick. It weighs nothing on the core.
 
 // servedStats: each provider's read, and when, so a redraw asks again
-// only after a minute
+// only after a minute. servedStatsCache / servedCheckCache expose the
+// latest passive stats (including healthy accounts) and active check
+// results to app.js's inline Codex intelligence badges.
 const servedStats = {};
+window.servedStatsCache ||= {};
+window.servedCheckCache ||= {};
 const tps = (n) => t("{n} tok/s", { n: Math.round(n) });
 
 const markOf = (a) => {
@@ -27,13 +31,19 @@ window.servedMarks = async (list, p) => {
   if (!got || Date.now() - got.at > 60e3) {
     try { got = servedStats[p.id] = { at: Date.now(), data: await api("served/stats", { provider: p.id }) }; } catch { return; }
   }
-  const by = {};
+  const by = {}, all = {};
   for (const a of got.data?.accounts || []) {
-    if (!a.verdict) continue;
     const k = String(a.account).toLowerCase();
+    (all[k] ||= []).push(a);
+    if (!a.verdict) continue;
     // another model is the word; a speed only where none was moved
     if (!by[k] || a.verdict === "moved" && by[k][0].verdict !== "moved") by[k] = [a];
     else if ((a.verdict === "moved") === (by[k][0].verdict === "moved")) by[k].push(a);
+  }
+  window.servedStatsCache[p.id] = all;
+  if (p.id === "codex" && window.refreshCodexIntel) {
+    window.refreshCodexIntel(list, p);
+    return;
   }
   for (const row of list.querySelectorAll(".acc[data-account-id]")) {
     row.querySelector(".served-mark")?.remove();
@@ -51,10 +61,15 @@ window.servedMarks = async (list, p) => {
 const said = (x) => {
   if (!x) return t("Testing…");
   if (!x.ok) return x.wrong ? t("Wrong answer") + " · " + ledTook(x.ms) : x.error || t("No answer");
+  if (x.mode === "fingerprint") {
+    const fp = x.detectedModel ? (x.confidence > 0 ? t("Fingerprint: {model} ({pct}%)", { model: x.detectedModel, pct: Math.round(x.confidence * 100) }) : t("Fingerprint: {model}", { model: x.detectedModel })) : "";
+    return [x.moved ? (fp || t("Answered by {model}", { model: x.served })) : x.uncertain ? t("Uncertain") : t("Right"),
+      !x.moved ? fp : "", x.samples > 0 ? t("Samples: {n}", { n: x.samples }) : "", ledTook(x.ms)].filter(Boolean).join(" · ");
+  }
   return [x.moved ? t("Answered by {model}", { model: x.served }) : t("Right"), ledTook(x.ms),
     x.tps ? tps(x.tps) : "", x.unlike === "slower" ? t("slower than the others") : x.unlike === "faster" ? t("faster than the others") : ""].filter(Boolean).join(" · ");
 };
-const dot = (x) => "tdot " + (!x ? "wait" : !x.ok ? "bad" : x.moved ? "warn" : "ok");
+const dot = (x) => "tdot " + (!x ? "wait" : !x.ok ? "bad" : (x.moved || x.uncertain) ? "warn" : "ok");
 
 // checkServed asks model once on each of p's accounts that is on, three
 // at a time, and lists what each was answered by, whether its answer was
@@ -75,9 +90,54 @@ window.checkServed = async (p, model, anchor) => {
   const xs = res?.accounts || [], of = (k) => xs.find((x) => String(x.account).toLowerCase() === String(k.id).toLowerCase());
   picks.forEach((k, i) => show(i, of(k) || { ok: false, error: t("No answer") }));
   delete servedStats[p.id];
+  const cached = (window.servedCheckCache[p.id] ||= {});
+  for (const x of xs) cached[String(x.account).toLowerCase()] = { ...x, model };
   const n = xs.length, moved = xs.filter((x) => x.ok && x.moved).length, bad = xs.filter((x) => !x.ok).length;
   if (!moved && !bad) return status(t("{model} answered right on each of {n} accounts, and no other model answered", { model, n }), "ok");
   const line = [moved ? t("{model} was answered by another model on {moved} of {n} accounts", { model, moved, n }) : "",
     bad ? t("{model} answered wrong or not at all on {bad} of {n} accounts", { model, bad, n }) : ""].filter(Boolean).join(" · ");
   status(line, "err", statusShown(line, 8000));
+};
+
+// runInlineServedCheck runs /api/served/check from the Accounts header toolbar
+// for the provider's primary model and updates every account row's inline
+// intelligence badge directly in place.
+window.runInlineServedCheck = async (list, p, btn) => {
+  if (!p || btn?.disabled) return;
+  const model = p.models?.find((m) => m.on)?.id || p.models?.[0]?.id;
+  if (!model) return statusErr(new Error(t("No model")));
+  const label = btn?.querySelector("span");
+  if (btn) {
+    btn.disabled = true;
+    btn.classList.add("busy");
+    if (label) label.textContent = t("Checking…");
+  }
+  try {
+    const res = await api("served/check", { provider: p.id, model });
+    const xs = res?.accounts || [];
+    const cached = (window.servedCheckCache[p.id] ||= {});
+    for (const x of xs) cached[String(x.account).toLowerCase()] = { ...x, model };
+    delete servedStats[p.id];
+    const n = xs.length, moved = xs.filter((x) => x.ok && x.moved).length, bad = xs.filter((x) => !x.ok).length;
+    if (list?.isConnected && p.id === "codex" && window.refreshCodexIntel) {
+      window.refreshCodexIntel(list, p);
+    } else if (list?.isConnected) {
+      servedMarks(list, p);
+    }
+    if (!moved && !bad) status(t("{model} answered right on each of {n} accounts, and no other model answered", { model, n }), "ok");
+    else {
+      const line = [moved ? t("{model} was answered by another model on {moved} of {n} accounts", { model, moved, n }) : "",
+        bad ? t("{model} answered wrong or not at all on {bad} of {n} accounts", { model, bad, n }) : ""].filter(Boolean).join(" · ");
+      status(line, "err", statusShown(line, 8000));
+    }
+    refresh?.();
+  } catch (e) {
+    statusErr(e);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.classList.remove("busy");
+      if (label) label.textContent = t("Check quality");
+    }
+  }
 };

@@ -1,0 +1,496 @@
+name: Build & Release
+
+# Builds all platform binaries and installers on GitHub-hosted runners and
+# publishes them to this repository's GitHub Releases:
+#
+#   - macOS desktop app (Apple Silicon arm64 & Intel amd64): .dmg + .zip
+#   - Windows desktop app (amd64 & arm64): .exe
+#   - Linux desktop app (amd64 & arm64): native GTK3 + WebKitGTK 4.1 binary
+#   - Terminal-only CLI (nogui): darwin/{arm64,amd64}, linux/{amd64,arm64},
+#     windows/{amd64,arm64}, android/arm64
+#   - SHA256SUMS
+#
+# Triggers:
+#   - Push a v* tag (e.g. v0.1.6651-cleo.1) -> builds every platform and creates
+#     or updates the GitHub Release.
+#   - Manual workflow_dispatch -> builds chosen platform(s) and uploads workflow
+#     artifacts (optionally publishing a GitHub Release when publish_release is
+#     checked).
+#
+# macOS signing: ad-hoc signs with build/darwin/magpie.entitlements by default
+# (no Apple Developer account needed; first launch on another Mac needs
+# `xattr -cr /Applications/magpie.app` once). If Developer ID certificate
+# secrets (MACOS_CERT_P12_BASE64, MACOS_CERT_PASSWORD, MACOS_SIGN_IDENTITY)
+# and optional notarization secrets (APPLE_ID, APPLE_TEAM_ID,
+# APPLE_APP_PASSWORD) are set, the workflow signs and notarizes automatically.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: 'Platforms to build'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - macos
+          - windows
+          - linux
+          - cli
+      version:
+        description: 'Optional embedded version string (empty = auto dev-<sha> or <tag>-0-g<sha> so upstream auto-update stays off)'
+        required: false
+        default: ''
+        type: string
+      publish_release:
+        description: 'Also publish artifacts to a GitHub Release (requires release_tag)'
+        required: false
+        default: false
+        type: boolean
+      release_tag:
+        description: 'Git tag for GitHub Release when publish_release is true (e.g. v0.1.6651-cleo.1)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
+
+jobs:
+  plan:
+    if: github.repository != 'yetone/magpie'
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.set.outputs.version }}
+      build_macos: ${{ steps.set.outputs.build_macos }}
+      build_windows: ${{ steps.set.outputs.build_windows }}
+      build_linux: ${{ steps.set.outputs.build_linux }}
+      build_cli: ${{ steps.set.outputs.build_cli }}
+      should_release: ${{ steps.set.outputs.should_release }}
+      release_tag: ${{ steps.set.outputs.release_tag }}
+    steps:
+      - name: Decide platforms, version, and release target
+        id: set
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          INPUT_PLATFORMS: ${{ inputs.platforms }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_PUBLISH: ${{ inputs.publish_release }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          short_sha="${SHA:0:7}"
+
+          format_ver() {
+            local raw="${1#v}"
+            local base="${raw%%-*}"
+            local rest=""
+            if [[ "$raw" == *-* ]]; then
+              rest="-${raw#*-}"
+            fi
+            # Prefix prerelease with 0-g<sha> so internal/update.Released stays
+            # false (avoiding upstream usemagpie.ai auto-update prompts), while
+            # Makefile's WINVER still extracts X.Y.Z cleanly for Windows PE metadata.
+            if [[ "$base" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              printf '%s-0-g%s%s' "$base" "$short_sha" "$rest"
+            else
+              printf '%s-0-g%s' "$raw" "$short_sha"
+            fi
+          }
+
+          build_macos=false
+          build_windows=false
+          build_linux=false
+          build_cli=false
+          should_release=false
+          release_tag=""
+
+          if [ "$EVENT" = "push" ]; then
+            build_macos=true
+            build_windows=true
+            build_linux=true
+            build_cli=true
+            should_release=true
+            release_tag="$REF_NAME"
+            ver=$(format_ver "$REF_NAME")
+          else
+            case "${INPUT_PLATFORMS:-all}" in
+              all)
+                build_macos=true
+                build_windows=true
+                build_linux=true
+                build_cli=true
+                ;;
+              macos)   build_macos=true ;;
+              windows) build_windows=true ;;
+              linux)   build_linux=true ;;
+              cli)     build_cli=true ;;
+              *)
+                echo "unsupported platforms value: $INPUT_PLATFORMS" >&2
+                exit 1
+                ;;
+            esac
+
+            if [ "$INPUT_PUBLISH" = "true" ]; then
+              if [ -z "$INPUT_TAG" ]; then
+                echo "release_tag is required when publish_release is true" >&2
+                exit 1
+              fi
+              should_release=true
+              release_tag="$INPUT_TAG"
+            fi
+
+            if [ -n "$INPUT_VERSION" ]; then
+              ver="$INPUT_VERSION"
+            elif [ -n "$release_tag" ]; then
+              ver=$(format_ver "$release_tag")
+            else
+              ver="dev-${short_sha}"
+            fi
+          fi
+
+          ver=$(printf '%s' "$ver" | tr -cd 'A-Za-z0-9._+-')
+          [ -n "$ver" ] || ver="dev-${short_sha}"
+
+          {
+            echo "version=$ver"
+            echo "build_macos=$build_macos"
+            echo "build_windows=$build_windows"
+            echo "build_linux=$build_linux"
+            echo "build_cli=$build_cli"
+            echo "should_release=$should_release"
+            echo "release_tag=$release_tag"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "Plan: version=$ver macos=$build_macos windows=$build_windows linux=$build_linux cli=$build_cli release=$should_release tag=$release_tag"
+
+  build-macos:
+    name: macOS app (${{ matrix.arch }})
+    needs: plan
+    if: needs.plan.outputs.build_macos == 'true'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: arm64, os: macos-15 }
+          - { arch: amd64, os: macos-15-intel }
+    env:
+      ARCH: ${{ matrix.arch }}
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Download Go modules
+        run: go mod download
+
+      - name: Build magpie.app
+        run: make app VERSION="$VERSION"
+
+      - name: Sign magpie.app
+        id: sign
+        env:
+          CERT_P12_B64: ${{ secrets.MACOS_CERT_P12_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+        run: |
+          set -euo pipefail
+          if [ -n "$CERT_P12_B64" ] && [ -n "$CERT_PASSWORD" ] && [ -n "$SIGN_IDENTITY" ]; then
+            echo "Signing with Developer ID certificate"
+            KEYCHAIN="$RUNNER_TEMP/magpie-signing.keychain-db"
+            KEYCHAIN_PASS=$(openssl rand -hex 24)
+            CERT_FILE="$RUNNER_TEMP/cert.p12"
+            printf '%s' "$CERT_P12_B64" | base64 --decode > "$CERT_FILE"
+
+            security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN"
+            security set-keychain-settings -lut 21600 "$KEYCHAIN"
+            security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN"
+            security import "$CERT_FILE" -P "$CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+            security list-keychain -d user -s "$KEYCHAIN" login.keychain-db
+            security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN"
+
+            codesign --force --deep --options runtime --timestamp \
+              --entitlements build/darwin/magpie.entitlements \
+              --sign "$SIGN_IDENTITY" \
+              magpie.app
+            echo "signed_developer_id=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No Developer ID secrets configured; using ad-hoc signing"
+            codesign --force --deep --sign - \
+              --entitlements build/darwin/magpie.entitlements \
+              magpie.app
+            echo "signed_developer_id=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Clean up signing keychain
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/magpie-signing.keychain-db" ]; then
+            security delete-keychain "$RUNNER_TEMP/magpie-signing.keychain-db" 2>/dev/null || true
+          fi
+          rm -f "$RUNNER_TEMP/cert.p12"
+
+      - name: Notarize magpie.app (optional)
+        if: steps.sign.outputs.signed_developer_id == 'true'
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$APPLE_ID" ] || [ -z "$APPLE_TEAM_ID" ] || [ -z "$APPLE_APP_PASSWORD" ]; then
+            echo "Apple notarization secrets not set; skipping notarization"
+            exit 0
+          fi
+          NOTARY_ZIP="$RUNNER_TEMP/magpie-notarize.zip"
+          ditto -c -k --sequesterRsrc --keepParent magpie.app "$NOTARY_ZIP"
+          xcrun notarytool submit "$NOTARY_ZIP" \
+            --apple-id "$APPLE_ID" \
+            --team-id "$APPLE_TEAM_ID" \
+            --password "$APPLE_APP_PASSWORD" \
+            --wait
+          xcrun stapler staple magpie.app
+          rm -f "$NOTARY_ZIP"
+
+      - name: Verify bundle and binary
+        run: |
+          set -euo pipefail
+          codesign --verify --deep --strict --verbose=2 magpie.app
+          file magpie.app/Contents/MacOS/magpie
+          ./magpie.app/Contents/MacOS/magpie --version
+
+      - name: Package .zip and .dmg
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          ditto -c -k --sequesterRsrc --keepParent magpie.app "dist/magpie-darwin-${ARCH}.zip"
+
+          rm -rf dmg-stage
+          mkdir -p dmg-stage
+          cp -R magpie.app dmg-stage/
+          ln -s /Applications dmg-stage/Applications
+          for try in 1 2 3; do
+            rm -f "dist/magpie-darwin-${ARCH}.dmg"
+            if hdiutil create -volname "magpie" -srcfolder dmg-stage -ov -format UDZO "dist/magpie-darwin-${ARCH}.dmg"; then
+              break
+            fi
+            [ "$try" -lt 3 ] || exit 1
+            sleep 5
+          done
+          rm -rf dmg-stage
+          ls -lh dist/
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-macos-${{ matrix.arch }}
+          path: dist/magpie-darwin-*
+          if-no-files-found: error
+          retention-days: 30
+
+  build-windows:
+    name: Windows app (amd64 & arm64)
+    needs: plan
+    if: needs.plan.outputs.build_windows == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Download Go modules
+        run: go mod download
+
+      - name: Build Windows desktop apps
+        run: make release-windows VERSION="$VERSION"
+
+      - name: Verify Windows binaries
+        run: |
+          set -euo pipefail
+          file dist/magpie-windows-amd64.exe dist/magpie-windows-arm64.exe
+          ls -lh dist/magpie-windows-*.exe
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: dist/magpie-windows-*.exe
+          if-no-files-found: error
+          retention-days: 30
+
+  build-linux:
+    name: Linux app (${{ matrix.arch }})
+    needs: plan
+    if: needs.plan.outputs.build_linux == 'true'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, os: ubuntu-24.04 }
+          - { arch: arm64, os: ubuntu-24.04-arm }
+    env:
+      ARCH: ${{ matrix.arch }}
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Install GTK 3 and WebKitGTK 4.1
+        timeout-minutes: 15
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev pkg-config
+
+      - name: Download Go modules
+        run: go mod download
+
+      - name: Build Linux desktop app
+        run: make release-linux VERSION="$VERSION"
+
+      - name: Verify Linux binary
+        run: |
+          set -euo pipefail
+          file "dist/magpie-linux-${ARCH}"
+          "./dist/magpie-linux-${ARCH}" --version
+          ls -lh "dist/magpie-linux-${ARCH}"
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-linux-${{ matrix.arch }}
+          path: dist/magpie-linux-*
+          if-no-files-found: error
+          retention-days: 30
+
+  build-cli:
+    name: CLI binaries (all platforms)
+    needs: plan
+    if: needs.plan.outputs.build_cli == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Download Go modules
+        run: go mod download
+
+      - name: Build terminal-only CLI for all platforms
+        run: make release-cli VERSION="$VERSION"
+
+      - name: Verify CLI binaries
+        run: |
+          set -euo pipefail
+          file dist/magpie-cli-*
+          ./dist/magpie-cli-linux-amd64 --version
+          ls -lh dist/magpie-cli-*
+
+      - name: Upload CLI artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-cli
+          path: dist/magpie-cli-*
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Publish GitHub Release
+    if: >-
+      always() &&
+      needs.plan.outputs.should_release == 'true' &&
+      !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled')
+    needs: [plan, build-macos, build-windows, build-linux, build-cli]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: release-*
+          merge-multiple: true
+
+      - name: Publish Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.release_tag }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum magpie-* | tee SHA256SUMS
+
+          printf 'Release `%s` (build `%s`), derived from `yetone/magpie` (`v0.1.6651`).\n\n' "$TAG" "$VERSION" > notes.md
+          cat >> notes.md <<'EOF'
+          ### Highlights / 新增与增强功能
+          - **Codex 反降级哨兵与冷宫门禁**：开场预检拦截硬降级、被动推理 token 监控、持久化冷宫退避（2h–24h）与低频恢复准入探针
+          - **`lmfpd` 模型指纹检测引擎**：内置模型指纹检测与 6h 后台镜像同步，一键「检测质量」识别静默换模与混合路由
+          - **多账号池隔离与防突发调度**：账号级独立 TCP/TLS 连接池、按账号派生的上下文/缓存键 UUID 隔离、`/wham/usage` 并发限流与随机错峰、保活错峰
+          - **通配符默认额度上限 (`*`)**：支持为 Provider 设置全局默认额度上限（如 5h 80%）并按账号单独覆写
+          - **账号列表与隐私脱敏增强**：紧凑/标准/详情视图切换、订阅等级徽章、语义化额度进度条、可辨识部分脱敏
+
+          ### Downloads / 平台说明
+          | Platform | Desktop GUI | Terminal / Web CLI (`nogui`) |
+          | --- | --- | --- |
+          | **macOS Apple Silicon (M1–M4)** | `magpie-darwin-arm64.dmg` / `magpie-darwin-arm64.zip` | `magpie-cli-darwin-arm64` |
+          | **macOS Intel** | `magpie-darwin-amd64.dmg` / `magpie-darwin-amd64.zip` | `magpie-cli-darwin-amd64` |
+          | **Windows (x64)** | `magpie-windows-amd64.exe` | `magpie-cli-windows-amd64.exe` |
+          | **Windows (ARM64)** | `magpie-windows-arm64.exe` | `magpie-cli-windows-arm64.exe` |
+          | **Linux (x64)** | `magpie-linux-amd64` | `magpie-cli-linux-amd64` |
+          | **Linux (ARM64)** | `magpie-linux-arm64` | `magpie-cli-linux-arm64` |
+          | **Android (Termux ARM64)** | — | `magpie-cli-android-arm64` |
+
+          > [!NOTE]
+          > **macOS 首次打开提示**：若未使用 Apple Developer ID 公证，安装到 `/Applications` 后首次打开如提示“已损坏”或“无法验证开发者”，在终端执行一次即可：
+          > ```sh
+          > xattr -cr /Applications/magpie.app
+          > ```
+          EOF
+
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" --clobber -R "$GITHUB_REPOSITORY" magpie-* SHA256SUMS
+            gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes-file notes.md --latest
+          else
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" \
+              --target "$SHA" \
+              --title "magpie $TAG" \
+              --notes-file notes.md \
+              --latest \
+              magpie-* SHA256SUMS
+          fi

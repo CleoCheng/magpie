@@ -1236,6 +1236,10 @@ func (s *Server) ListenAndServe(ctx context.Context) error {
 		// and keeps the community's plugins up to date, noting others' updates, and the Bun they run on
 		bg.Go("plugin.KeepUpdated", func() { plugin.KeepUpdated(ctx) })
 		bg.Go("plugin.KeepBunUpdated", func() { plugin.KeepBunUpdated(ctx) })
+		// and verifies suspected or expired cold-storage Codex accounts before re-admitting them
+		bg.Go("keepCodexSentinelVerified", func() { s.keepCodexSentinelVerified(ctx) })
+		// and refreshes the lmfpd numerical-preference fingerprint bank in the background
+		bg.Go("keepFPBankUpdated", func() { keepFPBankUpdated(ctx) })
 		for _, f := range WhileServing {
 			bg.Go(loopName(f), func() { f(ctx) })
 		}
@@ -4689,6 +4693,9 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 	reorder := !aff.Kept && aff.Why != "strict" && pin == "" && leadAccount == "" && checkpoint == nil && !leastHeldIt
 	cands, pl, unburst := burstSpread(poolRouting, poolGroup, hit != nil && hit.Use != "", reorder, cands, pl)
 	defer unburst()
+	// Demote sentinel-quarantined Codex accounts below healthy accounts while
+	// preserving explicit pins and keeping them available as last-resort fallback.
+	cands = demoteDegradedCodex(cands, pin, start)
 	// of those resting, only the one back soonest is asked (#1799); the
 	// whole list still finds a Codex account to spend a reset on
 	all := cands
@@ -4855,6 +4862,11 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 	// how many times this request asked each model on its account its
 	// vendor said is overloaded (overloadAsks), by restID
 	overAsked := map[string]int{}
+	// distinct Codex accounts that returned overload for the same model in
+	// this request: past codexOverloadBreakerAccounts we stop sweeping the
+	// remaining pool accounts from the same IP and fall through to any
+	// cross-provider fallback
+	overloadedPool := map[string]map[string]bool{}
 	// ended is when the last try's reply ended: the request's ms end there,
 	// not after what magpie writes down of it once it has (#1939: sticks
 	// and the provider's last answer, saved to disk, took seconds on a busy
@@ -5397,6 +5409,9 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 		hw.emptyFails = isGroup && !last && !pass
 		// WorkBuddy's 400 11133 goes to the next one too (wbModelState)
 		hw.p = c.p
+		if c.p.Account != nil && c.p.Account.Agent == "codex" && !last && !pass && hasUsableCandidateAfter(cands, i, time.Now()) {
+			hw.codexWantModel = c.model
+		}
 		// Claude's and GPT's reasoning is held for a refusal after it only
 		// while another candidate could answer instead: the last one's
 		// refusal isn't asked again, so holding it only kept a lone relay's
@@ -6147,6 +6162,18 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 				hw.failure, hw.failMsg, outgrew = http.StatusBadRequest, msg, true
 			}
 		}
+		if hw.codexWantModel != "" && !hw.passing && hw.failure == 0 && hw.code() >= 200 && hw.code() < 300 {
+			served := codexEffectiveServed(hw.codexWantModel, call.Usage.Served, hw.codexHeaderServed, chatGPTServed(r.Context()))
+			if served == "" {
+				served = codexWholeModel(hw.held.Bytes())
+			}
+			if served != "" && isCodexModelDegraded(hw.codexWantModel, served, codexDegradationFallbacks()) {
+				hw.codexDegraded = true
+				hw.codexServedModel = served
+				hw.failure = http.StatusBadGateway
+				hw.failMsg = fmt.Sprintf("model degraded: requested %s, upstream served %s", hw.codexWantModel, served)
+			}
+		}
 		reviewedAs := ""
 		if hw.review && !hw.passing && hw.failure == 0 && hw.code() >= 200 && hw.code() < 300 && r.Context().Err() == nil {
 			// an answer that ends the turn, held whole: the reviewer reads
@@ -6352,6 +6379,35 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 			skipped = append(skipped, c.label()+": "+call.Error)
 			continue
 		}
+		if call.Agent != CheckAgent && hw.code() > 0 && hw.code() < 400 && !hw.refused && !hw.codexDegraded && c.p.Account != nil && c.p.Account.Agent == "codex" {
+			u := call.Usage.billed()
+			served := codexEffectiveServed(c.model, call.Usage.Served, hw.codexHeaderServed, chatGPTServed(r.Context()))
+			codexSentinel.Observe(codexSentinelObs{
+				User:              c.p.Account.User,
+				RequestedModel:    c.model,
+				ServedModel:       served,
+				Effort:            wentAt,
+				InputTokens:       u.Input + u.CacheRead,
+				CachedInputTokens: u.CacheRead,
+				OutputTokens:      u.Output,
+				ReasoningTokens:   u.Reasoning,
+				At:                ended,
+			})
+		}
+		if hw.codexDegraded {
+			if c.p.Account != nil && c.p.Account.Agent == "codex" {
+				codexSentinel.NoteModelMismatch(c.p.Account.User, c.model, hw.codexServedModel, ended)
+			}
+			try.Fail = failDegraded
+			s.trace.update(tr, func(t *Route) { t.Tries[len(t.Tries)-1] = try })
+			if !last {
+				if other == nil {
+					other = &Try{Status: call.Status, Error: call.Error, errType: call.Usage.ErrType}
+				}
+				skipped = append(skipped, c.label()+": "+call.Error)
+				continue
+			}
+		}
 		if hw.relooped {
 			// its reasoning ran into a loop before it said a word (#1359),
 			// and it was let go: asked again, once, of the same one, as a
@@ -6385,6 +6441,19 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 			overAsked[c.restID()]++
 		}
 		overSpent := heldOver || overTry && overAsked[c.restID()] >= overloadAsks
+		if overTry && !heldOver && c.p.Account != nil && c.p.Account.Agent == "codex" && codexOverloadBreakerAccounts > 0 {
+			okKey := c.p.ID + "\x00" + c.model
+			if overloadedPool[okKey] == nil {
+				overloadedPool[okKey] = map[string]bool{}
+			}
+			overloadedPool[okKey][c.who()] = true
+			if len(overloadedPool[okKey]) >= codexOverloadBreakerAccounts {
+				overSpent = true
+				cands = append(cands[:i+1:i+1], notMates(cands[i+1:], c)...)
+				busyNow = slices.DeleteFunc(busyNow, func(b busyTry) bool { return b.c.p.ID == c.p.ID && b.c.model == c.model })
+				last = i == len(cands)-1
+			}
+		}
 		if reviewedAs == "redo" {
 			// the reviewer sent the answer back: it answers in its place,
 			// its candidates next, and the rest of the turn goes to it
@@ -8884,6 +8953,11 @@ func (s *Server) forwardOnce(ctx context.Context, p provider.Provider, to provid
 	// and the backend's load-balancer pin and Cloudflare cookies the
 	// account's replies set, as Codex's jar sends them (codex_cookies.go)
 	sendCodexCookies(req, turnAcct)
+	// isolate per-account context IDs and prompt_cache_key across pool accounts
+	// so accounts never link via shared installation/session/cache UUIDs
+	if turnAcct != "" {
+		body = scopeCodexAccount(in, req, body, turnAcct)
+	}
 	// a sign-in its vendor revoked isn't sent again: the next member is
 	// asked, and the agent told to sign in again (#1793)
 	if why, ok := provider.RevokedSignIn(p.Account, req); ok {
@@ -10294,6 +10368,11 @@ func (s *Server) passthrough(w http.ResponseWriter, r *http.Request, p provider.
 		var kept func()
 		res.Body, kept = remote.tee(res.Body, res.Header.Get("Content-Type"))
 		defer kept()
+	}
+	if p.Account != nil && p.Account.Agent == "codex" {
+		if hw, ok := w.(*holdWriter); ok && hw.checkCodexServedHeader(servedHeader(res.Header)) {
+			return http.StatusBadGateway, hw.failMsg, true
+		}
 	}
 	rd, sse := eventStream(res)
 	client := w
@@ -12882,6 +12961,11 @@ func (s *Server) translate(w http.ResponseWriter, r *http.Request, p provider.Pr
 			u.ErrType = turnedAwayErrType
 		}
 		return writeVendorErrorFrom(w, from, actual, p, res, msg, b), msg
+	}
+	if p.Account != nil && p.Account.Agent == "codex" {
+		if hw, ok := w.(*holdWriter); ok && hw.checkCodexServedHeader(servedHeader(res.Header)) {
+			return http.StatusBadGateway, hw.failMsg
+		}
 	}
 	dec := carryReasoning(decoderFor(p, actual, request.Tools), from, actual, sealerIn(r.Context(), p))
 	rd, sse := eventStream(res)

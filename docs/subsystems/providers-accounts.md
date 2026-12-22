@@ -1358,9 +1358,41 @@ all-provider limits, explicit region input declarations and fetched limits.
 `TestPlanCatalogUserOverrideOffersOnlyItsModels` covers a user replacing
 the region's catalog list, including with another plan's catalog.
 
+## Codex per-account transport isolation, usage pacing, and default caps
+
+- **Per-account HTTP transport pools** ([`netproxy.go`](../../internal/netproxy/netproxy.go),
+  [`proxy.go`](../../internal/provider/proxy.go),
+  [`modelproxy.go`](../../internal/provider/modelproxy.go)): `Provider.Via`,
+  `ViaLogin`, and `ViaSignedInFor` attach `netproxy.WithAccount` for `codex`
+  and `chatgpt-api` accounts so accounts sharing a proxy never share TCP
+  Keep-Alive sockets or TLS session caches (LRU cap `maxOwnTransports = 128`).
+  Auxiliary calls (`/wham/usage`, OAuth token refresh/exchange, and warmup) use
+  `netproxy.Fresh` for zero idle connection reuse.
+- **Anti-burst usage polling and keepalive**
+  ([`codex_usage_pace.go`](../../internal/provider/codex_usage_pace.go),
+  [`subscription_usage.go`](../../internal/provider/subscription_usage.go),
+  [`routing.go`](../../internal/provider/routing.go),
+  [`keepalive.go`](../../internal/provider/keepalive.go)): Outbound Codex
+  `/wham/usage` fetches are bounded to `codexUsageMaxWorkers = 2` with
+  `300–750ms` random start stagger (skipped when a caller's deadline is tight).
+  Passive routing allowance refreshes for `codex` widen to `5m + 0..45s` random
+  jitter while active accounts stay current via response headers/SSE
+  `codex.rate_limits` and targeted `StaleAllowance`/near-cap reads. Saved Codex
+  keepalive intervals stagger deterministically per account across `[7d+1h, 8d]`
+  (FNV-1a), alongside `keepAliveAtOnce = 1`.
+- **Provider-wide default caps**
+  ([`account_caps.go`](../../internal/provider/account_caps.go)):
+  `DefaultAccountCap` (`"*"`) sets default account or window caps (e.g.
+  `SetWindowCap("codex", "*", "5 hours", 80)` for a 20% 5h minimum remaining
+  guard across every account) inherited by `CapsOf`/`AccountCap` unless
+  overridden by a specific account (`100` opts out).
+
 ## Verification
 
 ```sh
+go test -tags nogui ./internal/netproxy -run 'TestAccountTransport|TestWithClearsAccountScope'
+go test -tags nogui ./internal/provider -run 'TestCodexUsagePace|TestCodexKeepAlive|TestCodexAllowance|TestDefaultAccountCapWildcard'
+go test -tags nogui ./internal/gui -run 'TestCodexSentinelExposed'
 go test -tags nogui ./internal/provider -run 'GoesThroughItsProxy'
 go test -tags nogui ./internal/provider ./internal/gateway -run 'TestModelProxy'
 go test -race -tags nogui ./internal/provider ./internal/gateway -run 'TestFetchNew|TestKeepNewListed|TestServingFetchesAnAccountSignedInAfterStartup'

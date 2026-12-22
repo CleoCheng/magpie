@@ -158,4 +158,19 @@ func TestAccountCapCmd(t *testing.T) {
 	if err := providerCmd([]string{"provider", "account-cap", "relay", "k1", "50"}); err == nil {
 		t.Fatal("a key provider was capped")
 	}
+	// provider-wide wildcard default ("*"): applies to every account without an override
+	if out, err := stdoutOf(t, func() error {
+		return providerCmd([]string{"provider", "account-cap", "codex", "*", "--window", "5 hours", "80%"})
+	}); err != nil || !strings.Contains(out, "5 hours") || !strings.Contains(out, "capped at 80%") {
+		t.Fatalf("wildcard 5h cap output = %q (%v)", out, err)
+	}
+	if five, _ := provider.AccountCapsOf("codex", "me@example.com").Of("5 hours"); five != 80 {
+		t.Fatalf("me@example.com did not inherit wildcard 5h cap: %v", five)
+	}
+	if err := providerCmd([]string{"provider", "account-cap", "codex", "*", "--window", "5 hours", "default"}); err != nil {
+		t.Fatal(err)
+	}
+	if five, _ := provider.AccountCapsOf("codex", "me@example.com").Of("5 hours"); five != 0 {
+		t.Fatalf("clearing wildcard 5h cap left %v", five)
+	}
 }

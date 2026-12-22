@@ -110,7 +110,33 @@ func ForRequest(req *http.Request) (p *url.URL, configured bool, err error) {
 
 type choiceKey struct{}
 
+type accountKey struct{}
+
 type holdKey struct{}
+
+// WithAccount isolates requests under ctx onto a dedicated http.Transport
+// connection pool keyed by account (within their proxy and TLS route),
+// preserving HTTP/1.1 Keep-Alive reuse within that account while preventing
+// different subscription accounts on the same proxy from sharing TCP sockets
+// or TLS sessions. Passing "" clears the account scope.
+func WithAccount(ctx context.Context, account string) context.Context {
+	account = strings.TrimSpace(account)
+	if account == "" && accountOf(ctx) == "" {
+		return ctx
+	}
+	return context.WithValue(ctx, accountKey{}, account)
+}
+
+// AccountOf returns the per-account transport isolation key on ctx, "" if none.
+func AccountOf(ctx context.Context) string { return accountOf(ctx) }
+
+func accountOf(ctx context.Context) string {
+	if ctx == nil {
+		return ""
+	}
+	s, _ := ctx.Value(accountKey{}).(string)
+	return s
+}
 
 // Hold is ctx for work magpie was not asked to do and must not send: no
 // request made with it through Func, or a transport Dispatch made, leaves
@@ -144,10 +170,13 @@ func Held(ctx context.Context) error {
 // dropped here, and so is its ask for HTTP/1.1 (WithHTTP1), its own
 // TLS identity (WithClientCert) and its host rules (WithResolve).
 func With(ctx context.Context, choice string) context.Context {
-	if choice = strings.TrimSpace(choice); choice == "" && choiceOf(ctx) == "" && uncheckedOf(ctx) == nil && http1Of(ctx) == nil && clientCertOf(ctx) == nil && resolveOf(ctx) == nil {
+	if choice = strings.TrimSpace(choice); choice == "" && choiceOf(ctx) == "" && accountOf(ctx) == "" && uncheckedOf(ctx) == nil && http1Of(ctx) == nil && clientCertOf(ctx) == nil && resolveOf(ctx) == nil {
 		return ctx
 	}
 	ctx = context.WithValue(ctx, choiceKey{}, choice)
+	if accountOf(ctx) != "" {
+		ctx = context.WithValue(ctx, accountKey{}, "")
+	}
 	if clientCertOf(ctx) != nil {
 		ctx = context.WithValue(ctx, clientCertKey{}, (*clientCert)(nil))
 	}
@@ -248,13 +277,24 @@ var Elsewhere func(req *http.Request) (res *http.Response, ok bool, err error)
 func Dispatch(base *http.Transport) http.RoundTripper {
 	lanDialCap(base)
 	v4Fallback(base)
-	return &dispatch{base: base, own: map[route]*http.Transport{}, moved: Watch()}
+	return &dispatch{base: base, own: map[route]*ownedTransport{}, moved: Watch()}
+}
+
+// maxOwnTransports caps the number of per-route/per-account cloned transports
+// retained by a dispatch instance; least-recently-used entries are evicted
+// individually once full. A var so tests can exercise LRU eviction directly.
+var maxOwnTransports = 128
+
+type ownedTransport struct {
+	t    *http.Transport
+	used uint64
 }
 
 type dispatch struct {
 	base *http.Transport
 	mu   sync.Mutex
-	own  map[route]*http.Transport
+	own  map[route]*ownedTransport
+	seq  uint64
 	// moved is whether the global proxy moved since the dispatch's last
 	// request: a move drops the idle connections, which would carry the
 	// requests after a switch through the old proxy (#4523).
@@ -262,10 +302,11 @@ type dispatch struct {
 }
 
 // route is what a request needs of its transport other than base: a
-// provider's own proxy, HTTP/1.1 only, the host:port whose certificate is
-// not checked, or any of them together.
+// provider's own proxy, a per-account connection pool, HTTP/1.1 only, the
+// host:port whose certificate is not checked, or any of them together.
 type route struct {
 	choice    string
+	account   string // per-account transport isolation (WithAccount)
 	h1        bool
 	whole     bool // wholeRecords
 	unchecked string
@@ -300,7 +341,7 @@ func (d *dispatch) send(req *http.Request) (*http.Response, error) {
 		d.CloseIdleConnections()
 	}
 	broken := h2BrokenFor(req)
-	r := route{choice: Resolve(choiceOf(req.Context())), h1: HTTP1 != nil && HTTP1(req.URL) || http1Asked(req) || overHTTP1(req.Context()) || broken, whole: broken, unchecked: uncheckedHost(req), client: clientRoute(req), resolve: resolveRoute(req)}
+	r := route{choice: Resolve(choiceOf(req.Context())), account: accountOf(req.Context()), h1: HTTP1 != nil && HTTP1(req.URL) || http1Asked(req) || overHTTP1(req.Context()) || broken, whole: broken, unchecked: uncheckedHost(req), client: clientRoute(req), resolve: resolveRoute(req)}
 	t := d.base
 	if r != (route{}) {
 		t = d.transport(r)
@@ -369,16 +410,30 @@ func Watch() func() bool {
 func (d *dispatch) transport(r route) *http.Transport {
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	if t, ok := d.own[r]; ok {
-		return t
+	d.seq++
+	if e, ok := d.own[r]; ok {
+		e.used = d.seq
+		return e.t
 	}
-	if len(d.own) >= 32 { // choices come and go as they are edited
-		for k, t := range d.own {
-			t.CloseIdleConnections()
-			delete(d.own, k)
+	if limit := maxOwnTransports; limit > 0 && len(d.own) >= limit {
+		var oldest route
+		var oldestUsed uint64
+		first := true
+		for k, e := range d.own {
+			if first || e.used < oldestUsed {
+				oldest, oldestUsed, first = k, e.used, false
+			}
+		}
+		if !first {
+			d.own[oldest].t.CloseIdleConnections()
+			delete(d.own, oldest)
 		}
 	}
 	t := d.base.Clone()
+	if r.account != "" && t.TLSClientConfig != nil && t.TLSClientConfig.ClientSessionCache != nil {
+		// Never share TLS session tickets across isolated account pools.
+		t.TLSClientConfig.ClientSessionCache = nil
+	}
 	if c := r.choice; c != "" {
 		t.Proxy = func(req *http.Request) (*url.URL, error) {
 			if err := Held(req.Context()); err != nil {
@@ -413,7 +468,7 @@ func (d *dispatch) transport(r route) *http.Transport {
 			CalmHTTP2WithPingInterval(t, pool.(*calmPool).pingInterval)
 		}
 	}
-	d.own[r] = t
+	d.own[r] = &ownedTransport{t: t, used: d.seq}
 	return t
 }
 
@@ -455,8 +510,8 @@ func (d *dispatch) CloseIdleConnections() {
 	d.base.CloseIdleConnections()
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	for _, t := range d.own {
-		t.CloseIdleConnections()
+	for _, e := range d.own {
+		e.t.CloseIdleConnections()
 	}
 }
 

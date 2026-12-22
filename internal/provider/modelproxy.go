@@ -127,14 +127,23 @@ func modelProxyUses(pid, ref string) []string {
 }
 
 // ViaSignedInFor is ViaSignedIn for a request for model of subscription
-// id: through the model's own proxy when the user gave it one.
+// id: through the model's own proxy when the user gave it one, keeping the
+// signed-in account's isolated transport pool.
 func ViaSignedInFor(ctx context.Context, id, model string) context.Context {
+	var proxyChoice string
 	switch v := ModelProxy(id, model); v {
 	case "":
 		return ViaSignedIn(ctx, id)
 	case ModelProxyGlobal:
-		return netproxy.With(ctx, "")
+		proxyChoice = ""
 	default:
-		return netproxy.With(ctx, v)
+		proxyChoice = v
 	}
+	ctx = netproxy.With(ctx, proxyChoice)
+	if l, ok := liveLogin(id); ok {
+		if scope := accountTransportScope(id, l.User); scope != "" {
+			ctx = netproxy.WithAccount(ctx, scope)
+		}
+	}
+	return ctx
 }

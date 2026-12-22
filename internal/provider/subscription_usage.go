@@ -1495,6 +1495,14 @@ func codexWindows(ctx context.Context, token, accountID string) (plan string, ou
 // said them, in full (nil when not said, or unlimited): credits words
 // them rounded, too coarse to tell a few spent (noteWeekCredits).
 func codexWindowsLeft(ctx context.Context, token, accountID string) (plan string, out []QuotaWindow, resets *ResetCredits, credits string, left *float64, held bool, err error) {
+	// Zero-reuse connection + bounded concurrency & jittered stagger for
+	// auxiliary usage polling so accounts never share sockets or burst together.
+	release, perr := codexUsagePace(ctx)
+	if perr != nil {
+		return "", []QuotaWindow{}, nil, "", nil, false, codexUsageWords(perr)
+	}
+	defer release()
+	ctx = netproxy.Fresh(ctx)
 	var data codexUsage
 	base := strings.TrimSuffix(CodexBase, "/codex")
 	out = []QuotaWindow{}

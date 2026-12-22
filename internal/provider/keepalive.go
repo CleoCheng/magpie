@@ -294,7 +294,7 @@ func renewalDue(l savedLogin, every time.Duration, now time.Time) bool {
 	if json.Unmarshal(l.Auth, &a) == nil && a.LastRefresh.After(last) {
 		last = a.LastRefresh
 	}
-	return now.Sub(last) >= every
+	return now.Sub(last) >= codexKeepAliveInterval(l, every)
 }
 
 // KeepLoginsAlive renews a saved sign-in that is due, one a look, a minute

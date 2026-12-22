@@ -30,6 +30,7 @@ import (
 	"github.com/CleoCheng/magpie/internal/codexcat"
 	"github.com/CleoCheng/magpie/internal/codexsummary"
 	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/netproxy"
 	"github.com/CleoCheng/magpie/internal/provider"
 	"github.com/CleoCheng/magpie/internal/settings"
 	"github.com/CleoCheng/magpie/internal/usage"
@@ -1543,6 +1544,10 @@ func (s *Server) codexUpstreamOn(w http.ResponseWriter, r *http.Request, rest st
 			ctx := provider.ViaSignedInFor(traced, "codex", modelOf(body))
 			if on != nil {
 				ctx = on.Via(provider.WithModel(traced, on.ID, modelOf(body)))
+			} else if base == provider.CodexBase && netproxy.AccountOf(ctx) == "" {
+				if acctID := strings.ToLower(strings.TrimSpace(r.Header.Get("Chatgpt-Account-Id"))); acctID != "" {
+					ctx = netproxy.WithAccount(ctx, "codex\x00acct:"+acctID)
+				}
 			}
 			req, err := http.NewRequestWithContext(ctx, r.Method, u, bytes.NewReader(body))
 			if err != nil {
@@ -1580,25 +1585,32 @@ func (s *Server) codexUpstreamOn(w http.ResponseWriter, r *http.Request, rest st
 					req.Header.Del(k)
 				}
 			}
-			if rest == "/responses" && base == provider.CodexBase {
-				// the model and tier the turn goes at, which magpie may
-				// have changed from Codex's (codexTiered,
-				// codexTierTakenOut), as Codex says them
-				provider.CodexRoutingHint(req.Header, body)
-			}
 			// the cookies the account's replies set (codex_cookies.go)
 			cookieAcct := ""
 			if acct, ok := codexRelayedAccount(base, r.Header, on); ok {
 				cookieAcct = codexTurnAccount(acct, req.Header)
 			}
 			sendCodexCookies(req, cookieAcct)
+			sendBody := body
+			if on != nil && cookieAcct != "" {
+				sendBody = scopeCodexAccount(r.Header, req, body, cookieAcct)
+			} else if cookieAcct != "" {
+				req.Header.Del("Traceparent")
+				req.Header.Del("Tracestate")
+			}
+			if rest == "/responses" && base == provider.CodexBase {
+				// the model and tier the turn goes at, which magpie may
+				// have changed from Codex's (codexTiered,
+				// codexTierTakenOut), as Codex says them
+				provider.CodexRoutingHint(req.Header, sendBody)
+			}
 			// left to the transport, the reply comes back plain for the usage in it
 			req.Header.Del("Accept-Encoding")
 			// a turn to ChatGPT goes zstd-compressed again, as Codex sent it
 			// before magpie read it (ylorn on X); an API key's goes plain
-			sent = provider.CodexCompressed(req, body)
+			sent = provider.CodexCompressed(req, sendBody)
 			// counted for the request's ledger row, as forwardOnce's are (#4456)
-			sentUp(r.Context(), sent, len(body))
+			sentUp(r.Context(), sent, len(sendBody))
 			res, err = s.client.Do(req)
 			res = gotDown(r.Context(), res)
 			if err == nil {
@@ -2005,6 +2017,19 @@ func (s *Server) codexUpstreamOn(w http.ResponseWriter, r *http.Request, rest st
 	call.Masked = s.trace.maskedOf(tr)
 	s.record(call)
 	servedProvider, servedAccount := codexServed(base, r.Header, on)
+	if call.Agent != CheckAgent && base == provider.CodexBase && servedAccount != "" && call.Status > 0 && call.Status < 400 && call.Error == "" {
+		codexSentinel.Observe(codexSentinelObs{
+			User:              servedAccount,
+			RequestedModel:    call.Model,
+			ServedModel:       served,
+			Effort:            effort,
+			InputTokens:       uu.Input + uu.CacheRead,
+			CachedInputTokens: uu.CacheRead,
+			OutputTokens:      uu.Output,
+			ReasoningTokens:   uu.Reasoning,
+			At:                time.Now(),
+		})
+	}
 	rec := usage.Record{RouteID: tr.ID, Time: start, Agent: call.Agent,
 		Provider: servedProvider, Host: provider.HostOf(base), ProviderAccount: servedAccount, Model: call.Model,
 		Requested: call.Model, Served: served,

@@ -502,11 +502,11 @@ body.side-nav #view-groups:not(.rt-gfrom) .rt-gback { display: none; }
 /* the settings for every group, a card under the list */
 .rt-gset > :is(.rt-gfound, .rt-gnames, .rt-gdef, .rt-gone) { padding: 12px 14px; }
 .rt-gset > :is(.rt-gnames, .rt-gdef) { border-top: 1px solid var(--line-2); }
-/* an email, hidden: stand-in letters of its shape, softly blurred —
-   coming in out of focus when asked for */
-.pii { filter: blur(2.2px); opacity: .5; user-select: none; }
-.masking .pii { animation: rtpii .35s ease-out backwards; }
-@keyframes rtpii { from { filter: blur(0); opacity: 1; } }
+/* an account or email, desensitized: crisp partial masking with no blur so
+   distinct accounts stay easy to tell apart */
+.pii { color: inherit; opacity: .94; letter-spacing: .01em; }
+.masking .pii { animation: rtpii .22s ease-out backwards; }
+@keyframes rtpii { from { opacity: .45; } }
 #view-routing .rt { margin: 0; }
 .rt-more { padding-bottom: 12px; }
 /* Keep the requests and accounts out of the stage's layout work (#9157)

@@ -1031,6 +1031,10 @@ func affineAt(key, scope, mode string, rotate, spread, inOrder, hoursOver bool, 
 		// wait in the vendor's queue (axelburks on Discord). Within a
 		// turn it stays, on the reasoning it sealed for the tool loop
 		a.Why = "busy"
+	case codexCandidateDegraded(cs[at], time.Now()) && hasHealthyCodexAhead(cs, pl.order, at, time.Now()):
+		// sentinel quarantined this Codex account for hard/soft degradation
+		// while a healthy candidate stands ready ahead of it: move off it
+		a.Why = failDegraded
 	case !a.Within && backToMain(pl.order, at):
 		// a provider's fallback is its emergency path, not a place a
 		// conversation stays: once one of the provider's own keys or
@@ -1335,7 +1339,7 @@ func leastHeldAt(scope, key string, cs []candidate, pl planned, ready bool) ([]c
 	seat := func(c candidate) string { return seatOf(c.who(), c.model, c.effort) }
 	best := -1
 	for i, c := range cs {
-		if pl.order[i].Rest != nil || pl.order[i].Aside || standsIn(pl.order, i) || lastBehind(pl.order, i) || busyBehind(pl.order, i) || ready && i > 0 && !readyForNew(pl.order, i) {
+		if pl.order[i].Rest != nil || pl.order[i].Aside || standsIn(pl.order, i) || lastBehind(pl.order, i) || busyBehind(pl.order, i) || codexCandidateDegraded(c, now) || ready && i > 0 && !readyForNew(pl.order, i) {
 			continue
 		}
 		if best < 0 || held[seat(c)] < held[seat(cs[best])] {

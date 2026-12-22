@@ -107,6 +107,8 @@ func fresh(t *testing.T) {
 	codexTurnStates.Lock()
 	codexTurnStates.byTurn, codexTurnStates.byState = map[string]codexTurnState{}, map[string]codexTurnState{}
 	codexTurnStates.Unlock()
+	resetCodexSentinel()
+	t.Cleanup(resetCodexSentinel)
 	provider.ForgetCopilotForTest()
 	provider.ForgetRemoteCardsForTest()
 	provider.ForgetKeptCardsForTest()

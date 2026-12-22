@@ -318,20 +318,34 @@ func servedStatsOf(providerID string, recs []usage.Record) ServedStatsResult {
 // and beside the others' speed, never as another model, which only the
 // backend's word says (Moved).
 type ServedProbe struct {
-	Account   string  `json:"account"`
-	ID        string  `json:"id"`
-	OK        bool    `json:"ok"`
-	Error     string  `json:"error,omitempty"`
-	Wrong     bool    `json:"wrong,omitempty"`
-	Served    string  `json:"served,omitempty"`
-	Moved     bool    `json:"moved,omitempty"`
-	Reasoning int     `json:"reasoning,omitempty"`
-	Output    int     `json:"output,omitempty"`
-	TPS       float64 `json:"tps,omitempty"`
-	TTFT      int64   `json:"ttft_ms,omitempty"`
-	Millis    int64   `json:"ms"`
-	Unlike    string  `json:"unlike,omitempty"`
+	Account         string  `json:"account"`
+	ID              string  `json:"id"`
+	OK              bool    `json:"ok"`
+	Error           string  `json:"error,omitempty"`
+	Wrong           bool    `json:"wrong,omitempty"`
+	Served          string  `json:"served,omitempty"`
+	Moved           bool    `json:"moved,omitempty"`
+	DetectedModel   string  `json:"detectedModel,omitempty"`
+	DetectedModelID string  `json:"detectedModelId,omitempty"`
+	Confidence      float64 `json:"confidence,omitempty"`
+	Margin          float64 `json:"margin,omitempty"`
+	Uncertain       bool    `json:"uncertain,omitempty"`
+	MixedRouting    bool    `json:"mixedRouting,omitempty"`
+	HardMismatch    bool    `json:"hardMismatch,omitempty"`
+	Samples         int     `json:"samples,omitempty"`
+	Mode            string  `json:"mode,omitempty"` // "" = count check, "fingerprint" = lmfpd
+	Reasoning       int     `json:"reasoning,omitempty"`
+	Output          int     `json:"output,omitempty"`
+	TPS             float64 `json:"tps,omitempty"`
+	TTFT            int64   `json:"ttft_ms,omitempty"`
+	Millis          int64   `json:"ms"`
+	Unlike          string  `json:"unlike,omitempty"`
 }
+
+// codexCheckUsesFingerprint switches Codex CheckServed calls onto the lmfpd
+// numerical-preference fingerprint engine (on in production). Tests covering
+// the legacy count-check wire shape can temporarily set it false.
+var codexCheckUsesFingerprint = true
 
 // ServedCheckResult is a check of one model on each account of one
 // provider.
@@ -345,24 +359,18 @@ type ServedCheckResult struct {
 // one's speed is set beside the others'.
 const servedUnlikeLeast = 3
 
-// CheckServed asks model once on each subscription account of
-// providerID, pinned to it, three at a time, with the relay check's
-// count call: a short reply with a known answer and enough tokens for a
-// speed. It costs what the calls cost, so it is made only when the user
-// asks for it. Moved rests only on what the backend said served the
-// call; the speeds are set side by side, and one far from the others'
-// median is told as unlike them, a hint and no more.
+// CheckServed checks model on each enabled subscription account of providerID,
+// pinned to it, three at a time. For Codex accounts (with
+// codexCheckUsesFingerprint enabled), it runs the lmfpd numerical-preference
+// fingerprint detector to catch silent model swaps even when response.model and
+// openai-model headers lie; for other providers it runs the lightweight count
+// check.
 func (s *Server) CheckServed(ctx context.Context, providerID, model string) ServedCheckResult {
 	out := ServedCheckResult{Provider: providerID, Model: model, Accounts: []ServedProbe{}}
 	p, err := provider.Find(providerID)
 	if err != nil {
 		return out
 	}
-	var nums []string
-	for i := 1; i <= relayCountTo; i++ {
-		nums = append(nums, strconv.Itoa(i))
-	}
-	count := "Write the whole numbers from 1 to " + strconv.Itoa(relayCountTo) + " in order, separated by single spaces, and nothing else."
 	// one turned off takes no request, a pinned one included
 	off := map[string]bool{}
 	for _, k := range p.TestPicks() {
@@ -373,6 +381,67 @@ func (s *Server) CheckServed(ctx context.Context, providerID, model string) Serv
 			out.Accounts = append(out.Accounts, ServedProbe{Account: a.User, ID: a.ID})
 		}
 	}
+	if providerID == "codex" && codexCheckUsesFingerprint {
+		verdicts := make([]fpProbeVerdict, len(out.Accounts))
+		var wg sync.WaitGroup
+		slots := make(chan struct{}, 3)
+		for i := range out.Accounts {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				slots <- struct{}{}
+				defer func() { <-slots }()
+				pr := &out.Accounts[i]
+				v := s.probeCodexFingerprint(ctx, model, providerID+"/"+pr.ID, pr.Account, false)
+				verdicts[i] = v
+				pr.Mode = "fingerprint"
+				pr.Millis = v.Millis
+				pr.TTFT = v.AvgTTFT
+				pr.Reasoning = v.Reasoning
+				pr.Output = v.Output
+				pr.Samples = v.ValidSamples
+				pr.DetectedModel = v.DetectedModel
+				pr.DetectedModelID = v.DetectedModelID
+				if v.HasConfidence {
+					pr.Confidence = v.Confidence
+				}
+				pr.Margin = v.Margin
+				pr.Uncertain = v.Uncertain
+				pr.MixedRouting = v.MixedRouting
+				pr.HardMismatch = v.HardMismatch
+				if v.Transient {
+					pr.OK = false
+					pr.Error = v.Error
+					return
+				}
+				pr.OK = true
+				if v.Degraded {
+					pr.Moved = true
+					if v.HardMismatch && v.Served != "" {
+						pr.Served = v.Served
+					} else if v.DetectedModel != "" {
+						pr.Served = v.DetectedModel
+					} else {
+						pr.Served = v.DetectedModelID
+					}
+				} else if v.Served != "" && relayAnother(providerID, model, v.Served) {
+					pr.Served = v.Served
+					pr.Moved = true
+				}
+			}()
+		}
+		wg.Wait()
+		now := time.Now()
+		for i, pr := range out.Accounts {
+			codexSentinel.NoteFingerprintResult(pr.Account, model, verdicts[i], now)
+		}
+		return out
+	}
+	var nums []string
+	for i := 1; i <= relayCountTo; i++ {
+		nums = append(nums, strconv.Itoa(i))
+	}
+	count := "Write the whole numbers from 1 to " + strconv.Itoa(relayCountTo) + " in order, separated by single spaces, and nothing else."
 	ref := providerID + "/" + model
 	var wg sync.WaitGroup
 	slots := make(chan struct{}, 3)
@@ -407,6 +476,12 @@ func (s *Server) CheckServed(ctx context.Context, providerID, model string) Serv
 	}
 	wg.Wait()
 	unlikeOthers(out.Accounts)
+	if providerID == "codex" {
+		now := time.Now()
+		for _, pr := range out.Accounts {
+			codexSentinel.NoteProbeResult(pr.Account, model, pr.Served, pr.OK, pr.Moved, pr.Reasoning, now)
+		}
+	}
 	return out
 }
 

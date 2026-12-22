@@ -28,6 +28,11 @@ import (
 // there, at its Responses URL alone (SocketTurn).
 func (p Provider) Via(ctx context.Context) context.Context {
 	ctx = netproxy.With(ctx, p.ProxyChoiceFor(p.modelOf(ctx)))
+	if p.Account != nil {
+		if scope := accountTransportScope(p.Account.Agent, p.Account.User); scope != "" {
+			ctx = netproxy.WithAccount(ctx, scope)
+		}
+	}
 	if p.InsecureTLS && p.TakesInsecureTLS() {
 		ctx = netproxy.WithUncheckedTLS(ctx, p.UncheckedHosts()...)
 	}
@@ -127,9 +132,27 @@ func Via(ctx context.Context, id string) context.Context {
 }
 
 // ViaLogin is ctx for requests made on behalf of the account user of the
-// subscription id (ProxyOfLogin).
+// subscription id (ProxyOfLogin), isolated onto that account's own
+// connection pool for ChatGPT/Codex subscriptions.
 func ViaLogin(ctx context.Context, id, user string) context.Context {
-	return netproxy.With(ctx, ProxyOfLogin(id, user))
+	ctx = netproxy.With(ctx, ProxyOfLogin(id, user))
+	if scope := accountTransportScope(id, user); scope != "" {
+		ctx = netproxy.WithAccount(ctx, scope)
+	}
+	return ctx
+}
+
+// accountTransportScope returns the per-account netproxy transport isolation
+// key for ChatGPT/Codex subscription accounts so accounts sharing a proxy
+// never share TCP/TLS Keep-Alive sockets.
+func accountTransportScope(id, user string) string {
+	switch id {
+	case "codex", ChatGPTAPIID:
+		if k := accountKey(user); k != "" {
+			return id + "\x00" + k
+		}
+	}
+	return ""
 }
 
 // ViaSignedIn is ctx for requests made with the sign-in an agent has now

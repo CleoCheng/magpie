@@ -5956,9 +5956,89 @@ classifier) get none. `TestModelSystemAfterTheAgentsPrompt`,
 `TestModelSystemReachesAPluginsModel` in
 [`model_system_test.go`](../../internal/gateway/model_system_test.go).
 
+## Codex anti-degradation and pool isolation
+
+Multi-account ChatGPT/Codex pools combine transport/context isolation with
+zero-probe degradation defense:
+
+- **Per-account context and cache-key scoping**
+  ([`codex_scope.go`](../../internal/gateway/codex_scope.go)): When a pool
+  account serves a turn (any non-Codex caller, or a Codex request routed/failed
+  over onto a different `chatgpt-account-id` than the incoming header),
+  `scopeCodexAccount` derives deterministic RFC 4122 UUIDv4 values from a
+  per-machine persistent salt (`codex-scope-salt`, `0600`) for
+  `x-codex-installation-id`, `x-codex-window-id` (preserving `:generation`),
+  `session-id`/`thread-id`/`x-codex-parent-thread-id`/`x-codex-image-turn-id`,
+  and body `prompt_cache_key`, issues a fresh `x-client-request-id` per attempt,
+  and strips `traceparent`/`tracestate`. Same-account requests keep stable IDs
+  for Prompt Cache hits and subagent lineage; native Codex passthrough on the
+  matching `chatgpt-account-id` keeps its raw client IDs.
+- **Opening downgrade preflight**
+  ([`codex_sentinel.go`](../../internal/gateway/codex_sentinel.go),
+  `holdWriter.checkCodexServedHeader` / `holdWriter.scan` in [`fallback.go`](../../internal/gateway/fallback.go),
+  `passthrough` / `translate` in [`gateway.go`](../../internal/gateway/gateway.go),
+  `streamTranslated` in [`continuation.go`](../../internal/gateway/continuation.go)):
+  While another usable (non-resting, non-quarantined) candidate stands behind
+  a Codex try (`hasUsableCandidateAfter`), upstream HTTP/WebSocket
+  `Openai-Model` / `X-Openai-Model` response headers, opening SSE/WebSocket
+  event headers (`servedInEvent`) and `response.model` frames, and whole replies
+  are checked against `isCodexModelDegraded` (honoring
+  `SetCodexDegradationFallbacks`). A materially downgraded model aborts the
+  upstream stream before any content bytes reach the client, banishes the
+  account into persisted cold storage (`model_mismatch`), and fails over
+  transparently (`failDegraded`).
+- **Zero-probe passive soft-degradation sentinel, `lmfpd` model fingerprinting, persisted cold storage, and recovery admission gate**
+  ([`codex_sentinel.go`](../../internal/gateway/codex_sentinel.go),
+  [`codex_fingerprint.go`](../../internal/gateway/codex_fingerprint.go),
+  [`codex_sentinel_loop.go`](../../internal/gateway/codex_sentinel_loop.go),
+  `keepAtOnce` in [`fallback.go`](../../internal/gateway/fallback.go),
+  `laneMate` / `waitMate` in [`concurrency.go`](../../internal/gateway/concurrency.go),
+  `convoBusy` in [`session_cap.go`](../../internal/gateway/session_cap.go)): Completed
+  non-probe Codex turns feed `codexSentinel.Observe` with effective served model
+  (`codexEffectiveServed`, preferring degraded `Openai-Model` headers),
+  `reasoning_tokens`, and token counts (zero extra vendor probes during healthy
+  traffic; `disabled`/`persistent` effort is ignored as passive traffic).
+  Non-overlapping thresholds (`sentinelSoftDropMaxCeil = 64 <
+  sentinelBaselineHealthyMin = 128`, `minOut = 100/250`, `strikes = 5/6`) avoid
+  false positives on routine coding/tool-call turns. Passive triggers never
+  banish accounts straight into cold storage: they apply a short temporary
+  quarantine (`3m`–`5m`) and enqueue a staggered background **`lmfpd`
+  numerical-preference fingerprint probe** (`shared-detector-v2` /
+  `lmfpd-data-v1`, embedded in `fingerprint_data/` and refreshed every 6h via
+  `keepFPBankUpdated` into `fingerprint-bank-cache.bin`, running at
+  `reasoning_effort="low"` with 2-sample fast-path, 3-sample calibrated
+  posterior, and up to 5 samples on borderline or mixed-routing cases). Only
+  hard `model_mismatch` (headers/events/`response.model`) or a confident
+  fingerprint mismatch (`fingerprint_mismatch`, `prob >= 0.85` and `margin >=
+  0.35`, not in `SetCodexDegradationFallbacks`) banishes the account into
+  **persisted cold storage** (`codex-sentinel.json`, `0600`) with escalating
+  backoff `[2h, 4h, 8h, 12h, 24h]`. Healthy fingerprint matches release or
+  re-admit the account immediately and start a 60m passive-audit cooldown
+  (`sentinelAuditCooldown`). Cold/quarantined accounts immediately yield active
+  `maxAccounts` seats to healthy warm reserves (`keepAtOnce`), are skipped by
+  concurrency/session spillover (`laneMate` / `waitMate` / `convoBusy`), and
+  once cold storage expires transition to `pending_recovery` while staying
+  excluded from live traffic until `keepCodexSentinelVerified` passes a
+  staggered low-frequency background fingerprint recovery check (at most 1
+  account per 3m tick, skipping disabled, resting, or `< 20%` 5h remaining
+  quota accounts; transient/uncertain results defer without escalating).
+  `CheckServed` on `codex` runs the same `lmfpd` fingerprint detector and
+  persists results via `codexSentinel.NoteFingerprintResult`. Accounts surface
+  `cold`, `pending_recovery`, `verifying`, `detectedModel`, `confidence`, and
+  `mixedRouting` in `/api/providers` (`codexSentinel` and `accountRests`) where
+  `Server.Unrest` (`codex@<user>`) clears them immediately.
+- **Pool overload circuit breaker**
+  ([`gateway.go`](../../internal/gateway/gateway.go),
+  `codexOverloadBreakerAccounts = 3`): Within a single request, after 3
+  distinct Codex accounts return `529` / `server_is_overloaded` for the same
+  model, remaining accounts of that model are dropped from the walk so the
+  request moves straight to any cross-provider fallback instead of sweeping the
+  entire pool.
+
 ## Verification
 
 ```sh
+go test -tags nogui ./internal/gateway -run 'TestScopeCodexAccount|TestIsCodexModelDegraded|TestCodexSentinel|TestCodexOpeningDowngrade|TestCodexOverloadBreaker|TestUnrestClearsCodexSentinel'
 go test -tags nogui ./internal/gateway -run 'TestGroupAsksOneRestingMemberNotEach|TestLoneRestingMemberStillAsked|TestRetrievalGroupAsksOneRestingMember|TestProbeOne|TestLoop|TestLongReplyThatDoesNotLoop|TestQuiet|TestSilentHeld|TestRotateSpreadsSessions|TestRouting|TestSmartRouting|TestFallback|TestNoFallbackForOtherErrors|TestLastFallbackErrorReachesTheAgent|TestRateLimitedSinksToTheBack|TestTryNow|TestRenewedToldToTheRoutingPage|TestGroupRateLimitedSinks|TestAffinity|TestSeveralKeysOnTakeOverFromEachOther|TestModelNotInPlanRestsTheModelNotTheKey|TestSubscriptionAccountsTakeOver|TestGroup|TestTrace|TestImageTool|TestCodexNoCredits|TestCodexCredits|TestWindowCapsHoldTheAccount|TestAccountCap|TestClaudeGoesOnMessagesWhereTheRelayHasThem|TestAutoRelaysOnTheClientsOwnAPI|TestSearchOfferedStaysOnTheClientsAPI|TestSearchFollowsTheSearchersProxy|TestCodexSearchAnsweredOnResponses|TestAgentEffortOnCursorLocal|TestAzureCompactionWithoutMagpiesReasoning|TestCodexCompact|TestProtection|TestSearchedConversation|TestUnsearchedConversationUnchanged|TestNotAnAPIReply|TestAPIReplyUntouched|TestCodexBackendWebPage|TestSub2APIKeyLimitIsQuota|TestKeysWeighedByTheirWindows|TestGroupWeighsKeyWindows|TestKeyOutOfItsWindowRestsUntilReset|TestKeyPoolErrorDoesNotRestForWindow|TestKeyBackOnceItsWindowIsNotFull|TestRestingKeyReadAgainInAnOrderedGroup|TestClaudeAccountBackOnceItsWindowRenews|TestThinkingStreams|TestHeldThinkingKeepsTheAgentAlive|TestCodexHeardWithinItsIdleTimeout|TestRefusalAfterThinkingFailsOver|TestGeminiEmptyRepliesAskedAgain|TestLocalUnredacted|TestMaskedRequestGoesToTheModelSet|TestCodexSigninTurnGoesToTheModelSet|TestMaskRoute|TestCORS|TestForeignPagesRefused|TestAIStudioThinking|TestGeminiThoughtsThroughLocalProxy|TestGeminiRefusedLevel|TestGeminiThinkingOffAtItsLowest|TestThinkingOff|TestTranslatedEffortLoggedAsSent|TestTranslatedThinkingOffRefused|TestSub2APIThinkingOffRefused|TestRefusesThinkingOff|TestClaudeFiveFiveThinkingOffOnTheWire|TestSamplingAsTheModelTakesIt|TestHaikuFiveFiveSamplingOnTheWire|TestGeminiThoughtsMarkedInExtraContent|TestGeminiThinkingLevelRefused|TestGeminiMinimalRefusedTwiceAtOnce|TestPassthroughGeminiMinimalRefused|TestPassthroughEffortNoneRefused|TestPassthroughMinimalRefusedNoneTaken|TestOtherOffNamed|TestClaudeSignInNotToldItsSignInFailed|TestSignInWriterReleasesA403|TestSignInBetaStaysWithMagpie|TestStructuredOutput|TestResponsesTextKeepsVerbosityBesideFormat|TestRefusedFormatToldInWords|RPM|TestQueued|TestCustomGeminiUpstream|TestWholeNums|TestGrokCalls|TestOnlyGrokCalls|TestGrokModel|TestGrokPluginCalls'
 go test -tags nogui ./internal/gateway -run 'TestMemberTooSmallIsNotAsked|TestMemberTooSmallIsTheLastResort|TestClaudeAccountsSpentFallBackToCodex|TestConversationOutgrowingItsMemberMoves|TestRoomyLeavesWhatItCantJudge|TestPayloadTooLarge|TestOverflow|TestContextOverflow|TestRelayInputCap|TestEveryVendorsOverflow'
 go test -tags nogui ./internal/gateway -run 'TestPlain403|TestOrderedKeepsAnAccountAt98|TestPromptRefusalRestsNobody'

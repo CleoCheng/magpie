@@ -45,7 +45,8 @@ window.loginPickStart = function (list, p, logins) {
     picking = { editor: draft, selected: new Set(), query: "", filter: "", failures: [], busy: false, focus: true };
     renderProviders();
   };
-  list.append(b);
+  const head = list.querySelector(":scope > .accts-head");
+  (head || list).append(b);
 };
 
 // drawLoginPicks draws the Select mode into list, and says whether it did

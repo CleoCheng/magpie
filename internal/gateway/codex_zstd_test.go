@@ -199,8 +199,27 @@ func TestCodexTurnAskedAgainGoesZstdAgain(t *testing.T) {
 		}
 		for _, s := range *got {
 			checkZstd(t, s, "gpt-5.5")
-			if !bytes.Equal(s.body, (*got)[0].body) {
-				t.Errorf("accounts %v: the try again sent another body", spares)
+			if s.account == (*got)[0].account {
+				if !bytes.Equal(s.body, (*got)[0].body) {
+					t.Errorf("accounts %v: the try again sent another body", spares)
+				}
+				continue
+			}
+			// Failover onto a different Codex account isolates prompt_cache_key
+			// while keeping every other JSON field (including the 1.6 MiB payload) identical.
+			var first, cur map[string]json.RawMessage
+			if json.Unmarshal((*got)[0].body, &first) != nil || json.Unmarshal(s.body, &cur) != nil {
+				t.Fatalf("accounts %v: invalid JSON body", spares)
+			}
+			if len(first["prompt_cache_key"]) > 0 && bytes.Equal(first["prompt_cache_key"], cur["prompt_cache_key"]) {
+				t.Errorf("accounts %v: failover across accounts %s -> %s reused prompt_cache_key %s", spares, (*got)[0].account, s.account, cur["prompt_cache_key"])
+			}
+			delete(first, "prompt_cache_key")
+			delete(cur, "prompt_cache_key")
+			fb, _ := json.Marshal(first)
+			cb, _ := json.Marshal(cur)
+			if !bytes.Equal(fb, cb) {
+				t.Errorf("accounts %v: the try again sent another body aside from scoped prompt_cache_key", spares)
 			}
 		}
 		mu.Unlock()

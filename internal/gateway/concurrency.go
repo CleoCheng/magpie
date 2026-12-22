@@ -413,12 +413,16 @@ func (s *Server) laneMate(cands []candidate, i int, group bool, gave map[string]
 	if gave[seat] || s.ready(c) {
 		return -1
 	}
+	now := time.Now()
 	for j := i + 1; j < len(cands); j++ {
 		m := cands[j]
 		if m.laneSeat() == seat || !group && m.p.ID != c.p.ID || m.reserve > 0 {
 			continue
 		}
 		if _, resting := restedUntil(m); resting {
+			continue
+		}
+		if codexCandidateDegraded(m, now) {
 			continue
 		}
 		if s.ready(m) {
@@ -492,6 +496,7 @@ func (s *Server) waitMate(cands []candidate, i int, group bool, gave map[string]
 		}
 		return set[m.who()]
 	}
+	now := time.Now()
 	for _, m := range pool {
 		if m.laneSeat() == who || gave[m.laneSeat()] || !group && m.p.ID != c.p.ID {
 			continue
@@ -500,6 +505,9 @@ func (s *Server) waitMate(cands []candidate, i int, group bool, gave map[string]
 			if next.IsZero() || until.Before(next) {
 				next = until
 			}
+			continue
+		}
+		if codexCandidateDegraded(m, now) {
 			continue
 		}
 		if reserveNow(m) || !s.rpms.free(m.who(), m.p.RPMLimit()) {

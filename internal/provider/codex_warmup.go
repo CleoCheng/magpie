@@ -35,6 +35,7 @@ import (
 	"time"
 
 	"github.com/CleoCheng/magpie/internal/catalog"
+	"github.com/CleoCheng/magpie/internal/netproxy"
 	"github.com/CleoCheng/magpie/internal/settings"
 )
 
@@ -589,6 +590,7 @@ func warmCodex(ctx context.Context, sign func(context.Context, *http.Request, []
 	}
 	b, _ := json.Marshal(in)
 	body := codexBody(b)
+	ctx = netproxy.Fresh(ctx)
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, CodexBase+"/responses", bytes.NewReader(body))
 	if err != nil {
 		return err

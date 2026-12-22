@@ -38,6 +38,7 @@ import (
 	"github.com/CleoCheng/magpie/internal/claudecode"
 	"github.com/CleoCheng/magpie/internal/filelock"
 	"github.com/CleoCheng/magpie/internal/lazyre"
+	"github.com/CleoCheng/magpie/internal/netproxy"
 	"github.com/CleoCheng/magpie/internal/plugin"
 	"github.com/CleoCheng/magpie/internal/proc"
 	"github.com/CleoCheng/magpie/internal/settings"
@@ -1647,7 +1648,7 @@ func codexRefresh(ctx context.Context, raw map[string]any, reason string) (strin
 	if err := ctx.Err(); err != nil {
 		return "", err
 	}
-	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 30*time.Second)
+	ctx, cancel := context.WithTimeout(netproxy.Fresh(context.WithoutCancel(ctx)), 30*time.Second)
 	defer cancel()
 	body, _ := json.Marshal(map[string]string{"client_id": codexClientID, "grant_type": "refresh_token",
 		"refresh_token": refresh, "refresh_reason": reason})

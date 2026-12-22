@@ -237,6 +237,10 @@ func TestServedCheckUnlikeOthers(t *testing.T) {
 // and says which the backend moved to another model, by its header, and
 // which answered the count wrong. One turned off isn't asked.
 func TestCheckServedAsksEachAccount(t *testing.T) {
+	oldFP := codexCheckUsesFingerprint
+	codexCheckUsesFingerprint = false
+	t.Cleanup(func() { codexCheckUsesFingerprint = oldFP })
+
 	codexSignedIn(t, "spare@example.com", "third@example.com", "off@example.com")
 	// one turned off takes no request, so it isn't asked
 	if err := provider.SetLoginOn("codex", "off@example.com", false); err != nil {
@@ -295,5 +299,44 @@ func TestCheckServedAsksEachAccount(t *testing.T) {
 		if ms[0] != "gpt-5.5" {
 			t.Fatalf("asked %v", asked)
 		}
+	}
+}
+
+// When codexCheckUsesFingerprint is enabled (the production default),
+// CheckServed runs the lmfpd fingerprint path and surfaces a hard
+// openai-model header downgrade on sample 1 immediately.
+func TestCheckServedCodexFingerprintHardMismatch(t *testing.T) {
+	oldFP := codexCheckUsesFingerprint
+	codexCheckUsesFingerprint = true
+	t.Cleanup(func() { codexCheckUsesFingerprint = oldFP })
+	resetCodexSentinel()
+	t.Cleanup(resetCodexSentinel)
+
+	codexSignedIn(t)
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		io.ReadAll(r.Body)
+		w.Header().Set("Content-Type", "text/event-stream")
+		w.Header().Set("openai-model", "gpt-6-luna")
+		io.WriteString(w, sse(
+			`data: {"type":"response.created","response":{"id":"r1","model":"gpt-6.3-astra"}}`,
+			`data: {"type":"response.output_text.delta","delta":"1 2 3"}`,
+			`data: {"type":"response.completed","response":{"id":"r1","model":"gpt-6.3-astra","usage":{"input_tokens":20,"output_tokens":10,"output_tokens_details":{"reasoning_tokens":0}}}}`))
+	}))
+	t.Cleanup(up.Close)
+	was := provider.CodexBase
+	provider.CodexBase = up.URL + "/backend-api/codex"
+	t.Cleanup(func() { provider.CodexBase = was })
+
+	res := New().CheckServed(context.Background(), "codex", "gpt-6.3-astra")
+	if len(res.Accounts) != 1 {
+		t.Fatalf("%+v", res)
+	}
+	got := res.Accounts[0]
+	if got.Mode != "fingerprint" || !got.OK || !got.Moved || !got.HardMismatch || got.Served != "gpt-6-luna" {
+		t.Fatalf("unexpected fingerprint probe result: %+v", got)
+	}
+	st := CodexSentinelSnapshot()["me@example.com"]
+	if !st.Cold || st.AlertKind != sentinelAlertModelMismatch || st.ServedModel != "gpt-6-luna" {
+		t.Fatalf("expected cold model_mismatch after hard fingerprint mismatch, got %+v", st)
 	}
 }

@@ -71,9 +71,15 @@ function Invoke-GitHubDownload([string]$AssetName, [string]$OutPath) {
     if ($LASTEXITCODE -ne 0) { throw "Failed to download $AssetName from GitHub" }
 }
 
-function Invoke-Remote([string]$HostName, [int]$Port, [string]$Script) {
-    $cmd = $Script.Replace("`r", "")
-    $cmd | & ssh.exe @SshOpts -p "$Port" "magpie-deploy@$HostName" "bash -s"
+function Invoke-Remote([string]$HostName, [int]$Port, [string]$Script, [switch]$Capture) {
+    $lf = $Script.Replace("`r`n", "`n").Replace("`r", "`n")
+    $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($lf))
+    if ($Capture) {
+        $out = & ssh.exe @SshOpts -p "$Port" "magpie-deploy@$HostName" "echo '$b64' | base64 -d | bash"
+        if ($LASTEXITCODE -ne 0) { throw "Remote command failed on ${HostName}:${Port}" }
+        return (($out -join "`n").Trim())
+    }
+    & ssh.exe @SshOpts -p "$Port" "magpie-deploy@$HostName" "echo '$b64' | base64 -d | bash"
     if ($LASTEXITCODE -ne 0) { throw "Remote command failed on ${HostName}:${Port}" }
 }
 
@@ -177,11 +183,23 @@ foreach ($f in $primaryUpload) {
     if ($LASTEXITCODE -ne 0) { throw "SCP metadata failed on mangor.cn" }
 }
 foreach ($a in $mirrorAssets) {
-    # Skip upload if already present with matching SHA-256 on Primary
-    $have = ("if [ -f '/opt/releases/magpie/releases/files/$TagName/$($a.Name)' ] && echo '$($a.Hash)  /opt/releases/magpie/releases/files/$TagName/$($a.Name)' | sha256sum -c - >/dev/null 2>&1; then echo yes; else echo no; fi" | & ssh.exe @SshOpts -p 19109 magpie-deploy@mangor.cn "bash -s").Trim()
-    if ($have -eq "yes") {
+    # Skip upload if already present with matching SHA-256 in Primary releases/ or stage/
+    $checkScript = @'
+set -euo pipefail
+if [ -f '/opt/releases/magpie/releases/files/__TAG__/__NAME__' ] && echo '__HASH__  /opt/releases/magpie/releases/files/__TAG__/__NAME__' | sha256sum -c - >/dev/null 2>&1; then
+  echo releases
+elif [ -f '/opt/releases/magpie/stage/__TAG__/__NAME__' ] && echo '__HASH__  /opt/releases/magpie/stage/__TAG__/__NAME__' | sha256sum -c - >/dev/null 2>&1; then
+  echo stage
+else
+  echo missing
+fi
+'@.Replace("__TAG__", $TagName).Replace("__NAME__", $a.Name).Replace("__HASH__", $a.Hash)
+    $have = Invoke-Remote "mangor.cn" 19109 $checkScript -Capture
+    if ($have -eq "releases") {
         Write-Host "  [primary cached] $($a.Name)"
         Invoke-Remote "mangor.cn" 19109 "cp -p '/opt/releases/magpie/releases/files/$TagName/$($a.Name)' '/opt/releases/magpie/stage/$TagName/$($a.Name)'"
+    } elseif ($have -eq "stage") {
+        Write-Host "  [primary staged] $($a.Name)"
     } else {
         Write-Host "  [primary upload] $($a.Name) ..."
         & scp.exe @SshOpts -P 19109 (Join-Path $WorkDir $a.Name) "magpie-deploy@mangor.cn:/opt/releases/magpie/stage/$TagName/$($a.Name)"
@@ -190,23 +208,24 @@ foreach ($a in $mirrorAssets) {
 }
 
 # Publish Primary files/ directory (NOT latest.json yet) so Backup can pull from Primary over fast domestic HTTPS
-Invoke-Remote "mangor.cn" 19109 @"
+$publishPrimaryScript = @'
 set -euo pipefail
 BASE=/opt/releases/magpie
-STAGE="\$BASE/stage/$TagName"
-FILES="\$BASE/releases/files/$TagName"
-cd "\$STAGE"
+STAGE="$BASE/stage/__TAG__"
+FILES="$BASE/releases/files/__TAG__"
+cd "$STAGE"
 sha256sum -c MIRROR.SHA256SUMS >/dev/null
 chmod 644 *
-rm -rf "\${FILES}.next"
-mkdir -p "\${FILES}.next"
-cp -p magpie-* SHA256SUMS SHA256SUMS.sig attestations.jsonl "\${FILES}.next/"
-chmod 755 "\${FILES}.next"
-if [ -d "\$FILES" ]; then rm -rf "\${FILES}.prev"; mv "\$FILES" "\${FILES}.prev"; fi
-mv "\${FILES}.next" "\$FILES"
-rm -rf "\${FILES}.prev"
-echo PRIMARY_FILES_READY=$TagName
-"@
+rm -rf "${FILES}.next"
+mkdir -p "${FILES}.next"
+cp -p magpie-* SHA256SUMS SHA256SUMS.sig attestations.jsonl "${FILES}.next/"
+chmod 755 "${FILES}.next"
+if [ -d "$FILES" ]; then rm -rf "${FILES}.prev"; mv "$FILES" "${FILES}.prev"; fi
+mv "${FILES}.next" "$FILES"
+rm -rf "${FILES}.prev"
+echo PRIMARY_FILES_READY=__TAG__
+'@.Replace("__TAG__", $TagName)
+Invoke-Remote "mangor.cn" 19109 $publishPrimaryScript
 
 Write-Host "=== [4/5] Replicating Primary -> Backup (22oi.com) via domestic HTTPS ===" -ForegroundColor Cyan
 Invoke-Remote "47.116.58.115" 22 @"
@@ -221,27 +240,28 @@ foreach ($f in @("MIRROR.SHA256SUMS", "latest-backup.json", "notes-entry.json"))
 }
 
 $pullList = (@("SHA256SUMS", "SHA256SUMS.sig", "attestations.jsonl") + $mirrorNames) -join " "
-Invoke-Remote "47.116.58.115" 22 @"
+$publishBackupScript = @'
 set -euo pipefail
 BASE=/opt/releases/magpie
-STAGE="\$BASE/stage/$TagName"
-FILES="\$BASE/releases/files/$TagName"
-cd "\$STAGE"
-for name in $pullList; do
-  echo "  [22oi<-mangor] \$name"
-  curl -fsSL --retry 3 --connect-timeout 15 --max-time 300 "$PrimaryBase/files/$TagName/\$name" -o "\$name"
+STAGE="$BASE/stage/__TAG__"
+FILES="$BASE/releases/files/__TAG__"
+cd "$STAGE"
+for name in __PULL__; do
+  echo "  [22oi<-mangor] $name"
+  curl -fsSL --retry 3 --connect-timeout 15 --max-time 300 "__PRIMARY__/files/__TAG__/$name" -o "$name"
 done
 sha256sum -c MIRROR.SHA256SUMS >/dev/null
 chmod 644 *
-rm -rf "\${FILES}.next"
-mkdir -p "\${FILES}.next"
-cp -p magpie-* SHA256SUMS SHA256SUMS.sig attestations.jsonl "\${FILES}.next/"
-chmod 755 "\${FILES}.next"
-if [ -d "\$FILES" ]; then rm -rf "\${FILES}.prev"; mv "\$FILES" "\${FILES}.prev"; fi
-mv "\${FILES}.next" "\$FILES"
-rm -rf "\${FILES}.prev"
-echo BACKUP_FILES_READY=$TagName
-"@
+rm -rf "${FILES}.next"
+mkdir -p "${FILES}.next"
+cp -p magpie-* SHA256SUMS SHA256SUMS.sig attestations.jsonl "${FILES}.next/"
+chmod 755 "${FILES}.next"
+if [ -d "$FILES" ]; then rm -rf "${FILES}.prev"; mv "$FILES" "${FILES}.prev"; fi
+mv "${FILES}.next" "$FILES"
+rm -rf "${FILES}.prev"
+echo BACKUP_FILES_READY=__TAG__
+'@.Replace("__TAG__", $TagName).Replace("__PULL__", $pullList).Replace("__PRIMARY__", $PrimaryBase)
+Invoke-Remote "47.116.58.115" 22 $publishBackupScript
 
 Write-Host "=== [5/5] Atomically activating latest.json & notes.json (Backup -> Primary) ===" -ForegroundColor Cyan
 $activateTpl = @'

@@ -419,12 +419,13 @@ jobs:
           retention-days: 30
 
   release:
-    name: Publish & Deploy Release
+    name: Publish GitHub Release
     if: >-
-      always() &&
       needs.plan.outputs.should_release == 'true' &&
-      !contains(needs.*.result, 'failure') &&
-      !contains(needs.*.result, 'cancelled')
+      (needs.plan.outputs.build_macos != 'true' || needs.build-macos.result == 'success') &&
+      (needs.plan.outputs.build_windows != 'true' || needs.build-windows.result == 'success') &&
+      (needs.plan.outputs.build_linux != 'true' || needs.build-linux.result == 'success') &&
+      (needs.plan.outputs.build_cli != 'true' || needs.build-cli.result == 'success')
     needs: [plan, build-macos, build-windows, build-linux, build-cli]
     runs-on: ubuntu-24.04
     permissions:
@@ -549,19 +550,7 @@ jobs:
           upload_files=(magpie-* SHA256SUMS SHA256SUMS.sig)
           [ -f attestations.jsonl ] && upload_files+=(attestations.jsonl)
 
-          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" --clobber -R "$GITHUB_REPOSITORY" "${upload_files[@]}"
-            gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes-file notes.md --latest
-          else
-            gh release create "$TAG" -R "$GITHUB_REPOSITORY" \
-              --target "$SHA" \
-              --title "magpie $TAG" \
-              --notes-file notes.md \
-              --latest \
-              "${upload_files[@]}"
-          fi
-
-          # Generate primary & backup latest.json feeds + notes.json
+          # Generate primary & backup latest.json feeds + notes-entry.json
           python3 - <<'PY'
           import json, os, pathlib, urllib.parse
 
@@ -608,93 +597,16 @@ jobs:
           pathlib.Path("notes-entry.json").write_text(json.dumps({"version": version, "notes": notes, "url": release_url}, ensure_ascii=False) + "\n", encoding="utf-8")
           PY
 
-      - name: Deploy to Self-Hosted Release Hub (mangor.cn:12896 & 22oi.com)
-        env:
-          DEPLOY_SSH_KEY: ${{ secrets.MAGPIE_DEPLOY_SSH_KEY }}
-          DEPLOY_KNOWN_HOSTS: ${{ secrets.MAGPIE_DEPLOY_KNOWN_HOSTS }}
-          TAG: ${{ needs.plan.outputs.release_tag }}
-          VERSION: ${{ needs.plan.outputs.version }}
-        run: |
-          set -euo pipefail
-          if [ -z "$DEPLOY_SSH_KEY" ] || [ -z "$DEPLOY_KNOWN_HOSTS" ]; then
-            echo "Self-hosted deploy secrets not configured; skipping server deploy"
-            exit 0
+          upload_files+=(latest-primary.json latest-backup.json notes-entry.json)
+
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" --clobber -R "$GITHUB_REPOSITORY" "${upload_files[@]}"
+            gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes-file notes.md --latest
+          else
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" \
+              --target "$SHA" \
+              --title "magpie $TAG" \
+              --notes-file notes.md \
+              --latest \
+              "${upload_files[@]}"
           fi
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/magpie_deploy
-          chmod 600 ~/.ssh/magpie_deploy
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 644 ~/.ssh/known_hosts
-
-          SSH_OPTS=(-i ~/.ssh/magpie_deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts -o ConnectTimeout=20 -o ServerAliveInterval=20 -o ServerAliveCountMax=3)
-
-          deploy_node() {
-            local label="$1" host="$2" port="$3" feed_file="$4" verify_url="$5"
-            echo "=== Deploying $TAG to $label ($host:$port) ==="
-            ssh "${SSH_OPTS[@]}" -p "$port" "magpie-deploy@${host}" "set -euo pipefail; rm -rf '/opt/releases/magpie/stage/${TAG}'; mkdir -p '/opt/releases/magpie/stage/${TAG}' /opt/releases/magpie/releases/api /opt/releases/magpie/releases/files /opt/releases/magpie/backups"
-
-            local files=(dist/magpie-* dist/SHA256SUMS dist/SHA256SUMS.sig)
-            [ -f dist/attestations.jsonl ] && files+=(dist/attestations.jsonl)
-            scp "${SSH_OPTS[@]}" -q -P "$port" "${files[@]}" "magpie-deploy@${host}:/opt/releases/magpie/stage/${TAG}/"
-            scp "${SSH_OPTS[@]}" -q -P "$port" "dist/${feed_file}" "magpie-deploy@${host}:/opt/releases/magpie/stage/${TAG}/latest.json"
-            scp "${SSH_OPTS[@]}" -q -P "$port" "dist/notes-entry.json" "magpie-deploy@${host}:/opt/releases/magpie/stage/${TAG}/notes-entry.json"
-
-            ssh "${SSH_OPTS[@]}" -p "$port" "magpie-deploy@${host}" "TAG='${TAG}' bash -s" <<'REOF'
-          set -euo pipefail
-          BASE="/opt/releases/magpie"
-          STAGE="$BASE/stage/$TAG"
-          FILES="$BASE/releases/files/$TAG"
-          API="$BASE/releases/api"
-
-          cd "$STAGE"
-          sha256sum -c SHA256SUMS >/dev/null
-          chmod 644 *
-
-          rm -rf "${FILES}.next"
-          mkdir -p "${FILES}.next"
-          cp -p magpie-* SHA256SUMS SHA256SUMS.sig "${FILES}.next/"
-          [ -f attestations.jsonl ] && cp -p attestations.jsonl "${FILES}.next/"
-          chmod 755 "${FILES}.next"
-
-          if [ -d "$FILES" ]; then
-            rm -rf "${FILES}.prev"
-            mv "$FILES" "${FILES}.prev"
-          fi
-          mv "${FILES}.next" "$FILES"
-          rm -rf "${FILES}.prev"
-
-          if [ -f "$API/latest.json" ]; then
-            cp -p "$API/latest.json" "$BASE/backups/latest-$(date -u +%Y%m%d%H%M%S).json"
-          fi
-
-          # Merge release note entry into api/notes.json (newest first, deduped by version)
-          python3 - "$API/notes.json" "$STAGE/notes-entry.json" "$STAGE/notes.json" <<'PY'
-          import json, pathlib, sys
-          cur_path, entry_path, out_path = map(pathlib.Path, sys.argv[1:4])
-          entry = json.loads(entry_path.read_text(encoding="utf-8"))
-          releases = []
-          if cur_path.is_file():
-              try:
-                  releases = json.loads(cur_path.read_text(encoding="utf-8")).get("releases", [])
-              except Exception:
-                  releases = []
-          releases = [entry] + [r for r in releases if r.get("version") != entry.get("version")]
-          out_path.write_text(json.dumps({"releases": releases[:100]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          PY
-          chmod 644 "$STAGE/notes.json" "$STAGE/latest.json"
-          mv -f "$STAGE/notes.json" "$API/notes.json"
-          mv -f "$STAGE/latest.json" "$API/latest.json"
-          rm -rf "$STAGE"
-          echo "DEPLOY_ATOMIC_OK=$TAG"
-          REOF
-
-            local got_ver
-            got_ver="$(curl -fsSL --max-time 20 "$verify_url" | jq -r '.version')"
-            echo "Verified $verify_url -> version=$got_ver"
-            [ "$got_ver" = "$VERSION" ]
-          }
-
-          # Deploy backup first, then primary (same order as AccountManager / RunToken)
-          deploy_node "Backup (22oi.com)" "47.116.58.115" "22" "latest-backup.json" "https://22oi.com/magpie/api/latest"
-          deploy_node "Primary (mangor.cn:12896)" "mangor.cn" "19109" "latest-primary.json" "https://mangor.cn:12896/magpie/api/latest"
